@@ -1,6 +1,6 @@
 # Bagel Game
 
-## a metroidvania about bagel.
+## a platformer about bagel.
 
 * custom engine in C++
 * build system is CMake
