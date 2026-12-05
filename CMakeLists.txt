@@ -1,0 +1,37 @@
+﻿# laz r.
+# 12/5/2026 4:58p
+# CMakeLists for BagelGame
+#
+cmake_minimum_required (VERSION 3.24)
+
+# Enable Hot Reload for MSVC compilers if supported.
+if (POLICY CMP0141)
+  cmake_policy(SET CMP0141 NEW)
+  set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
+endif()
+
+project (BagelGame VERSION 0.1 LANGUAGES CXX)
+
+# -----------------------------
+# C++ standard
+# -----------------------------
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include(FetchContent)
+
+#------------------------------
+# External libraries
+# -----------------------------
+
+FetchContent_Declare(SDL3
+  GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+  GIT_TAG        release-3.2.0)
+FetchContent_Declare(nlohmann_json
+  GIT_REPOSITORY https://github.com/nlohmann/json.git
+  GIT_TAG        v3.11.3)
+FetchContent_MakeAvailable(SDL3 nlohmann_json)
+
+add_subdirectory(engine)
+add_subdirectory(game)
