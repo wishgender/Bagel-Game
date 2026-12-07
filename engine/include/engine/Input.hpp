@@ -1,3 +1,4 @@
+#pragma once
 //= laz | wishgender
 //= Sat, Dec 05, 2026
 //= 17:32:26 UTC-05:00

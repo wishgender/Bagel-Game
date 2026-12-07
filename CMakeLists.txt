@@ -32,6 +32,11 @@ FetchContent_Declare(nlohmann_json
   GIT_REPOSITORY https://github.com/nlohmann/json.git
   GIT_TAG        v3.11.3)
 FetchContent_MakeAvailable(SDL3 nlohmann_json)
+FetchContent_Declare(stb
+  GIT_REPOSITORY https://github.com/nothings/stb.git
+  GIT_TAG        master
+  GIT_SHALLOW    true)
+FetchContent_MakeAvailable(stb)
 
 add_subdirectory(engine)
 add_subdirectory(game)
