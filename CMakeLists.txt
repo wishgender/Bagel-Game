@@ -1,4 +1,4 @@
-﻿# laz r.
+# laz r.
 # 12/5/2026 4:58p
 # CMakeLists for BagelGame
 #
@@ -9,6 +9,7 @@ if (POLICY CMP0141)
   cmake_policy(SET CMP0141 NEW)
   set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
 endif()
+
 
 project (BagelGame VERSION 0.1 LANGUAGES CXX)
 

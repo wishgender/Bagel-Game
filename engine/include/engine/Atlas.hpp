@@ -12,41 +12,67 @@
 
 namespace engine {
 
+    struct AnimFrame {
+        int frame; //= index into the atlas
+        float duration; //= seconds
+    };
+
     struct Animation {
-        std::vector<int> frames; //= region ids
-        float fps = 8.0f;
-        bool loop = true;
+        std::vector<AnimFrame> frames; //= already expanding for direction/pingpong
+        float totalDuration = 0.0f;
+    };
+
+    struct SliceKey {
+        int frame = 0; //= key applies from this frame until the next key
+        SDL_FRect bounds{};
+        bool hasPivot = false;
+        SDL_FPoint pivot{}; //= relative to bounds' top-left
+    };
+
+    struct Slice {
+        std::vector<SliceKey> keys; //= sorted by frame
+
+        const SliceKey* ForFrame(int frame) const {
+            const SliceKey* best = nullptr;
+            for (const auto& k : keys) {
+                if (k.frame <= frame) best = &k;
+                else break;
+            }
+            return best;
+        }
     };
 
     class Atlas {
     public:
-    // JSON format (image path is relative to the JSON file):
-    // {
-    //   "image": "player.png",
-    //   "regions": { "idle_0": [0,0,32,32], "idle_1": [32,0,32,32] },
-    //   "animations": { "idle": { "fps": 6, "loop": true,
-    //                             "frames": ["idle_0","idle_1"] } }
-    // }
+    // Loads an Aseprite JSON export (array or hash format). The PNG is
+    // looked up by file name next to the JSON file.
         bool Load(SDL_Renderer* r, const std::string& jsonPath);
     
-        //= Tileset path: slice an image into a grid. Region id = row-major index.
+        //= Tileset path: slice an image into a grid. Frame index = row-major index.
         bool LoadGrid(SDL_Renderer* r, const std::string& imagePath, int cellW, int cellH);
 
         void Reset();
 
-        int FindRegion(const std::string& name) const; //= return -1 if missing
-        const Animation* FindAnimation(const std::string& name) const;
-        const SDL_FRect& Region (int id) const { return m_regions[id]; }
+        int FrameCount() const { return static_cast<int>(m_frames.size()); }
+        const Animation* FindAnimation(const std::string& tag) const; //= nullptr if missing
+        const Slice* FindSlice(const std::string& name) const; //= nullptr if missing
 
-        //= Draws region 'id' with its top-left at screen position (x, y)
+        //= Draws 'frame' with the top-left of its *untrimmed* source at 
+        //= screen position (x, y)
         //= Position is rounded to whole pixels to avoid shimmering
         void Draw(SDL_Renderer* r, int id, float x, float y, bool flipX = false) const;
 
-        private:
+    private:
+        struct SpriteFrame {
+            SDL_FRect src{};      //= rect in the sheet
+            SDL_FPoint offset{};  //= where the trimmed rect sits inside the source
+            SDL_FPoint sourceSize{}; //= untrimmed width/height
+        };
+
         Texture m_texture;
-        std::vector<SDL_FRect> m_regions;
-        std::unordered_map<std::string, int> m_regionIds;
+        std::vector<SpriteFrame> m_frames;
         std::unordered_map<std::string, Animation> m_animations;
+        std::unordered_map<std::string, Slice> m_slices;
     };
 
 } //= namespace engine
