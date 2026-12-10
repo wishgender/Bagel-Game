@@ -10,6 +10,7 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+#include <cstdint>
 
 namespace engine {
 
@@ -34,10 +35,38 @@ struct LdtkEntity {
 };
 
 /**
+ * @brief One placed tile.
+ * @invariant src.w == src.h == the owning layer's tileSize; flip is in 0..3 (bit 0 = flip X,
+ *            bit 1 = flip Y); pos is the tile's top-left in LEVEL pixels, layer offset already applied.
+ */
+struct LdtkTile {
+    SDL_FPoint   pos{};
+    SDL_FRect    src{};
+    std::uint8_t flip = 0;
+};
+
+/**
+ * @brief A visible LDtk layer that draws tiles (Tiles layers and tileset-backed auto-layers).
+ * @invariant tilesetPath is non-empty (resolved relative to the .ldtk file); tileSize > 0;
+ *            0 <= opacity <= 1; tiles are in stacking order (later draws over earlier);
+ *            foreground is true iff the layer sits above the level's first Entities layer in
+ *            LDtk's layer list (false for every layer if the level has no Entities layer).
+ */
+struct LdtkTileLayer {
+    std::string tilesetPath;
+    std::string id;
+    int tileSize = 0;
+    float opacity = 1.0f;
+    bool foreground = false;
+    std::vector<LdtkTile> tiles;
+};
+
+/**
  * @brief One level of an LDtk world.
  * @invariant When produced by LdtkWorld::Load: collision has Cols() * Rows() > 0 and TileSize() > 0;
- *            `size` is the level's pixel size from the file (normally equal to the collision
- *            map's pixel size, not enforced); entities are in file order across all Entities layers.
+ *            `size` is the level's pixel size from the file (normally equal to the collision map's
+ *            pixel size, not enforced); entities are in file order across all Entities layers;
+ *            tileLayers are ordered bottom-most first, each satisfying LdtkTileLayer's invariant.
  */
 struct LdtkLevel {
     std::string id;
@@ -45,6 +74,7 @@ struct LdtkLevel {
     SDL_FPoint  size{};  //= pixels
     Tilemap     collision;
     std::vector<LdtkEntity> entities;
+    std::vector<LdtkTileLayer> tileLayers;
 };
 
 /**
@@ -72,7 +102,8 @@ public:
      *           relative paths from the project's folder; no pointers into the old levels in use.
      * @ensures  Returns true iff at least one level with a usable collision layer was loaded. On
      *           true, Levels() holds exactly those levels in file order (others are skipped with a
-     *           log). On false, Levels() is empty. Never throws.
+     *           log). On false, Levels() is empty. Never throws. Each level's tileLayers lists its
+     *           visible layers that have a known tileset and at least one tile, bottom-most first.
      * @invariant establishes I1-I2.
      */
     bool Load(const std::string& ldtkPath, const LdtkOptions& opt = {});

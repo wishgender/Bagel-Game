@@ -9,14 +9,20 @@
 #include "engine/App.hpp"
 #include "engine/Camera.hpp"
 #include "engine/Collision.hpp"
-#include "engine/Ldtk.hpp"
+#include "engine/LevelRenderer.hpp"
 
 static std::string AssetPath(const char* name) {
     return std::string(SDL_GetBasePath()) + "assets/" + name;
 }
 
+/**
+ * @brief Manual test harness: a free-moving box in an LDtk level.
+ * @invariant After a successful OnInit, m_level is non-null and points into m_world (which is not
+ *            reloaded afterward); m_levelRenderer has been Prepared for that level.
+ */
 class TestGame : public engine::Game {
 public:
+    /** @brief Loads the world, spawns the box, prepares tilesets. @requires Game::OnInit's. @ensures true iff world.ldtk loaded and Level_0 exists; missing tilesets are logged, not fatal. @invariant establishes the class invariant. */
     bool OnInit(SDL_Renderer* r) override {
         if (!m_world.Load(AssetPath("bagel-game.ldtk"))) return false;
         m_level = m_world.Find("Level_0"); //= level's name in LDtk
@@ -36,9 +42,12 @@ public:
 
         m_camera.SetBounds({0, 0, m_level->size.x, m_level->size.y});
         m_camera.SnapTo(m_box.x + m_box.w * 0.5f, m_box.y + m_box.h * 0.5f);
+
+        m_levelRenderer.Prepare(r, *m_level);
         return true;
     }
 
+    /** @brief Moves the box and toggles the overlay. @requires Game::Update's. @ensures box moved with tile collision; Esc flips m_showCollision. @invariant m_level unchanged. */
     void Update(double dt, engine::Input& in) override {
         using engine::Action;
         //= save last tick's state for interpolation
@@ -51,8 +60,10 @@ public:
                                        /*dropThrough=*/in.Down(Action::Attack));
 
         m_camera.Follow(m_box.x + m_box.w * 0.5f, m_box.y + m_box.h * 0.5f, dt);
+        if (in.Pressed(Action::Pause)) m_showCollision = !m_showCollision;
     }
 
+    /** @brief Draws background tiles, the box, foreground tiles, then the overlay. @requires Game::Render's. @ensures presents exactly once. @invariant game state unchanged. */
     void Render(SDL_Renderer* r, double alpha) override {
         SDL_SetRenderDrawColor(r, 20, 20, 30, 255);
         SDL_RenderClear(r);
@@ -62,20 +73,27 @@ public:
         const float a = static_cast<float>(alpha);
         const SDL_FPoint p{m_prev.x + (m_box.x - m_prev.x) * a,
                            m_prev.y + (m_box.y - m_prev.y) * a};
-        
-        m_level->collision.DebugDraw(r, cam, m_camera.ViewW(), m_camera.ViewH());
+        const float vw = m_camera.ViewW(), vh = m_camera.ViewH();
 
+        m_levelRenderer.Draw(r, *m_level, cam, vw, vh, engine::LayerPass::Background);
+        
         if (m_hit.Any()) SDL_SetRenderDrawColor(r, 240, 90, 80, 255);
         else             SDL_SetRenderDrawColor(r, 240, 200, 80, 255);
         const SDL_FRect rect {std::round(p.x - cam.x), std::round(p.y - cam.y), m_box.w, m_box.h};
         SDL_RenderFillRect(r, &rect);
 
+        m_levelRenderer.Draw(r, *m_level, cam, vw, vh, engine::LayerPass::Foreground);
+        if (m_showCollision) m_level->collision.DebugDraw(r, cam, vw, vh);
+
         SDL_RenderPresent(r);
     }
 
-    // void OnShutdown() override { m_atlas.Reset(); } //= textures must die before the renderer
+    /** @brief Frees tilesets before the renderer dies. @requires Game::OnShutdown's. @ensures cache empty. @invariant none. */
+    void OnShutdown() override { m_levelRenderer.Reset(); }
 
 private:
+    engine::LevelRenderer m_levelRenderer;
+    bool m_showCollision = true;
     engine::LdtkWorld m_world;
     const engine::LdtkLevel* m_level = nullptr;
     SDL_FRect m_box{};

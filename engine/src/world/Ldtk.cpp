@@ -7,6 +7,8 @@
 #include "engine/Ldtk.hpp"
 #include <filesystem>
 #include <fstream>
+#include <cstdint>
+#include <unordered_map>
 
 namespace engine {
 
@@ -36,16 +38,111 @@ SDL_FPoint ReadPair(const json& obj, const char* key, SDL_FPoint fallback = {}) 
     return {(*it)[0].get<float>(), (*it)[1].get<float>()};
 }
 
+/** A tileset definition from the project's defs. Invariant: path non-empty, tileSize > 0. */
+struct TilesetDef {
+    std::string path;
+    int tileSize = 0;
+};
+using TilesetDefs = std::unordered_map<int, TilesetDef>; //= keyed by tileset uid
+
+/**
+ * @brief Reads defs.tilesets into a uid -> definition map.
+ * @requires `project` is an LDtk project document; baseDir is the .ldtk file's folder.
+ * @ensures  Contains one entry per tileset that has an image path (embedded tilesets are omitted)
+ *           and tileGridSize > 0; paths are baseDir-relative and lexically normalized. Missing defs
+ *           give an empty map. May throw nlohmann::json::exception on schema violations
+ *           (caught by LdtkWorld::Load).
+ * @invariant pure.
+ */
+TilesetDefs ReadTilesetDefs(const json& project, const std::filesystem::path& baseDir) {
+    TilesetDefs defs;
+    const auto it = project.find("defs");
+    if (it == project.end() || !it->is_object()) return defs;
+    const auto list = it->find("tilesets");
+    if (list == it->end() || !list->is_array()) return defs;
+
+    for (const json& ts : *list) {
+        const auto rel = ts.find("relPath");
+        if (rel == ts.end() || !rel->is_string()) continue;
+        const int uid = ts.value("uid", -1);
+        const int size = ts.value("tileGridSize", 0);
+        if (uid < 0 || size <= 0) continue;
+        defs[uid] = {(baseDir / rel->get<std::string>()).lexically_normal().generic_string(), size}; 
+    }
+    return defs;
+}
+
+/**
+ * @brief Appends the level's drawable tile layers to out.tileLayers, bottom-most first.
+ * @requires `layers` is the JSON array of a level's layer instances (LDtk lists top-most first).
+ * @ensures  One LdtkTileLayer is appended per layer that is visible, has a known tileset, and has
+ *           at least one tile ("Tiles" layers use gridTiles; "IntGrid"/"AutoLayer" use
+ *           autoLayerTiles). Others are skipped; a layer naming an unknown tileset is logged.
+ *           `foreground` follows LdtkTileLayer's invariant. Per-tile alpha is ignored. May throw
+ *           nlohmann::json::exception on schema violations (caught by LdtkWorld::Load).
+ * @invariant `layers` and `tilesets` unchanged; out's other members untouched.
+ */
+void ParseTileLayers(const json& layers, const TilesetDefs& tilesets, LdtkLevel& out) {
+    const std::size_t count = layers.size();
+
+    //= layers listed before the first Entities layer are drawn in front of entities.
+    std::size_t entitiesIdx = count;
+    for (std::size_t i = 0; i < count; ++i) {
+        if (layers[i].value("__type", std::string()) == "Entities") { entitiesIdx = i; break; }
+    }
+
+    for (std::size_t n = count; n-- > 0; ) { //= bottom-most layer first
+        const json& layer = layers[n];
+        const std::string type = layer.value("__type", std::string());
+        const char* tilesKey = type == "Tiles" ? "gridTiles"
+                             : (type == "AutoLayer" || type == "IntGrid") ? "autoLayerTiles"
+                             : nullptr;
+        if (!tilesKey || !layer.value("visible", true)) continue;
+
+        const auto tiles = layer.find(tilesKey);
+        if (tiles == layer.end() || !tiles->is_array() || tiles->empty()) continue;
+
+        const auto uid = layer.find("__tilesetDefUid");
+        if (uid == layer.end() || !uid->is_number_integer()) continue; //= layer has no tileset
+        const auto def = tilesets.find(uid->get<int>());
+        if (def == tilesets.end()) {
+            SDL_Log("Layer '%s': tileset has no usable image path; skipped",
+                    layer.value("__identifier", std::string()).c_str());
+            continue;
+        }
+
+        LdtkTileLayer out_layer;
+        out_layer.id          = layer.value("__identifier", std::string());
+        out_layer.tilesetPath = def->second.path;
+        out_layer.tileSize    = def->second.tileSize;
+        out_layer.opacity     = std::clamp(layer.value("__opacity", 1.0f), 0.0f, 1.0f);
+        out_layer.foreground  = n < entitiesIdx;
+
+        const float size = static_cast<float>(def->second.tileSize);
+        const SDL_FPoint off{layer.value("__pxTotalOffsetX", 0.0f),
+                             layer.value("__pxTotalOffsetY", 0.0f)};
+        out_layer.tiles.reserve(tiles->size());
+        for (const json& t : *tiles) {
+            const SDL_FPoint px = ReadPair(t, "px");
+            const SDL_FPoint src = ReadPair(t, "src");
+            out_layer.tiles.push_back({{px.x + off.x, px.y + off.y},
+                                       {src.x, src.y, size, size},
+                                       static_cast<std::uint8_t>(t.value("f", 0) & 3)});
+        }
+        out.tileLayers.push_back(std::move(out_layer));
+    }
+}
+
 /**
  * @brief Parses one LDtk level object (inline or from an external level file).
- * @requires lvl is a JSON object shaped like an LDtk level; opt per LdtkOptions' invariant.
+ * @requires lvl is a JSON object shaped like an LDtk level; opt per LdtkOptions' invariant; tilesets per TilesetDefs' invariant
  * @ensures  Returns true iff a collision IntGrid layer with consistent dimensions and tile size > 0
  *           was found; then `out` is fully populated (collision grid, entities from every Entities
  *           layer in file order). On false, `out` is unspecified. May throw nlohmann::json::exception
  *           on schema violations (caught by LdtkWorld::Load).
  * @invariant no shared state; `lvl` unchanged.
  */
-bool ParseLevel(const json& lvl, const LdtkOptions& opt, LdtkLevel& out) {
+bool ParseLevel(const json& lvl, const LdtkOptions& opt, const TilesetDefs& tilesets, LdtkLevel& out) {
     out.id = lvl.value("identifier", std::string());
     out.world = {lvl.value("worldX", 0.0f), lvl.value("worldY", 0.0f)};
     out.size = {lvl.value("pxWid", 0.0f), lvl.value("pxHei", 0.0f)};
@@ -61,7 +158,7 @@ bool ParseLevel(const json& lvl, const LdtkOptions& opt, LdtkLevel& out) {
         if (type == "IntGrid" && name == opt.collisionLayer) {
             const int cols = layer.value("__cWid", 0);
             const int rows = layer.value("__cHei", 0);
-            const int grid = layer.value("__gridSize", 16);
+            const int grid = layer.value("__gridSize", 8);
             const auto csv = layer.find("intGridCsv");
             
             if (cols <= 0 || rows <= 0 || csv == layer.end() || !csv->is_array() ||
@@ -95,6 +192,7 @@ bool ParseLevel(const json& lvl, const LdtkOptions& opt, LdtkLevel& out) {
             }
         }
     }
+    ParseTileLayers(*layers, tilesets, out);
     return foundCollision;
 }
 
@@ -109,6 +207,8 @@ bool LdtkWorld::Load(const std::string& ldtkPath, const LdtkOptions& opt) {
 
         json project;
         if (!ReadJson(root, project)) return false;
+
+        const TilesetDefs tilesets = ReadTilesetDefs(project, root.parent_path());
         
         const auto levels = project.find("levels");
         if (levels == project.end() || !levels->is_array()) {
@@ -128,7 +228,7 @@ bool LdtkWorld::Load(const std::string& ldtkPath, const LdtkOptions& opt) {
             }
             
             LdtkLevel level;
-            if (!ParseLevel(*src, opt, level)) {
+            if (!ParseLevel(*src, opt, tilesets, level)) {
                 SDL_Log("Skipping level '%' (no usable '%' layer)", entry.value("identifier", std::string()).c_str(), opt.collisionLayer.c_str());
                 continue;
             }

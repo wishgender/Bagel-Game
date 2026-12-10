@@ -131,10 +131,12 @@ SDL_FPoint&#160;</td><td class="memItemRight"><b>size</b> {}</td></tr>
 <a class="el" href="classengine_1_1_tilemap.html">Tilemap</a>&#160;</td><td class="memItemRight"><b>collision</b></td></tr>
 <tr class="memitem:a37346d4d78022ac92df532e3adec0079" id="r_a37346d4d78022ac92df532e3adec0079"><td class="memItemLeft"><a id="a37346d4d78022ac92df532e3adec0079" name="a37346d4d78022ac92df532e3adec0079"></a>
 std::vector&lt; <a class="el" href="structengine_1_1_ldtk_entity.html">LdtkEntity</a> &gt;&#160;</td><td class="memItemRight"><b>entities</b></td></tr>
+<tr class="memitem:a38aca2654f03d2171fba56f08fdbc354" id="r_a38aca2654f03d2171fba56f08fdbc354"><td class="memItemLeft"><a id="a38aca2654f03d2171fba56f08fdbc354" name="a38aca2654f03d2171fba56f08fdbc354"></a>
+std::vector&lt; <a class="el" href="structengine_1_1_ldtk_tile_layer.html">LdtkTileLayer</a> &gt;&#160;</td><td class="memItemRight"><b>tileLayers</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One level of an LDtk world. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>When produced by <a class="el" href="classengine_1_1_ldtk_world.html#adf34e7933b5b0b5f59617dcd837f185d" title="Loads a .ldtk project, including projects that save levels to separate files. @requires ldtkPath name...">LdtkWorld::Load</a>: collision has Cols() * Rows() &gt; 0 and TileSize() &gt; 0; <span class="tt">size</span> is the level's pixel size from the file (normally equal to the collision map's pixel size, not enforced); entities are in file order across all Entities layers. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>When produced by <a class="el" href="classengine_1_1_ldtk_world.html#adf34e7933b5b0b5f59617dcd837f185d" title="Loads a .ldtk project, including projects that save levels to separate files. @requires ldtkPath name...">LdtkWorld::Load</a>: collision has Cols() * Rows() &gt; 0 and TileSize() &gt; 0; <span class="tt">size</span> is the level's pixel size from the file (normally equal to the collision map's pixel size, not enforced); entities are in file order across all Entities layers; tileLayers are ordered bottom-most first, each satisfying <a class="el" href="structengine_1_1_ldtk_tile_layer.html" title="A visible LDtk layer that draws tiles (Tiles layers and tileset-backed auto-layers).">LdtkTileLayer</a>'s invariant. </dd></dl>
 </div><hr/>The documentation for this struct was generated from the following file:<ul>
 <li>engine/include/engine/<a class="el" href="_ldtk_8hpp_source.html">Ldtk.hpp</a></li>
 </ul>

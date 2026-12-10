@@ -2,7 +2,7 @@ var searchData=
 [
   ['released_0',['Released',['../classengine_1_1_input.html#a06178538981e6713433f36c9b01689f1',1,'engine::Input']]],
   ['render_1',['Render',['../classengine_1_1_game.html#aff795048206daf3b1249b6471853be4a',1,'engine::Game']]],
-  ['reset_2',['Reset',['../classengine_1_1_atlas.html#a6036fb7dd2c7f49252f82a7c79219926',1,'engine::Atlas::Reset()'],['../classengine_1_1_texture.html#a3d335999bd5e06ad44f8940beeb93c06',1,'engine::Texture::Reset()']]],
+  ['reset_2',['Reset',['../classengine_1_1_atlas.html#a6036fb7dd2c7f49252f82a7c79219926',1,'engine::Atlas::Reset()'],['../classengine_1_1_level_renderer.html#ad3d9e4540d1395097f662bf10725ac80',1,'engine::LevelRenderer::Reset()'],['../classengine_1_1_texture.html#a3d335999bd5e06ad44f8940beeb93c06',1,'engine::Texture::Reset()']]],
   ['resize_3',['Resize',['../classengine_1_1_tilemap.html#a13652265b08df2ee7a2904086938a775',1,'engine::Tilemap']]],
   ['rows_4',['Rows',['../classengine_1_1_tilemap.html#a572e3c0430d8967d042fa2d7657f3f39',1,'engine::Tilemap']]],
   ['run_5',['Run',['../classengine_1_1_app.html#a9460df65ff9c126468f85de3e20430ed',1,'engine::App']]]
