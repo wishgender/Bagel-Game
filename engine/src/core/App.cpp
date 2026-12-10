@@ -21,6 +21,7 @@ namespace engine {
         SDL_Renderer* renderer = window ? SDL_CreateRenderer(window, nullptr) : nullptr;
         if (!window || !renderer) {
             SDL_Log("Window/renderer creation failed: %s", SDL_GetError());
+            if (window) SDL_DestroyWindow(window); //= renderer is null on this path
             SDL_Quit();
             return 1;
         }

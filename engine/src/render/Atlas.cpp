@@ -16,12 +16,28 @@ namespace engine
 
     namespace {
         using json = nlohmann::ordered_json; //= preserved key order for hash exports
+        
+        /**
+         * @brief Reads {x, y, w, h} from a JSON object.
+         * @requires none (any JSON value).
+         * @ensures  non-object -> all zeros; missing keys -> 0. Throws nlohmann::json::type_error if a
+         *           present key is not a number (caught by Atlas::Load).
+         * @invariant pure.
+         */
         SDL_FRect ReadRect(const json& o) {
             if (!o.is_object()) return {};
             return {o.value("x", 0.0f), o.value("y", 0.0f), o.value("w", 0.0f), o.value("h", 0.0f)};
         }
 
-        //= expands a tag's direction into the sequence of frame indices to play.
+        /**
+         * @brief Expands an Aseprite tag direction into the frame indices to play.
+         * @requires 0 <= from <= to.
+         * @ensures  Non-empty; all indices in [from, to]. "forward": from..to. "reverse": to..from.
+         *           "pingpong": from..to then to-1..from+1. "pingpong_reverse": to..from then
+         *           from+1..to-1 (end frames are not repeated, so loops don't hold them twice).
+         *           Unknown directions behave as "forward".
+         * @invariant pure.
+         */
         std::vector<int> BuildSequence(int from, int to, const std::string& direction) {
             std::vector<int> seq;
             auto forward = [&] { for (int i = from; i <= to; ++i) seq.push_back(i); };
@@ -42,7 +58,8 @@ namespace engine
         }
     } //= namespace
 
-    bool Atlas::Load(SDL_Renderer *r, const std::string &jsonPath)
+
+    bool Atlas::LoadImpl(SDL_Renderer *r, const std::string &jsonPath)
     {
         Reset();
 
@@ -132,8 +149,19 @@ namespace engine
         return !m_frames.empty();
     }
 
+    bool Atlas::Load(SDL_Renderer* r, const std::string& jsonPath) {
+        try {
+            if (LoadImpl(r, jsonPath)) return true;
+        } catch (const nlohmann::json::exception& e) {
+            SDL_Log("'%s': malformed Aseprite JSON (%s)", jsonPath.c_str(), e.what());
+        }
+        Reset(); //= every failure leaves the atlas empty
+        return false;
+    }
+
     bool Atlas::LoadGrid(SDL_Renderer *r, const std::string &imagePath, int cw, int ch) {
         Reset();
+        if (cw <= 0 || ch <= 0) return false;
         if (!m_texture.Load(r, imagePath)) return false;
         for (int y = 0; y + ch <= m_texture.Height(); y += ch) {
             for (int x = 0; x + cw <= m_texture.Width(); x += cw) {
@@ -143,6 +171,7 @@ namespace engine
                 m_frames.push_back(f);
             }
         }
+        if (m_frames.empty()) { Reset(); return false; }
         return true;
     }
 

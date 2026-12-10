@@ -14,7 +14,13 @@ namespace engine {
         constexpr float kDeadzone      = 0.20f;
         constexpr float kDownThreshold = 0.50f; //= analog value that counts as "down"
 
-        //= Sint16 -> -1..1 with a rescaled deadzone so there's no jump at the edge
+        /**
+         * @brief Converts a raw stick axis to [-1, 1] with a rescaled deadzone.
+         * @requires none (any Sint16).
+         * @ensures  0 when |value| < kDeadzone; otherwise sign-preserving and continuous at the deadzone
+         *           edge (rescaled to start from 0); result in [-1, 1].
+         * @invariant pure.
+         */
         float NormalizeAxis(Sint16 raw) {
             const float v   = raw < 0 ? raw / 32768.0f : raw / 32767.0f;
             const float mag = std::fabs(v);
@@ -23,6 +29,13 @@ namespace engine {
             return v < 0 ? -scaled : scaled;
         }
 
+        /**
+         * @brief Reads {x, y, w, h} from a JSON object.
+         * @requires none (any JSON value).
+         * @ensures  non-object -> all zeros; missing keys -> 0. Throws nlohmann::json::type_error if a
+         *           present key is not a number (caught by Atlas::Load).
+         * @invariant pure.
+         */
         template <typename T>
         bool Has(const std::vector<T>& v, T x) {
             return std::find(v.begin(), v.end(), x) != v.end();
