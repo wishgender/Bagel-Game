@@ -5,10 +5,11 @@
 
 //= Dependencies =//
 #include <SDL3/SDL_main.h>
+#include <cmath>
 #include "engine/App.hpp"
-#include "engine/Atlas.hpp"
-#include "engine/Animator.hpp"
 #include "engine/Camera.hpp"
+#include "engine/Collision.hpp"
+#include "engine/Ldtk.hpp"
 
 static std::string AssetPath(const char* name) {
     return std::string(SDL_GetBasePath()) + "assets/" + name;
@@ -17,28 +18,39 @@ static std::string AssetPath(const char* name) {
 class TestGame : public engine::Game {
 public:
     bool OnInit(SDL_Renderer* r) override {
-        if (!m_atlas.Load(r, AssetPath("bagel.json"))) return false;
-        m_idle = m_atlas.FindAnimation("idle");
-        m_run  = m_atlas.FindAnimation("run");
-        m_anim.Play(m_idle);
+        if (!m_world.Load(AssetPath("bagel-game.ldtk"))) return false;
+        m_level = m_world.Find("Level_0"); //= level's name in LDtk
+        if (!m_level) return false;
 
-        m_camera.SetBounds({0, 0, 1600, 270}); //= a wide room
-        m_camera.SnapTo(m_pos.x, m_pos.y);
+        m_box = {32, 32, 12, 14}; //= collider size in pixels
+        for (const auto& e : m_level->entities) {
+            if (e.id == "PlayerStart") { //= box's bottom-center goes at the entity position
+                m_box.x = e.pos.x - m_box.w * 0.5f;
+                m_box.y = e.pos.y - m_box.h;
+            }
+        }
+        if (engine::OverlapsSolid(m_level->collision, m_box))
+            SDL_Log("Warning: spawn position is inside a solid tile");
+        
+        m_prev = {m_box.x, m_box.y};
+
+        m_camera.SetBounds({0, 0, m_level->size.x, m_level->size.y});
+        m_camera.SnapTo(m_box.x + m_box.w * 0.5f, m_box.y + m_box.h * 0.5f);
         return true;
     }
 
     void Update(double dt, engine::Input& in) override {
         using engine::Action;
         //= save last tick's state for interpolation
-        m_prev = m_pos;
+        m_prev = {m_box.x, m_box.y};
 
-        const float dir = in.Axis(Action::Left, Action::Right);
-        m_pos.x += dir * 100.0f * static_cast<float>(dt);
-        if (dir != 0.0f) m_facingLeft = dir < 0.0f;
+        const float speed = 90.0f * static_cast<float>(dt);
+        const SDL_FPoint delta{in.Axis(Action::Left, Action::Right) * speed,
+                               in.Axis(Action::Up, Action::Down) * speed};
+        m_hit = engine::MoveAndCollide(m_level->collision, m_box, delta,
+                                       /*dropThrough=*/in.Down(Action::Attack));
 
-        m_anim.Play(dir != 0.0f ? m_run : m_idle);
-        m_anim.Update(dt);
-        m_camera.Follow(m_pos.x + 16.0f, m_pos.y + 16.0f, dt);
+        m_camera.Follow(m_box.x + m_box.w * 0.5f, m_box.y + m_box.h * 0.5f, dt);
     }
 
     void Render(SDL_Renderer* r, double alpha) override {
@@ -48,28 +60,29 @@ public:
         //= blend between previous and current tick positions
         const SDL_FPoint cam = m_camera.Interpolated(alpha);
         const float a = static_cast<float>(alpha);
-        const float x = m_prev.x + (m_pos.x - m_prev.x) * a;
-        const float y = m_prev.y + (m_pos.y - m_prev.y) * a;
+        const SDL_FPoint p{m_prev.x + (m_box.x - m_prev.x) * a,
+                           m_prev.y + (m_box.y - m_prev.y) * a};
         
-        const int frame = m_anim.Frame();
-        if (frame >= 0) {
-            m_atlas.Draw(r, frame, x - cam.x, y - cam.y, m_facingLeft);
-        }
+        m_level->collision.DebugDraw(r, cam, m_camera.ViewW(), m_camera.ViewH());
+
+        if (m_hit.Any()) SDL_SetRenderDrawColor(r, 240, 90, 80, 255);
+        else             SDL_SetRenderDrawColor(r, 240, 200, 80, 255);
+        const SDL_FRect rect {std::round(p.x - cam.x), std::round(p.y - cam.y), m_box.w, m_box.h};
+        SDL_RenderFillRect(r, &rect);
 
         SDL_RenderPresent(r);
     }
 
-    void OnShutdown() override { m_atlas.Reset(); } //= textures must die before the renderer
+    // void OnShutdown() override { m_atlas.Reset(); } //= textures must die before the renderer
 
 private:
-    struct Vec2 {float x = 100, y = 200; };
-    Vec2 m_pos, m_prev;
-    bool m_facingLeft = false;
+    engine::LdtkWorld m_world;
+    const engine::LdtkLevel* m_level = nullptr;
+    SDL_FRect m_box{};
+    SDL_FPoint m_prev{};
+    engine::MoveResult m_hit;
 
-    engine::Atlas m_atlas;
-    engine::Animator m_anim;
     engine::Camera m_camera{480, 270}; //= matches the logical resolution
-    const engine::Animation *m_idle = nullptr, *m_run = nullptr;
 };
 
 int main(int, char**) {

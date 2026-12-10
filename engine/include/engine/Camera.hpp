@@ -31,7 +31,12 @@ public:
      *           is set equal to it, so no interpolation blends across the change.
      * @invariant establishes I2.
      */
-    void SetBounds(SDL_FRect bounds) { m_bounds = bounds; m_hasBounds = true; }
+    void SetBounds(SDL_FRect bounds) {
+        m_bounds = bounds; 
+        m_hasBounds = true;
+        Clamp();
+        m_prev = m_pos;
+    }
 
     /**
      * @brief Centers on a target instantly (room entry, spawn).

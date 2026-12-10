@@ -85,12 +85,70 @@ bool ParseLevel(const json& lvl, const LdtkOptions& opt, LdtkLevel& out) {
             for (const json& e : layer.value("entityInstances", json::array())) {
                 LdtkEntity ent;
                 ent.id   = e.value("__identifier", std::string());
-                
+                ent.iid  = e.value("iid", std::string());
+                ent.pos  = ReadPair(e, "px");
+                ent.pivot = ReadPair(e, "__pivot");
+                ent.size  = { e.value("width", 0.0f), e.value("height", 0.0f) };
+                for (const json& fi : e.value("fieldInstances", json::array()))
+                    ent.fields[fi.value("__identifier", std::string())] = fi.value("__value", json());
+                out.entities.push_back(std::move(ent));
             }
         }
     }
+    return foundCollision;
 }
 
+} //= namespace
+
+bool LdtkWorld::Load(const std::string& ldtkPath, const LdtkOptions& opt) {
+    m_levels.clear();
+
+    const std::filesystem::path root(ldtkPath);
+    std::vector<LdtkLevel> loaded;
+    try {
+
+        json project;
+        if (!ReadJson(root, project)) return false;
+        
+        const auto levels = project.find("levels");
+        if (levels == project.end() || !levels->is_array()) {
+            SDL_Log("'%s' is not an LDtk project", ldtkPath.c_str());
+            return false;
+        }
+        
+        for (const json& entry : *levels) {
+            json external;
+            const json* src = &entry;
+            
+            //= "save levels to separate files" stores each level in its own file
+            const auto rel = entry.find("externalRelPath");
+            if (rel != entry.end() && rel->is_string()) {
+                if (!ReadJson(root.parent_path() / rel->get<std::string>(), external)) return false;
+                src = &external;
+            }
+            
+            LdtkLevel level;
+            if (!ParseLevel(*src, opt, level)) {
+                SDL_Log("Skipping level '%' (no usable '%' layer)", entry.value("identifier", std::string()).c_str(), opt.collisionLayer.c_str());
+                continue;
+            }
+            
+            loaded.push_back(std::move(level));
+        }
+    } catch (const nlohmann::json::exception& e) {
+        SDL_Log("'%s': malformed LDtk data (%s)", ldtkPath.c_str(), e.what());
+        return false;
+    }
+
+    if (loaded.empty()) return false;
+    m_levels = std::move(loaded);
+    return true;
+}
+
+const LdtkLevel* LdtkWorld::Find(const std::string& id) const {
+    for (const LdtkLevel& l : m_levels)
+        if (l.id == id) return &l;
+    return nullptr;
 }
 
 } //= namespace engine

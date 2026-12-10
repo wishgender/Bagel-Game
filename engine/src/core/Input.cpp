@@ -178,6 +178,11 @@ namespace engine {
     }
 
     void Input::ClearBindings(Action a) { m_bindings[Idx(a)] = {}; }
-    void Input::BindKey(Action a, SDL_Scancode k) { m_bindings[Idx(a)].keys.push_back(k);}
+
+    void Input::BindKey(Action a, SDL_Scancode k) { 
+        if (k <= SDL_SCANCODE_UNKNOWN || k >= SDL_SCANCODE_COUNT) return;
+        m_bindings[Idx(a)].keys.push_back(k);
+    }
+    
     void Input::BindButton(Action a, SDL_GamepadButton b) { m_bindings[Idx(a)].buttons.push_back(b);}
 } //= namespace engine

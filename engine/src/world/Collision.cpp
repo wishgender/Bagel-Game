@@ -29,7 +29,44 @@ int CeilDiv(float v, float ts)  { return static_cast<int>(std::ceil(v / ts)); }
  *           OneWay tiles are ignored.
  * @invariant `map` unchanged; no other state.
  */
+bool MoveX(const Tilemap& map, SDL_FRect& box, float dx) {
+    if (dx == 0.0f) return false;
+    const float ts = static_cast<float>(map.TileSize());
 
+    //= rows the box spans, shrunk by eps so merely touching an edge isn't overlap
+    const int row0 = FloorDiv(box.y +kEps, ts);
+    const int row1 = CeilDiv(box.y + box.h - kEps, ts) - 1;
+
+    auto columnBlocked = [&](int col) {
+        for (int row = row0; row <= row1; ++row)
+            if (map.Get(col, row) == Tile::Solid) return true;
+        return false;
+    };
+
+    if (dx > 0.0f) {
+        const float edge = box.x + box.w; //= leading edge
+        const int first = CeilDiv(edge -kEps, ts); //= first column fully ahead of us
+        const int last = CeilDiv(edge + dx, ts) - 1; //= last column the edge enters
+        for (int col = first; col <= last; ++col) {
+            if (columnBlocked(col)) {
+                box.x = col * ts - box.w;
+                return true;
+            }
+        }
+    } else {
+        const float edge = box.x;
+        const int first = FloorDiv(edge + kEps, ts) -1;
+        const int last = FloorDiv(edge + dx, ts);
+        for (int col = first; col >= last; --col) {
+            if (columnBlocked(col)) {
+                box.x = (col + 1) * ts;
+                return true;
+            }
+        }
+    }
+    box.x += dx;
+    return false;
+}
 
 /**
  * @brief Y pass of MoveAndCollide (also used by the probes).
@@ -39,6 +76,87 @@ int CeilDiv(float v, float ts)  { return static_cast<int>(std::ceil(v / ts)); }
  *           box already overlapping a one-way tile is never snapped up).
  * @invariant `map` unchanged; no other state.
  */
+bool MoveY(const Tilemap& map, SDL_FRect& box, float dy, bool dropThrough) {
+    if (dy == 0.0f) return false;
+    const float ts = static_cast<float>(map.TileSize());
+    const bool down = dy > 0.0f;
+
+    const int col0 = FloorDiv(box.x + kEps, ts);
+    const int col1 = CeilDiv(box.x + box.w - kEps, ts) - 1;
+
+    auto rowBlocked = [&](int row) {
+        for (int col = col0; col <= col1; ++col) {
+            const Tile t = map.Get(col, row);
+            if (t == Tile::Solid) return true;
+            //= One-way: only blocks a downward move. Candidate rows always start
+            //= at or below our feet, so we never get snapped up from inside one
+            if (t == Tile::OneWay && down && !dropThrough) return true;
+        }
+        return false;
+    };
+
+    if (down) {
+        const float edge = box.y + box.h;
+        const int first = CeilDiv(edge - kEps, ts);
+        const int last  = CeilDiv(edge + dy, ts) - 1;
+        for (int row = first; row <= last; ++row) {
+            if (rowBlocked(row)) {
+                box.y = row * ts - box.h;
+                return true;
+            }
+        }
+    } else {
+        const float edge = box.y;
+        const int first = FloorDiv(edge + kEps, ts) -1;
+        const int last  = FloorDiv(edge + dy, ts);
+        for (int row = first; row >= last; --row) {
+            if (rowBlocked(row)) {
+                box.y = (row + 1) * ts;
+                return true;
+            }
+        }
+    }
+    box.y += dy;
+    return false;
+}
+
+} //= namespace
+
+MoveResult MoveAndCollide(const Tilemap& map, SDL_FRect& box, SDL_FPoint delta, bool dropThrough) {
+    MoveResult res;
+    if (MoveX(map, box, delta.x)) {
+        if (delta.x > 0.0f) res.hitRight = true;
+        else res.hitLeft = true;
+    }
+    if (MoveY(map, box, delta.y, dropThrough)) {
+        if (delta.y > 0.0f) res.hitDown = true;
+        else res.hitUp = true;
+    }
+    return res;
+}
+
+bool OverlapsSolid(const Tilemap& map, const SDL_FRect& box) {
+    const float ts = static_cast<float>(map.TileSize());
+    const int c0 = FloorDiv(box.x + kEps, ts);
+    const int c1 = CeilDiv(box.x + box.w - kEps, ts) - 1;
+    const int r0 = FloorDiv(box.y + kEps, ts);
+    const int r1 = CeilDiv(box.y + box.h - kEps, ts) - 1;
+    for (int row = r0; row <= r1; ++row) {
+        for (int col = c0; col <= c1; ++col) {
+            if (map.Get(col, row) == Tile::Solid) return true;
+        }
+    }
+    return false;
+}
+
+bool IsOnFloor(const Tilemap& map, const SDL_FRect& box) {
+    SDL_FRect probe = box;
+    return MoveY(map, probe, kProbe, /*dropThrough=*/false);
+}
+
+bool IsTouchingWall(const Tilemap& map, const SDL_FRect& box, int dir) {
+    SDL_FRect probe = box;
+    return MoveX(map, probe, dir < 0 ? -kProbe : kProbe);
 }
 
 } //= namespace engine
