@@ -1,10 +1,7 @@
 var searchData=
 [
-  ['teleport_0',['Teleport',['../structengine_1_1_transform.html#a6efe0fed8fbd6d4b61abc302cedce281',1,'engine::Transform']]],
-  ['testgame_1',['TestGame',['../class_test_game.html',1,'']]],
-  ['texture_2',['Texture',['../classengine_1_1_texture.html',1,'engine::Texture'],['../classengine_1_1_texture.html#acb93eded0a0b245371386c4c8e092fb6',1,'engine::Texture::Texture()=default'],['../classengine_1_1_texture.html#ab84257a48a49e7fcddcd6c8db1590f04',1,'engine::Texture::Texture(Texture &amp;&amp;o) noexcept']]],
-  ['tilemap_3',['Tilemap',['../classengine_1_1_tilemap.html',1,'engine']]],
-  ['tilesize_4',['TileSize',['../classengine_1_1_tilemap.html#a25f222708f1e857c80b20d1e311fbf74',1,'engine::Tilemap']]],
-  ['to_20do_20list_3a_5',['To-Do List:',['../md_readme.html#autotoc_md2',1,'']]],
-  ['transform_6',['Transform',['../structengine_1_1_transform.html',1,'engine']]]
+  ['unloadatlas_0',['UnloadAtlas',['../classengine_1_1_asset_manager.html#a6cd65cda1843458f4e0d9d05b3d1c88b',1,'engine::AssetManager']]],
+  ['unloadtexture_1',['UnloadTexture',['../classengine_1_1_asset_manager.html#ab1f130db04d27585a9de26240c6e51b5',1,'engine::AssetManager']]],
+  ['unloadworld_2',['UnloadWorld',['../classengine_1_1_asset_manager.html#a6b56f3184f473beab4804cb4dd014c53',1,'engine::AssetManager']]],
+  ['update_3',['Update',['../classengine_1_1_animator.html#a89b5f4fff4366574dd58c594f3b69f87',1,'engine::Animator::Update()'],['../classengine_1_1_game.html#ad534e917ba5410f845c82d6a02837f03',1,'engine::Game::Update()'],['../class_test_game.html#a6373c0515fb67fd34ce454d5feeb7d02',1,'TestGame::Update()']]]
 ];

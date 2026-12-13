@@ -1,10 +1,12 @@
 var searchData=
 [
-  ['released_0',['Released',['../classengine_1_1_input.html#a06178538981e6713433f36c9b01689f1',1,'engine::Input']]],
-  ['render_1',['Render',['../classengine_1_1_game.html#aff795048206daf3b1249b6471853be4a',1,'engine::Game::Render()'],['../class_test_game.html#a0802fff37228169f385b7d8ffd26af9d',1,'TestGame::Render()']]],
-  ['reset_2',['Reset',['../classengine_1_1_atlas.html#a6036fb7dd2c7f49252f82a7c79219926',1,'engine::Atlas::Reset()'],['../classengine_1_1_level_renderer.html#ad3d9e4540d1395097f662bf10725ac80',1,'engine::LevelRenderer::Reset()'],['../classengine_1_1_texture.html#a3d335999bd5e06ad44f8940beeb93c06',1,'engine::Texture::Reset()']]],
-  ['resize_3',['Resize',['../classengine_1_1_tilemap.html#a13652265b08df2ee7a2904086938a775',1,'engine::Tilemap']]],
-  ['resolve_4',['Resolve',['../classengine_1_1_asset_manager.html#ae6873e90866a6f7ea6b6783ea3d28304',1,'engine::AssetManager']]],
-  ['rows_5',['Rows',['../classengine_1_1_tilemap.html#a572e3c0430d8967d042fa2d7657f3f39',1,'engine::Tilemap']]],
-  ['run_6',['Run',['../classengine_1_1_app.html#a9460df65ff9c126468f85de3e20430ed',1,'engine::App']]]
+  ['set_0',['Set',['../classengine_1_1_tilemap.html#abe668a61982785095e22e202c4fe9762',1,'engine::Tilemap']]],
+  ['setbounds_1',['SetBounds',['../classengine_1_1_camera.html#ad425fe1af8b29f89cc7e1b047b032535',1,'engine::Camera']]],
+  ['setldtkoptions_2',['SetLdtkOptions',['../classengine_1_1_asset_manager.html#a9568e08e6cfb46633818b3815081d79e',1,'engine::AssetManager']]],
+  ['setoutside_3',['SetOutside',['../classengine_1_1_tilemap.html#a2d573bb3f86da918a387a1c1cc899ad6',1,'engine::Tilemap']]],
+  ['shutdown_4',['Shutdown',['../classengine_1_1_input.html#ad8f90535242e4b4b3f51558efaa5136f',1,'engine::Input']]],
+  ['slice_5',['Slice',['../structengine_1_1_slice.html',1,'engine']]],
+  ['slicekey_6',['SliceKey',['../structengine_1_1_slice_key.html',1,'engine']]],
+  ['snapto_7',['SnapTo',['../classengine_1_1_camera.html#a1aed7139838f8d953f1e509aaeec27a9',1,'engine::Camera']]],
+  ['stats_8',['Stats',['../structengine_1_1_asset_manager_1_1_stats.html',1,'engine::AssetManager']]]
 ];

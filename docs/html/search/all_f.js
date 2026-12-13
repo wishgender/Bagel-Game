@@ -1,12 +1,10 @@
 var searchData=
 [
-  ['set_0',['Set',['../classengine_1_1_tilemap.html#abe668a61982785095e22e202c4fe9762',1,'engine::Tilemap']]],
-  ['setbounds_1',['SetBounds',['../classengine_1_1_camera.html#ad425fe1af8b29f89cc7e1b047b032535',1,'engine::Camera']]],
-  ['setldtkoptions_2',['SetLdtkOptions',['../classengine_1_1_asset_manager.html#a9568e08e6cfb46633818b3815081d79e',1,'engine::AssetManager']]],
-  ['setoutside_3',['SetOutside',['../classengine_1_1_tilemap.html#a2d573bb3f86da918a387a1c1cc899ad6',1,'engine::Tilemap']]],
-  ['shutdown_4',['Shutdown',['../classengine_1_1_input.html#ad8f90535242e4b4b3f51558efaa5136f',1,'engine::Input']]],
-  ['slice_5',['Slice',['../structengine_1_1_slice.html',1,'engine']]],
-  ['slicekey_6',['SliceKey',['../structengine_1_1_slice_key.html',1,'engine']]],
-  ['snapto_7',['SnapTo',['../classengine_1_1_camera.html#a1aed7139838f8d953f1e509aaeec27a9',1,'engine::Camera']]],
-  ['stats_8',['Stats',['../structengine_1_1_asset_manager_1_1_stats.html',1,'engine::AssetManager']]]
+  ['teleport_0',['Teleport',['../structengine_1_1_transform.html#a6efe0fed8fbd6d4b61abc302cedce281',1,'engine::Transform']]],
+  ['testgame_1',['TestGame',['../class_test_game.html',1,'']]],
+  ['texture_2',['Texture',['../classengine_1_1_texture.html',1,'engine::Texture'],['../classengine_1_1_texture.html#acb93eded0a0b245371386c4c8e092fb6',1,'engine::Texture::Texture()=default'],['../classengine_1_1_texture.html#ab84257a48a49e7fcddcd6c8db1590f04',1,'engine::Texture::Texture(Texture &amp;&amp;o) noexcept']]],
+  ['tilemap_3',['Tilemap',['../classengine_1_1_tilemap.html',1,'engine']]],
+  ['tilesize_4',['TileSize',['../classengine_1_1_tilemap.html#a25f222708f1e857c80b20d1e311fbf74',1,'engine::Tilemap']]],
+  ['to_20do_20list_3a_5',['To-Do List:',['../md_readme.html#autotoc_md2',1,'']]],
+  ['transform_6',['Transform',['../structengine_1_1_transform.html',1,'engine']]]
 ];

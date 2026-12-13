@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['onevent_0',['OnEvent',['../classengine_1_1_game.html#a72bf2a33183af4d3a0a22999bc47b1f9',1,'engine::Game::OnEvent()'],['../classengine_1_1_input.html#ae2d98bcf0f1123780fb74bc475c2c004',1,'engine::Input::OnEvent()']]],
-  ['oninit_1',['OnInit',['../classengine_1_1_game.html#a723f26a4854c61e65bb163089afa54cc',1,'engine::Game::OnInit()'],['../class_test_game.html#a81da3c9b23050508f3a6c83f2cc5c216',1,'TestGame::OnInit()']]],
-  ['onshutdown_2',['OnShutdown',['../classengine_1_1_game.html#acbe37826eed26ec9bd2fdf1253040484',1,'engine::Game']]],
-  ['operator_3d_3',['operator=',['../classengine_1_1_texture.html#a4c7cd6ef725a813982760c4bef396090',1,'engine::Texture']]]
+  ['platformer_20about_20bagel_0',['a platformer about bagel.',['../md_readme.html#autotoc_md1',1,'']]],
+  ['play_1',['Play',['../classengine_1_1_animator.html#a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a',1,'engine::Animator']]],
+  ['prepare_2',['Prepare',['../classengine_1_1_level_renderer.html#a4e46614aa0aaa573630c156e59688496',1,'engine::LevelRenderer']]],
+  ['pressed_3',['Pressed',['../classengine_1_1_input.html#a8e7883f68f25d08d16930e53cc74804f',1,'engine::Input']]]
 ];

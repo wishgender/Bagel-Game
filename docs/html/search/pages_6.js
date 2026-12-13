@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['note2self_0',['note2self',['../md_note2self.html',1,'']]]
+  ['platformer_20about_20bagel_0',['a platformer about bagel.',['../md_readme.html#autotoc_md1',1,'']]]
 ];

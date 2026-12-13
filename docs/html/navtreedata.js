@@ -25,7 +25,6 @@
 var NAVTREE =
 [
   [ "Bagel Game", "index.html", [
-    [ "note2self", "md_note2self.html", null ],
     [ "Bagel Game", "md_readme.html", [
       [ "a platformer about bagel.", "md_readme.html#autotoc_md1", null ],
       [ "To-Do List:", "md_readme.html#autotoc_md2", [
