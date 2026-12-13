@@ -1,24 +1,24 @@
 var indexSectionsWithContent =
 {
-  0: "mortu",
-  1: "t",
-  2: "m",
-  3: "moru"
+  0: "abcdefghilmnoprstuvw~",
+  1: "acgilmst",
+  2: "abcdefghiloprstuvw~",
+  3: "abdfglnpt"
 };
 
 var indexSectionNames =
 {
   0: "all",
   1: "classes",
-  2: "files",
-  3: "functions"
+  2: "functions",
+  3: "pages"
 };
 
 var indexSectionLabels =
 {
   0: "All",
   1: "Classes",
-  2: "Files",
-  3: "Functions"
+  2: "Functions",
+  3: "Pages"
 };
 

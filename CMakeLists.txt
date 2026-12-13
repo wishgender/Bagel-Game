@@ -32,12 +32,14 @@ FetchContent_Declare(SDL3
 FetchContent_Declare(nlohmann_json
   GIT_REPOSITORY https://github.com/nlohmann/json.git
   GIT_TAG        v3.11.3)
-FetchContent_MakeAvailable(SDL3 nlohmann_json)
 FetchContent_Declare(stb
   GIT_REPOSITORY https://github.com/nothings/stb.git
   GIT_TAG        master
   GIT_SHALLOW    true)
-FetchContent_MakeAvailable(stb)
+FetchContent_Declare(EnTT
+  GIT_REPOSITORY https://github.com/skypjack/entt.git
+  GIT_TAG        v3.13.2)
+FetchContent_MakeAvailable(SDL3 nlohmann_json stb EnTT)
 
 add_subdirectory(engine)
 add_subdirectory(game)

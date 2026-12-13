@@ -6,6 +6,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Bagel Game: engine::Game Class Reference</title>
+<link rel="icon" href="bagel.png" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -118,6 +119,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classengine_1_
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="_app_8hpp_source.html">App.hpp</a>&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for engine::Game:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classengine_1_1_game.png" usemap="#engine_3A_3AGame_map" alt=""/>
+  <map id="engine_3A_3AGame_map" name="engine_3A_3AGame_map">
+<area href="class_test_game.html" title="Manual test harness: a free-moving box in an LDtk level." alt="TestGame" shape="rect" coords="0,56,88,80"/>
+  </map>
+</div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -128,7 +138,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a72bf2a33183af4d3a0a22999bc47b1f9" id="r_a72bf2a33183af4d3a0a22999bc47b1f9"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a72bf2a33183af4d3a0a22999bc47b1f9">OnEvent</a> (const SDL_Event &amp;)</td></tr>
 <tr class="memdesc:a72bf2a33183af4d3a0a22999bc47b1f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives every SDL event, after <a class="el" href="classengine_1_1_input.html#ae2d98bcf0f1123780fb74bc475c2c004" title="Feeds one SDL event into the raw state. @requires none (any event is accepted; unrelated events are i...">Input::OnEvent</a> has seen it. @requires called only between OnInit and OnShutdown. @ensures (implementer) retains no pointer into the event beyond the call.  <br /></td></tr>
 <tr class="memitem:ad534e917ba5410f845c82d6a02837f03" id="r_ad534e917ba5410f845c82d6a02837f03"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ad534e917ba5410f845c82d6a02837f03">Update</a> (double dt, <a class="el" href="classengine_1_1_input.html">Input</a> &amp;input)=0</td></tr>
-<tr class="memdesc:ad534e917ba5410f845c82d6a02837f03"><td class="mdescLeft">&#160;</td><td class="mdescRight">One fixed logic step. @requires dt == 1 / <a class="el" href="structengine_1_1_app_config.html#a20fb2748bdc45a0698238e9b06d8d4ef">AppConfig::tickRate</a> exactly. <span class="tt">input</span> is valid only during this call (do not store it). Called 0..(1 + 0.25 * tickRate) times per loop iteration. @ensures (implementer) advances game state by exactly dt; draws nothing.  <br /></td></tr>
+<tr class="memdesc:ad534e917ba5410f845c82d6a02837f03"><td class="mdescLeft">&#160;</td><td class="mdescRight">One fixed logic step. @requires dt == 1 / AppConfig::tickRate exactly. <span class="tt">input</span> is valid only during this call (do not store it). Called 0..(1 + 0.25 * tickRate) times per loop iteration. @ensures (implementer) advances game state by exactly dt; draws nothing.  <br /></td></tr>
 <tr class="memitem:aff795048206daf3b1249b6471853be4a" id="r_aff795048206daf3b1249b6471853be4a"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#aff795048206daf3b1249b6471853be4a">Render</a> (SDL_Renderer *, double alpha)=0</td></tr>
 <tr class="memdesc:aff795048206daf3b1249b6471853be4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws one frame. @requires 0 &lt;= alpha &lt; 1 (fraction of a tick elapsed since the last Update); called exactly once per loop iteration, after that iteration's Update calls. @ensures (implementer) calls SDL_RenderPresent itself; <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> does not present.  <br /></td></tr>
 <tr class="memitem:acbe37826eed26ec9bd2fdf1253040484" id="r_acbe37826eed26ec9bd2fdf1253040484"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#acbe37826eed26ec9bd2fdf1253040484">OnShutdown</a> ()</td></tr>
@@ -225,6 +235,8 @@ Public Member Functions</h2></td></tr>
 <p>One-time setup before any other callback. @requires renderer is non-null; <span class="tt">assets</span> stays valid until OnShutdown returns (<a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> destroys it right afterwards, before the renderer). @ensures (implementer) Returns true if the game is ready to run. On false, <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> aborts WITHOUT calling OnShutdown. Anything obtained through <span class="tt">assets</span> is freed by <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> either way; raw resources the game created itself must be released before returning false. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>none. </dd></dl>
 
+<p>Reimplemented in <a class="el" href="class_test_game.html#a81da3c9b23050508f3a6c83f2cc5c216">TestGame</a>.</p>
+
 </div>
 </div>
 <a id="acbe37826eed26ec9bd2fdf1253040484" name="acbe37826eed26ec9bd2fdf1253040484"></a>
@@ -285,6 +297,8 @@ Public Member Functions</h2></td></tr>
 <p>Draws one frame. @requires 0 &lt;= alpha &lt; 1 (fraction of a tick elapsed since the last Update); called exactly once per loop iteration, after that iteration's Update calls. @ensures (implementer) calls SDL_RenderPresent itself; <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> does not present. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>must not mutate game state that Update owns (interpolate, don't simulate). </dd></dl>
 
+<p>Implemented in <a class="el" href="class_test_game.html#a0802fff37228169f385b7d8ffd26af9d">TestGame</a>.</p>
+
 </div>
 </div>
 <a id="ad534e917ba5410f845c82d6a02837f03" name="ad534e917ba5410f845c82d6a02837f03"></a>
@@ -314,8 +328,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>One fixed logic step. @requires dt == 1 / <a class="el" href="structengine_1_1_app_config.html#a20fb2748bdc45a0698238e9b06d8d4ef">AppConfig::tickRate</a> exactly. <span class="tt">input</span> is valid only during this call (do not store it). Called 0..(1 + 0.25 * tickRate) times per loop iteration. @ensures (implementer) advances game state by exactly dt; draws nothing. </p>
+<p>One fixed logic step. @requires dt == 1 / AppConfig::tickRate exactly. <span class="tt">input</span> is valid only during this call (do not store it). Called 0..(1 + 0.25 * tickRate) times per loop iteration. @ensures (implementer) advances game state by exactly dt; draws nothing. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>input is inside a BeginTick/EndTick pair for the whole call. </dd></dl>
+
+<p>Implemented in <a class="el" href="class_test_game.html#a6373c0515fb67fd34ce454d5feeb7d02">TestGame</a>.</p>
 
 </div>
 </div>
@@ -335,7 +351,7 @@ Public Member Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="classengine_1_1_game.html">Game</a></li>
+    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="classengine_1_1_game.html">Game</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

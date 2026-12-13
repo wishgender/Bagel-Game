@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['texture_0',['Texture',['../classengine_1_1_texture.html#acb93eded0a0b245371386c4c8e092fb6',1,'engine::Texture::Texture()=default'],['../classengine_1_1_texture.html#a25cab5ffd24630aa3d68d2ecfcbfdfab',1,'engine::Texture::Texture(const Texture &amp;)=delete'],['../classengine_1_1_texture.html#ab84257a48a49e7fcddcd6c8db1590f04',1,'engine::Texture::Texture(Texture &amp;&amp;o) noexcept']]],
-  ['tilesize_1',['TileSize',['../classengine_1_1_tilemap.html#a25f222708f1e857c80b20d1e311fbf74',1,'engine::Tilemap']]]
+  ['unloadatlas_0',['UnloadAtlas',['../classengine_1_1_asset_manager.html#a6cd65cda1843458f4e0d9d05b3d1c88b',1,'engine::AssetManager']]],
+  ['unloadtexture_1',['UnloadTexture',['../classengine_1_1_asset_manager.html#ab1f130db04d27585a9de26240c6e51b5',1,'engine::AssetManager']]],
+  ['unloadworld_2',['UnloadWorld',['../classengine_1_1_asset_manager.html#a6b56f3184f473beab4804cb4dd014c53',1,'engine::AssetManager']]],
+  ['update_3',['Update',['../classengine_1_1_animator.html#a89b5f4fff4366574dd58c594f3b69f87',1,'engine::Animator::Update()'],['../classengine_1_1_game.html#ad534e917ba5410f845c82d6a02837f03',1,'engine::Game::Update()'],['../class_test_game.html#a6373c0515fb67fd34ce454d5feeb7d02',1,'TestGame::Update()']]]
 ];

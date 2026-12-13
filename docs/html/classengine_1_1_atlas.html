@@ -6,6 +6,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Bagel Game: engine::Atlas Class Reference</title>
+<link rel="icon" href="bagel.png" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -129,6 +130,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6036fb7dd2c7f49252f82a7c79219926"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empties the atlas. @requires the creating renderer is alive if a texture is held. @ensures empty; idempotent; invalidates I6 pointers.  <br /></td></tr>
 <tr class="memitem:a740a43c120ae2fb3383aa113f5db3a49" id="r_a740a43c120ae2fb3383aa113f5db3a49"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49">FrameCount</a> () const</td></tr>
 <tr class="memdesc:a740a43c120ae2fb3383aa113f5db3a49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of frames. @requires none. @ensures 0 if the atlas is empty.  <br /></td></tr>
+<tr class="memitem:add5feab4ebebbd3ff25d4f4de12baf28" id="r_add5feab4ebebbd3ff25d4f4de12baf28"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#add5feab4ebebbd3ff25d4f4de12baf28">FrameSize</a> (int frame) const</td></tr>
+<tr class="memdesc:add5feab4ebebbd3ff25d4f4de12baf28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Untrimmed size of a frame in pixels. @requires 0 &lt;= frame &lt; <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames. @requires none. @ensures 0 if the atlas is empty.">FrameCount()</a>. @ensures returns that frame's source size (width, height).  <br /></td></tr>
 <tr class="memitem:a907d41a4937455246a64c2e48dd3011d" id="r_a907d41a4937455246a64c2e48dd3011d"><td class="memItemLeft">const <a class="el" href="structengine_1_1_animation.html">Animation</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a907d41a4937455246a64c2e48dd3011d">FindAnimation</a> (const std::string &amp;tag) const</td></tr>
 <tr class="memdesc:a907d41a4937455246a64c2e48dd3011d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Looks up an animation by Aseprite tag name. @requires none. @ensures pointer to it, or nullptr; valid until I6 invalidation.  <br /></td></tr>
 <tr class="memitem:a99560adb4dbc15482b700537b3193306" id="r_a99560adb4dbc15482b700537b3193306"><td class="memItemLeft">const <a class="el" href="structengine_1_1_slice.html">Slice</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a99560adb4dbc15482b700537b3193306">FindSlice</a> (const std::string &amp;name) const</td></tr>
@@ -247,6 +250,34 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="add5feab4ebebbd3ff25d4f4de12baf28" name="add5feab4ebebbd3ff25d4f4de12baf28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add5feab4ebebbd3ff25d4f4de12baf28">&#9670;&#160;</a></span>FrameSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">SDL_FPoint engine::Atlas::FrameSize </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>frame</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Untrimmed size of a frame in pixels. @requires 0 &lt;= frame &lt; <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames. @requires none. @ensures 0 if the atlas is empty.">FrameCount()</a>. @ensures returns that frame's source size (width, height). </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
+
+</div>
+</div>
 <a id="a7677b3855deab21c863553b1b4eece1f" name="a7677b3855deab21c863553b1b4eece1f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7677b3855deab21c863553b1b4eece1f">&#9670;&#160;</a></span>Load()</h2>
 
@@ -327,7 +358,7 @@ Public Member Functions</h2></td></tr>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>engine/include/engine/<a class="el" href="_atlas_8hpp_source.html">Atlas.hpp</a></li>
-<li>engine/src/render/<a class="el" href="_atlas_8cpp.html">Atlas.cpp</a></li>
+<li>engine/src/render/<b>Atlas.cpp</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -342,7 +373,7 @@ Public Member Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="classengine_1_1_atlas.html">Atlas</a></li>
+    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="classengine_1_1_atlas.html">Atlas</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

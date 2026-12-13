@@ -109,6 +109,9 @@ public:
     /** @brief Number of frames. @requires none. @ensures 0 if the atlas is empty. @invariant preserved (const). */
     int FrameCount() const { return static_cast<int>(m_frames.size()); }
 
+    /** @brief Untrimmed size of a frame in pixels. @requires 0 <= frame < FrameCount(). @ensures returns that frame's source size (width, height). @invariant preserved (const). */
+    SDL_FPoint FrameSize(int frame) const { return m_frames[frame].sourceSize; }
+
     /** @brief Looks up an animation by Aseprite tag name. @requires none. @ensures pointer to it, or nullptr; valid until I6 invalidation. @invariant preserved (const). */
     const Animation* FindAnimation(const std::string& tag) const; //= nullptr if missing
     

@@ -6,6 +6,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Bagel Game: engine::LdtkTileLayer Struct Reference</title>
+<link rel="icon" href="bagel.png" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -121,102 +122,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:ae1a6e349309ca165be1018c104790885" id="r_ae1a6e349309ca165be1018c104790885"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ae1a6e349309ca165be1018c104790885">tilesetPath</a></td></tr>
-<tr class="memitem:a22717615f49196b7ea11aad3c43eb3a1" id="r_a22717615f49196b7ea11aad3c43eb3a1"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a22717615f49196b7ea11aad3c43eb3a1">id</a></td></tr>
-<tr class="memitem:ab29c6d0acffcc91987a0272a69d52375" id="r_ab29c6d0acffcc91987a0272a69d52375"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab29c6d0acffcc91987a0272a69d52375">tileSize</a> = 0</td></tr>
-<tr class="memitem:ab486e2f8a10c31d40cf40257fb2e714e" id="r_ab486e2f8a10c31d40cf40257fb2e714e"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ab486e2f8a10c31d40cf40257fb2e714e">opacity</a> = 1.0f</td></tr>
-<tr class="memitem:af6223924635d42cecc5453bdcdfdf807" id="r_af6223924635d42cecc5453bdcdfdf807"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af6223924635d42cecc5453bdcdfdf807">foreground</a> = false</td></tr>
-<tr class="memitem:a9cedb106fc43d64270ff58436706efdc" id="r_a9cedb106fc43d64270ff58436706efdc"><td class="memItemLeft">std::vector&lt; <a class="el" href="structengine_1_1_ldtk_tile.html">LdtkTile</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9cedb106fc43d64270ff58436706efdc">tiles</a></td></tr>
+<tr class="memitem:ae1a6e349309ca165be1018c104790885" id="r_ae1a6e349309ca165be1018c104790885"><td class="memItemLeft"><a id="ae1a6e349309ca165be1018c104790885" name="ae1a6e349309ca165be1018c104790885"></a>
+std::string&#160;</td><td class="memItemRight"><b>tilesetPath</b></td></tr>
+<tr class="memitem:a22717615f49196b7ea11aad3c43eb3a1" id="r_a22717615f49196b7ea11aad3c43eb3a1"><td class="memItemLeft"><a id="a22717615f49196b7ea11aad3c43eb3a1" name="a22717615f49196b7ea11aad3c43eb3a1"></a>
+std::string&#160;</td><td class="memItemRight"><b>id</b></td></tr>
+<tr class="memitem:ab29c6d0acffcc91987a0272a69d52375" id="r_ab29c6d0acffcc91987a0272a69d52375"><td class="memItemLeft"><a id="ab29c6d0acffcc91987a0272a69d52375" name="ab29c6d0acffcc91987a0272a69d52375"></a>
+int&#160;</td><td class="memItemRight"><b>tileSize</b> = 0</td></tr>
+<tr class="memitem:ab486e2f8a10c31d40cf40257fb2e714e" id="r_ab486e2f8a10c31d40cf40257fb2e714e"><td class="memItemLeft"><a id="ab486e2f8a10c31d40cf40257fb2e714e" name="ab486e2f8a10c31d40cf40257fb2e714e"></a>
+float&#160;</td><td class="memItemRight"><b>opacity</b> = 1.0f</td></tr>
+<tr class="memitem:af6223924635d42cecc5453bdcdfdf807" id="r_af6223924635d42cecc5453bdcdfdf807"><td class="memItemLeft"><a id="af6223924635d42cecc5453bdcdfdf807" name="af6223924635d42cecc5453bdcdfdf807"></a>
+bool&#160;</td><td class="memItemRight"><b>foreground</b> = false</td></tr>
+<tr class="memitem:a9cedb106fc43d64270ff58436706efdc" id="r_a9cedb106fc43d64270ff58436706efdc"><td class="memItemLeft"><a id="a9cedb106fc43d64270ff58436706efdc" name="a9cedb106fc43d64270ff58436706efdc"></a>
+std::vector&lt; <a class="el" href="structengine_1_1_ldtk_tile.html">LdtkTile</a> &gt;&#160;</td><td class="memItemRight"><b>tiles</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A visible LDtk layer that draws tiles (Tiles layers and tileset-backed auto-layers). </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>tilesetPath is non-empty (resolved relative to the .ldtk file); tileSize &gt; 0; 0 &lt;= opacity &lt;= 1; tiles are in stacking order (later draws over earlier); foreground is true if the layer sits above the level's first Entities layer in LDtk's layer list (false for every layer if the level has no Entities layer). </dd></dl>
-</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="af6223924635d42cecc5453bdcdfdf807" name="af6223924635d42cecc5453bdcdfdf807"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6223924635d42cecc5453bdcdfdf807">&#9670;&#160;</a></span>foreground</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool engine::LdtkTileLayer::foreground = false</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a22717615f49196b7ea11aad3c43eb3a1" name="a22717615f49196b7ea11aad3c43eb3a1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a22717615f49196b7ea11aad3c43eb3a1">&#9670;&#160;</a></span>id</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::string engine::LdtkTileLayer::id</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ab486e2f8a10c31d40cf40257fb2e714e" name="ab486e2f8a10c31d40cf40257fb2e714e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab486e2f8a10c31d40cf40257fb2e714e">&#9670;&#160;</a></span>opacity</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">float engine::LdtkTileLayer::opacity = 1.0f</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a9cedb106fc43d64270ff58436706efdc" name="a9cedb106fc43d64270ff58436706efdc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9cedb106fc43d64270ff58436706efdc">&#9670;&#160;</a></span>tiles</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt;<a class="el" href="structengine_1_1_ldtk_tile.html">LdtkTile</a>&gt; engine::LdtkTileLayer::tiles</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ae1a6e349309ca165be1018c104790885" name="ae1a6e349309ca165be1018c104790885"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae1a6e349309ca165be1018c104790885">&#9670;&#160;</a></span>tilesetPath</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::string engine::LdtkTileLayer::tilesetPath</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ab29c6d0acffcc91987a0272a69d52375" name="ab29c6d0acffcc91987a0272a69d52375"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab29c6d0acffcc91987a0272a69d52375">&#9670;&#160;</a></span>tileSize</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int engine::LdtkTileLayer::tileSize = 0</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<hr/>The documentation for this struct was generated from the following file:<ul>
+</div><hr/>The documentation for this struct was generated from the following file:<ul>
 <li>engine/include/engine/<a class="el" href="_ldtk_8hpp_source.html">Ldtk.hpp</a></li>
 </ul>
 </div><!-- contents -->
@@ -232,7 +154,7 @@ Public Attributes</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="structengine_1_1_ldtk_tile_layer.html">LdtkTileLayer</a></li>
+    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="structengine_1_1_ldtk_tile_layer.html">LdtkTileLayer</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

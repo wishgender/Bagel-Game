@@ -6,6 +6,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Bagel Game: engine/include/engine/Tilemap.hpp Source File</title>
+<link rel="icon" href="bagel.png" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -113,7 +114,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_tilemap_8hpp_
   <div class="headertitle"><div class="title">Tilemap.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="_tilemap_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">//= laz | wishgender</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">//= Wed, Dec 09, 2026</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">//= 10:21 UTC-05:00</span></div>
@@ -124,20 +125,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_tilemap_8hpp_
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceengine.html">engine</a> {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span>engine {</div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62ace2c8aed9c2fa0cfbed56cbda4d8bf07">   14</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> : std::uint8_t { <a class="code hl_enumvalue" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62ace2c8aed9c2fa0cfbed56cbda4d8bf07">Empty</a> = 0, <a class="code hl_enumvalue" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62ae41480b6bbfbf7407974a88d3d34f4fa">Solid</a> = 1, <a class="code hl_enumvalue" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62a8d892b915adb5e7c957f4425253ee1d6">OneWay</a> = 2 };</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">enum class</span> Tile : std::uint8_t { Empty = 0, Solid = 1, OneWay = 2 };</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
 <div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classengine_1_1_tilemap.html">   26</a></span><span class="keyword">class </span><a class="code hl_class" href="classengine_1_1_tilemap.html">Tilemap</a> {</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">public</span>:</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_tilemap.html#a13652265b08df2ee7a2904086938a775">Resize</a>(<span class="keywordtype">int</span> cols, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> tileSize);</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <a class="code hl_enumeration" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> <a class="code hl_function" href="classengine_1_1_tilemap.html#afe31cfe9c708c31b581042c92efad49f">Get</a>(<span class="keywordtype">int</span> col, <span class="keywordtype">int</span> row) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    Tile <a class="code hl_function" href="classengine_1_1_tilemap.html#afe31cfe9c708c31b581042c92efad49f">Get</a>(<span class="keywordtype">int</span> col, <span class="keywordtype">int</span> row) <span class="keyword">const</span>;</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_tilemap.html#abe668a61982785095e22e202c4fe9762">Set</a>(<span class="keywordtype">int</span> col, <span class="keywordtype">int</span> row, <a class="code hl_enumeration" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> t);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_tilemap.html#abe668a61982785095e22e202c4fe9762">Set</a>(<span class="keywordtype">int</span> col, <span class="keywordtype">int</span> row, Tile t);</div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classengine_1_1_tilemap.html#a2d573bb3f86da918a387a1c1cc899ad6">   43</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_tilemap.html#a2d573bb3f86da918a387a1c1cc899ad6">SetOutside</a>(<a class="code hl_enumeration" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> t) { m_outside = t; }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classengine_1_1_tilemap.html#a2d573bb3f86da918a387a1c1cc899ad6">   43</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_tilemap.html#a2d573bb3f86da918a387a1c1cc899ad6">SetOutside</a>(Tile t) { m_outside = t; }</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classengine_1_1_tilemap.html#aa063cda20bba0ed651c3db0745129987">   46</a></span>    <span class="keywordtype">int</span>   <a class="code hl_function" href="classengine_1_1_tilemap.html#aa063cda20bba0ed651c3db0745129987">Cols</a>()<span class="keyword">     const </span>{ <span class="keywordflow">return</span> m_cols; }</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classengine_1_1_tilemap.html#a572e3c0430d8967d042fa2d7657f3f39">   48</a></span>    <span class="keywordtype">int</span>   <a class="code hl_function" href="classengine_1_1_tilemap.html#a572e3c0430d8967d042fa2d7657f3f39">Rows</a>()<span class="keyword">     const </span>{ <span class="keywordflow">return</span> m_rows; }</div>
@@ -149,7 +150,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_tilemap_8hpp_
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keyword">private</span>:</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">int</span> m_cols = 0, m_rows = 0, m_tileSize = 16;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <a class="code hl_enumeration" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> m_outside = <a class="code hl_enumvalue" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62ae41480b6bbfbf7407974a88d3d34f4fa">Tile::Solid</a>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    Tile m_outside = Tile::Solid;</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    std::vector&lt;Tile&gt; m_tiles;</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>};</div>
 </div>
@@ -165,18 +166,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_tilemap_8hpp_
 <div class="ttc" id="aclassengine_1_1_tilemap_html_aaeff9a961f479d98f7b94e9452465790"><div class="ttname"><a href="classengine_1_1_tilemap.html#aaeff9a961f479d98f7b94e9452465790">engine::Tilemap::DebugDraw</a></div><div class="ttdeci">void DebugDraw(SDL_Renderer *renderer, SDL_FPoint camera, float viewW, float viewH) const</div><div class="ttdoc">Debug view: translucent fill for solid tiles, a top line for one-way tiles. @requires renderer is liv...</div><div class="ttdef"><b>Definition</b> Tilemap.cpp:30</div></div>
 <div class="ttc" id="aclassengine_1_1_tilemap_html_abe668a61982785095e22e202c4fe9762"><div class="ttname"><a href="classengine_1_1_tilemap.html#abe668a61982785095e22e202c4fe9762">engine::Tilemap::Set</a></div><div class="ttdeci">void Set(int col, int row, Tile t)</div><div class="ttdoc">Writes a cell. @requires none. @ensures in range: the cell holds t; out of range: no effect.</div><div class="ttdef"><b>Definition</b> Tilemap.cpp:25</div></div>
 <div class="ttc" id="aclassengine_1_1_tilemap_html_afe31cfe9c708c31b581042c92efad49f"><div class="ttname"><a href="classengine_1_1_tilemap.html#afe31cfe9c708c31b581042c92efad49f">engine::Tilemap::Get</a></div><div class="ttdeci">Tile Get(int col, int row) const</div><div class="ttdoc">Reads a cell. @requires none (any coordinates). @ensures the stored tile if in range,...</div><div class="ttdef"><b>Definition</b> Tilemap.cpp:20</div></div>
-<div class="ttc" id="anamespaceengine_html"><div class="ttname"><a href="namespaceengine.html">engine</a></div><div class="ttdef"><b>Definition</b> Animator.hpp:11</div></div>
-<div class="ttc" id="anamespaceengine_html_ad239acff9de3eab0e993d7b56f474d62"><div class="ttname"><a href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">engine::Tile</a></div><div class="ttdeci">Tile</div><div class="ttdef"><b>Definition</b> Tilemap.hpp:14</div></div>
-<div class="ttc" id="anamespaceengine_html_ad239acff9de3eab0e993d7b56f474d62a8d892b915adb5e7c957f4425253ee1d6"><div class="ttname"><a href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62a8d892b915adb5e7c957f4425253ee1d6">engine::Tile::OneWay</a></div><div class="ttdeci">@ OneWay</div><div class="ttdef"><b>Definition</b> Tilemap.hpp:14</div></div>
-<div class="ttc" id="anamespaceengine_html_ad239acff9de3eab0e993d7b56f474d62ace2c8aed9c2fa0cfbed56cbda4d8bf07"><div class="ttname"><a href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62ace2c8aed9c2fa0cfbed56cbda4d8bf07">engine::Tile::Empty</a></div><div class="ttdeci">@ Empty</div><div class="ttdef"><b>Definition</b> Tilemap.hpp:14</div></div>
-<div class="ttc" id="anamespaceengine_html_ad239acff9de3eab0e993d7b56f474d62ae41480b6bbfbf7407974a88d3d34f4fa"><div class="ttname"><a href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62ae41480b6bbfbf7407974a88d3d34f4fa">engine::Tile::Solid</a></div><div class="ttdeci">@ Solid</div><div class="ttdef"><b>Definition</b> Tilemap.hpp:14</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="dir_996f45160da62e1a3d7f6046fad68f51.html">engine</a></li><li class="navelem"><a href="dir_bafa501d493553e442f19f5f8dd7b29c.html">include</a></li><li class="navelem"><a href="dir_b166f286d1e560dbaaaaf478c7d4daf6.html">engine</a></li><li class="navelem"><a href="_tilemap_8hpp.html">Tilemap.hpp</a></li>
+    <li class="navelem"><b>engine</b></li><li class="navelem"><b>include</b></li><li class="navelem"><b>engine</b></li><li class="navelem"><b>Tilemap.hpp</b></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

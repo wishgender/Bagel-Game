@@ -1,7 +1,5 @@
 var searchData=
 [
-  ['input_0',['Input',['../classengine_1_1_input.html#adf89d03c4b274e1792794b40812c5426',1,'engine::Input::Input()'],['../classengine_1_1_input.html#a267f252b10051728c310c82e856b85bd',1,'engine::Input::Input(const Input &amp;)=delete']]],
-  ['interpolated_1',['Interpolated',['../classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434',1,'engine::Camera']]],
-  ['isonfloor_2',['IsOnFloor',['../namespaceengine.html#ae50ec6faec79f32cee70e163aeb04ac1',1,'engine']]],
-  ['istouchingwall_3',['IsTouchingWall',['../namespaceengine.html#a59530b9939f4a605886390d3d1a87880',1,'engine']]]
+  ['input_0',['Input',['../classengine_1_1_input.html#adf89d03c4b274e1792794b40812c5426',1,'engine::Input']]],
+  ['interpolated_1',['Interpolated',['../classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434',1,'engine::Camera::Interpolated()'],['../structengine_1_1_transform.html#a776a18ef38c3670ae1dae84fa06a237a',1,'engine::Transform::Interpolated()']]]
 ];

@@ -25,6 +25,13 @@
 var NAVTREE =
 [
   [ "Bagel Game", "index.html", [
+    [ "note2self", "md_note2self.html", null ],
+    [ "Bagel Game", "md_readme.html", [
+      [ "a platformer about bagel.", "md_readme.html#autotoc_md1", null ],
+      [ "To-Do List:", "md_readme.html#autotoc_md2", [
+        [ "Goals for baseline functionality", "md_readme.html#autotoc_md3", null ]
+      ] ]
+    ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
@@ -35,18 +42,14 @@ var NAVTREE =
       ] ]
     ] ],
     [ "Files", "files.html", [
-      [ "File List", "files.html", "files_dup" ],
-      [ "File Members", "globals.html", [
-        [ "All", "globals.html", null ],
-        [ "Functions", "globals_func.html", null ]
-      ] ]
+      [ "File List", "files.html", "files_dup" ]
     ] ]
   ] ]
 ];
 
 var NAVTREEINDEX =
 [
-"annotated.html"
+"_animator_8hpp_source.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

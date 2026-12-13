@@ -7,5 +7,6 @@ var searchData=
   ['follow_4',['Follow',['../classengine_1_1_camera.html#a95e8a258dbe33c533e29d143438f5f11',1,'engine::Camera']]],
   ['forframe_5',['ForFrame',['../structengine_1_1_slice.html#abe41523865a96d1edcf2b4630e98e088',1,'engine::Slice']]],
   ['frame_6',['Frame',['../classengine_1_1_animator.html#aa1a1a5fd13e722d98adf90d3c40d9f00',1,'engine::Animator']]],
-  ['framecount_7',['FrameCount',['../classengine_1_1_atlas.html#a740a43c120ae2fb3383aa113f5db3a49',1,'engine::Atlas']]]
+  ['framecount_7',['FrameCount',['../classengine_1_1_atlas.html#a740a43c120ae2fb3383aa113f5db3a49',1,'engine::Atlas']]],
+  ['framesize_8',['FrameSize',['../classengine_1_1_atlas.html#add5feab4ebebbd3ff25d4f4de12baf28',1,'engine::Atlas']]]
 ];
