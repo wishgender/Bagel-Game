@@ -97,7 +97,7 @@ public:
 
     //===== Game-facing (valid during Update) =====//
     
-    /** @brief Is the action held this tick. @requires a != Action::Count. @ensures true iff held or latched (see I4). @invariant preserved (const). */
+    /** @brief Is the action held this tick. @requires a != Action::Count. @ensures true if held or latched (see I4). @invariant preserved (const). */
     bool Down(Action a) const { return m_down[Idx(a)]; }
     
     /** @brief Went down this tick. @requires a != Action::Count. @ensures true for exactly one tick per press, even for sub-tick taps. @invariant preserved (const). */
@@ -120,7 +120,7 @@ public:
     /**
      * @brief Jump-buffer helper: spends a recent press.
      * @requires a != Action::Count; bufferTicks >= 0; called during a tick.
-     * @ensures  Returns true iff `a` was pressed within the last bufferTicks ticks (this tick counts
+     * @ensures  Returns true if `a` was pressed within the last bufferTicks ticks (this tick counts
      *           as age 0) and that press has not been consumed. On true the press is consumed, so
      *           repeat calls return false until the next press. On false nothing changes.
      * @invariant preserves I1-I6; only the press age of `a` is modified.
@@ -135,7 +135,7 @@ public:
     /**
      * @brief Adds a keyboard binding.
      * @requires a != Action::Count.
-     * @ensures  key appended (duplicates allowed) iff 0 < key < SDL_SCANCODE_COUNT; otherwise ignored.
+     * @ensures  key appended (duplicates allowed) if 0 < key < SDL_SCANCODE_COUNT; otherwise ignored.
      *           Takes effect on the next OnEvent / BeginTick.
      * @invariant preserves I5.
      */
@@ -152,7 +152,7 @@ private:
         std::vector<SDL_GamepadButton> buttons;
     };
 
-    /** @brief Opens the first connected gamepad if none is held. @requires SDL gamepad subsystem initialized. @ensures m_pad is non-null iff one was available. @invariant preserves I6. */
+    /** @brief Opens the first connected gamepad if none is held. @requires SDL gamepad subsystem initialized. @ensures m_pad is non-null if one was available. @invariant preserves I6. */
     void OpenFirstGamepad();
 
     std::array<Binding, kActionCount> m_bindings;

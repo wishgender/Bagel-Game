@@ -41,6 +41,11 @@ public:
      */
     AssetManager(SDL_Renderer* renderer, std::string rootDir);
 
+    /** @brief Destroys all assets. @requires the renderer is still alive (I3). @ensures every cached object destroyed. @invariant n/a (object ceases to exist). */
+    ~AssetManager() { Clear(); }
+    AssetManager(const AssetManager&) = delete;
+    AssetManager& operator=(const AssetManager&) = delete;
+
     /**
      * @brief Maps an asset path to its cache key.
      * @requires none.
@@ -64,7 +69,77 @@ public:
      * @brief Gets an image as a texture, loading it on first use.
      * @requires path is non-empty and names an image stb_image can decode (absolute, or relative to the root).
      * @ensures  Returns the same pointer on every call until the entry is unloaded. 
-     * 
-     */    
-}
-}
+     *           failure returns nullptr, logs, and caches nothing (the next call retries).
+     * @invariant preserves I1-I4; at most, one entry is added.
+     */
+    const Texture* GetTexture(const std::string& path);
+
+    /**
+     * @brief Gets an Aseprite sprite sheet, loading it on first use.
+     * @requires jsonPath names an Aseprite JSON export (PNG beside it); same as Atlas::Load.
+     * @ensures  As GetTexture. The atlas owns its own texture; the same PNG fetched through both
+     *           GetTexture and GetAtlas is held twice.
+     * @invariant preserves I1-I4; at most, one entry is added.
+     */
+    const Atlas* GetAtlas(const std::string& jsonPath);
+
+    /**
+     * @brief Gets an LDtk project, loading it on first use with the current LdtkOptions.
+     * @requires ldtkPath names a readable .ldtk project; same as LdtkWorld::Load.
+     * @ensures As GetTexture. Tileset paths inside the returned levels are resolved keys, so they
+     *          can be passed straight to GetTexture.
+     * @invariant preserves I1-I4; at most, one entry is added.
+     */
+    const LdtkWorld* GetWorld(const std::string& ldtkPath);
+
+    /**
+     * @brief Destroys one texture.
+     * @requires nothing still uses the pointer or anything caching it (e.g. a LevelRenderer must be Reset first).
+     * @ensures Returns true if an entry existed and was destroyed. Other entries are untouched.
+     * @invariant preserves I1-I4.
+     */
+    bool UnloadTexture(const std::string& path);
+
+    /** 
+     * @brief Destroys one atlas. 
+     * @requires nothing still uses it, its Animation*\Slice*, or an Animator playing it. 
+     * @ensures true if an entry existed and was destroyed; others untouched. 
+     * @invariant preserves I1-I4. 
+     */
+    bool UnloadAtlas(const std::string& jsonPath);
+
+    /**
+     * @brief Destroys one LDtk world.
+     * @requires nothing still uses it or its levels (LdtkLevel*).
+     * @ensures  true if an entry existed and was destroyed; others untouched
+     * @invariant preserves I1-I4.
+     */
+    bool UnloadWorld(const std::string& ldtkPath);
+
+    /**
+     * @brief Destroys everything/
+     * @requires the renderer is alive; nothing still uses any pointer handed out.
+     * @ensures All caches empty; every previously returned pointer is invalid; idempotent.
+     * @invariant establishes I1-I2 (empty caches).
+     */
+    void Clear();
+
+    /** Entry counts, for debug overlays.*/
+    struct Stats {
+        std::size_t textures = 0, atlases = 0, worlds = 0;
+    };
+
+    /** @brief Cache sizes. @requires none @ensures count of cached textures, atlases, and worlds. @invariant preserved (const). */
+    Stats GetStats() const;
+
+private:
+    SDL_Renderer* m_renderer;
+    std::string   m_root;
+    LdtkOptions   m_ldtkOptions;
+
+    std::unordered_map<std::string, std::unique_ptr<Texture>>   m_textures;
+    std::unordered_map<std::string, std::unique_ptr<Atlas>>     m_atlases;
+    std::unordered_map<std::string, std::unique_ptr<LdtkWorld>> m_worlds;
+};
+
+} //= namespace engine

@@ -18,10 +18,10 @@ The following are what I want to implement before working on player movement and
 * ~~camera~~
 * ~~tile collision~~
 * ~~LDtk level loading~~
-* tile layer rendering:
-  * Draw LDtk tile and auto-layers from their tileset with visible-range culling.
-* Asset manager:
-  * A central cache for textures, atlases, and sounds keyed by path, owning their lifetimes.
+* ~~tile layer rendering:~~
+  * ~~Draw LDtk tile and auto-layers from their tileset with visible-range culling.~~
+* ~~Asset manager:~~
+  * ~~A central cache for textures, atlases, and sounds keyed by path, owning their lifetimes.~~
 * Entities and components
   * A transform with previous and current position (for interpolation)
   * sprite plus animator

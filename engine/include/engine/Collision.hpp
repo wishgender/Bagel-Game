@@ -16,7 +16,7 @@ namespace engine {
 struct MoveResult {
     bool hitLeft = false, hitRight = false, hitUp = false, hitDown = false;
 
-    /** @brief Any side hit? @requires none. @ensures true iff any flag is set. @invariant preserved (const). */
+    /** @brief Any side hit? @requires none. @ensures true if any flag is set. @invariant preserved (const). */
     bool Any() const { return hitLeft || hitRight || hitDown || hitUp; }
 };
 
@@ -30,7 +30,7 @@ struct MoveResult {
  *           (2) Each axis moves in the direction of delta by an amount in [0, |delta|] (plus at
  *               most ~1e-3 px of snap correction).
  *           (3) If the box overlapped no Solid tile on entry, it overlaps none on exit.
- *           (4) hitRight/hitLeft (hitDown/hitUp) is true iff delta.x > 0 / < 0 (delta.y > 0 / < 0)
+ *           (4) hitRight/hitLeft (hitDown/hitUp) is true if delta.x > 0 / < 0 (delta.y > 0 / < 0)
  *               and a Solid tile (or, moving down, a OneWay tile) stopped the box, including when
  *               it was already flush against it (zero displacement). On a hit the box is snapped
  *               exactly to the tile edge.
@@ -43,7 +43,7 @@ MoveResult MoveAndCollide(const Tilemap& map, SDL_FRect& box, SDL_FPoint delta, 
 /**
  * @brief Does the box overlap any Solid tile?
  * @requires box.w > 0, box.h > 0.
- * @ensures  true iff some Solid tile (counting the outside tile beyond the map edges) overlaps the
+ * @ensures  true if some Solid tile (counting the outside tile beyond the map edges) overlaps the
  *           box by more than ~1e-3 px on both axes; OneWay tiles are ignored.
  * @invariant stateless; map unchanged.
  */
@@ -52,7 +52,7 @@ bool OverlapsSolid(const Tilemap& map, const SDL_FRect& box);
 /**
  * @brief Is the box standing on something?
  * @requires box.w > 0, box.h > 0.
- * @ensures  true iff moving the box down by 0.1 px would be blocked by a Solid tile or a OneWay
+ * @ensures  true if moving the box down by 0.1 px would be blocked by a Solid tile or a OneWay
  *           tile; the box itself is not modified.
  * @invariant stateless; map unchanged.
  */
@@ -61,7 +61,7 @@ bool IsOnFloor(const Tilemap& map, const SDL_FRect& box);
 /**
  * @brief Is the box touching a wall?
  * @requires box.w > 0, box.h > 0; dir is -1 (left) or +1 (right).
- * @ensures  true iff moving 0.1 px in that direction would be blocked by a Solid tile; box unchanged.
+ * @ensures  true if moving 0.1 px in that direction would be blocked by a Solid tile; box unchanged.
  * @invariant stateless; map unchanged.
  */
 bool IsTouchingWall(const Tilemap& map, const SDL_FRect& box, int dir);

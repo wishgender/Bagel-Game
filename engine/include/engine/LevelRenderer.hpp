@@ -6,11 +6,13 @@
 
 //= Dependencies =//
 #include "engine/Ldtk.hpp"
-#include "engine/Texture.hpp"
 #include <string>
 #include <unordered_map>
 
 namespace engine {
+
+class AssetManager;
+class Texture;
 
 /** Which tile layers LevelRenderer::Draw renders */
 enum class LayerPass {
@@ -20,50 +22,51 @@ enum class LayerPass {
 };
 
 /**
- * @brief Draws the tile layers of LdtkLevels and owns the tileset textures they use.
- *        A stand-in for the asset manager's texture cache. Move-only (owns Textures).
+ * @brief Draws the tile layers of LdtkLevels using tileset textures borrowed from an AssetManager
  * 
- * @invariant (I1) Every cached Texture is Valid() and is keyed by the tileset path that loaded it.
- *            (I2) The renderer given to Prepare outlives the cache; call Reset() before destroying it.
- *            (I3) Draw never loads and never fails: layers whose tileset is not cached are skipped.
+ * @invariant (I1) Every stored Texture pointer is non-null, was obtained from an AssetManager via
+ *                 Prepare, and is keyed by the tileset path of the layer that needs it.
+ *            (I2) The pointers stay valid only while the AssetManager keeps those textures: call
+ *                 Reset() before UnloadTexture/Clear touches them.
+ *            (I3) Draw never loads and never fails: layers whose tileset was not prepared are skipped.
  *            Main thread only.
  */
 class LevelRenderer {
 public:
     /**
-     * @brief Loads every tileset the level's tile layers need.
-     * @requires renderer is live; level's tileset paths name readable images (failures are logged).
-     * @ensures  Returns true if every tile layer's tileset is cached on return. Already-cached paths
-     *           are not reloaded; textures from earlier levels stay cached. On false, Draw skips the
-     *           layers whose tileset failed.
-     * @invariant preserves I1-I2
+     * @brief Fetches every tileset the level's tile layers need.
+     * @requires `assets` is live; level's tileset paths name readable images (failures are logged).
+     * @ensures  Returns true if every tile layer's tileset is held on return. Already-held paths
+     *           are not fetched again; entries from earlier levels are kept. On false, Draw skips
+     *           the layers whose tileset failed.
+     * @invariant preserves I1.
      */
-    bool Prepare(SDL_Renderer* renderer, const LdtkLevel& level);
+    bool Prepare(AssetManager& assets, const LdtkLevel& level);
 
     /**
      * @brief Draws a level's tile layers, bottom to top.
-     * @requires renderer is the one passed to Prepare; camera is the view's top-left in level pixels
-     *           (typically Camera::Interpolated); viewW, viewH >= 0.
+     * @requires renderer is the one the AssetManager was created with; camera is the view's top-left
+     *           in level pixels (typically Camera::Interpolated); viewW, viewH >= 0; I2 holds.
      * @ensures  Every tile of each selected layer whose pixel-rounded rect intersects the view is drawn,
-     *           in layer order then stacking order; opacity is applied per layer. Tile positions are
-     *           rounded to whole pixels, so adjacent tiles never gap or overlap. Each touched tileset's
-     *           alpha modulation is restored to 255 on return. No other state changes.
-     *           Cost is linear in the tile count of the selected layers.
-     * @invariant cache unchanged (const).
+     *           in layer order then stacking order, with the layer's opacity. Positions are rounded to 
+     *           whole pixels, so adjacent tiles never gap or overlap. Each touched tileset's alpha 
+     *           modulation is restored to 255 on return. Cost is linear in the tile count of the 
+     *           selected layers.
+     * @invariant held pointers unchanged (const).
      */
     void Draw(SDL_Renderer* renderer, const LdtkLevel& level, SDL_FPoint camera,
               float viewW, float viewH, LayerPass pass = LayerPass::All) const;
     
     /**
-     * @brief Destroys all cached tilesets.
-     * @requires the renderer given to Prepare is still alive.
-     * @ensures  cache empty; idempotent.
-     * @invariant establishes I1 trivially (empty cache).
+     * @brief Forgets all borrowed textures (does not destroy them).
+     * @requires none.
+     * @ensures  no pointers held; idempotent.
+     * @invariant establishes I1 trivially.
      */
-    void Reset();
+    void Reset() { m_textures.clear(); };
 
 private:
-    std::unordered_map<std::string, Texture> m_textures;
+    std::unordered_map<std::string, const Texture*> m_textures;
 };
 
 } //= namespace engine

@@ -16,7 +16,7 @@ namespace {
 
 using json = nlohmann::json;
 
-/** @brief Reads and parses a JSON file. @requires none. @ensures true iff opened and parsed, with `out` holding the document; on false it logs and `out` is unspecified. Never throws (parse exceptions disabled). @invariant no shared state. */
+/** @brief Reads and parses a JSON file. @requires none. @ensures true if opened and parsed, with `out` holding the document; on false it logs and `out` is unspecified. Never throws (parse exceptions disabled). @invariant no shared state. */
 bool ReadJson(const std::filesystem::path& path, json& out) {
     std::ifstream file(path);
     if (!file) {SDL_Log("Can't open '%s'", path.string().c_str()); return false; }
@@ -136,7 +136,7 @@ void ParseTileLayers(const json& layers, const TilesetDefs& tilesets, LdtkLevel&
 /**
  * @brief Parses one LDtk level object (inline or from an external level file).
  * @requires lvl is a JSON object shaped like an LDtk level; opt per LdtkOptions' invariant; tilesets per TilesetDefs' invariant
- * @ensures  Returns true iff a collision IntGrid layer with consistent dimensions and tile size > 0
+ * @ensures  Returns true if a collision IntGrid layer with consistent dimensions and tile size > 0
  *           was found; then `out` is fully populated (collision grid, entities from every Entities
  *           layer in file order). On false, `out` is unspecified. May throw nlohmann::json::exception
  *           on schema violations (caught by LdtkWorld::Load).

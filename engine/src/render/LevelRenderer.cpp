@@ -5,23 +5,24 @@
 
 //= Dependencies =//
 #include "engine/LevelRenderer.hpp"
+#include "engine/AssetManager.hpp"
 #include <cmath>
 
 namespace engine {
 
-bool LevelRenderer::Prepare(SDL_Renderer* renderer, const LdtkLevel& level) {
+bool LevelRenderer::Prepare(AssetManager& assets, const LdtkLevel& level) {
     bool allLoaded = true;
     for (const LdtkTileLayer& layer : level.tileLayers) {
         if (m_textures.count(layer.tilesetPath)) continue;
 
-        Texture tex;
-        if (!tex.Load(renderer, layer.tilesetPath)) {
+        const Texture* tex = assets.GetTexture(layer.tilesetPath);
+        if (!tex) {
             SDL_Log("Layer '%s': can't load tileset '%s'",
                     layer.id.c_str(), layer.tilesetPath.c_str());
             allLoaded = false;
             continue;
         }
-        m_textures.emplace(layer.tilesetPath, std::move(tex));
+        m_textures.emplace(layer.tilesetPath, tex);
     }
     return allLoaded;
 }
@@ -32,9 +33,9 @@ void LevelRenderer::Draw(SDL_Renderer* renderer, const LdtkLevel& level, SDL_FPo
         if (pass == LayerPass::Background && layer.foreground) continue;
         if (pass == LayerPass::Foreground && !layer.foreground) continue;
 
-        const auto cached = m_textures.find(layer.tilesetPath);
-        if (cached == m_textures.end()) continue;
-        SDL_Texture* tex = cached->second.Get();
+        const auto held = m_textures.find(layer.tilesetPath);
+        if (held == m_textures.end()) continue;
+        SDL_Texture* tex = held->second->Get();
 
         SDL_SetTextureAlphaMod(tex, static_cast<Uint8>(std::lround(layer.opacity * 255.0f)));
 
@@ -56,10 +57,6 @@ void LevelRenderer::Draw(SDL_Renderer* renderer, const LdtkLevel& level, SDL_FPo
         }
         SDL_SetTextureAlphaMod(tex, 255);
     }
-}
-
-void LevelRenderer::Reset() {
-    m_textures.clear();
 }
 
 } //= namespace engine

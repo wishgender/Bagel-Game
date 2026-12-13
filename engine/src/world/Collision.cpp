@@ -71,7 +71,7 @@ bool MoveX(const Tilemap& map, SDL_FRect& box, float dx) {
 /**
  * @brief Y pass of MoveAndCollide (also used by the probes).
  * @requires as MoveX, with dy finite.
- * @ensures  As MoveX along Y with rows/columns swapped. Additionally a OneWay tile blocks iff
+ * @ensures  As MoveX along Y with rows/columns swapped. Additionally a OneWay tile blocks if
  *           dy > 0 and !dropThrough (candidate rows start at or below the box's bottom edge, so a
  *           box already overlapping a one-way tile is never snapped up).
  * @invariant `map` unchanged; no other state.

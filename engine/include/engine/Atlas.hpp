@@ -86,7 +86,7 @@ public:
      * @requires r is a live renderer; jsonPath is a readable Aseprite export (tags exported to get
      *           animations); frame rects lie inside the image (not validated); no Animator or other
      *           pointer into the old contents is still in use (I6).
-     * @ensures  Returns true iff the JSON parsed, the texture loaded, and >= 1 frame exists. Then:
+     * @ensures  Returns true if the JSON parsed, the texture loaded, and >= 1 frame exists. Then:
      *           frames are in export order, tags become animations (bad tags are skipped with a log),
      *           slices are loaded and sorted. On false the atlas is empty. Never throws.
      * @invariant establishes I1-I4.
@@ -96,7 +96,7 @@ public:
     /**
      * @brief Slices an image into a uniform grid (tilesets).
      * @requires r is a live renderer; cellW > 0 and cellH > 0; no pointers into old contents in use.
-     * @ensures  Returns true iff the image loaded and holds at least one whole cell. Then frames are
+     * @ensures  Returns true if the image loaded and holds at least one whole cell. Then frames are
      *           floor(W/cellW) * floor(H/cellH) cells in row-major order (partial edge cells dropped),
      *           with no animations or slices. On false the atlas is empty.
      * @invariant establishes I1-I4.
@@ -106,7 +106,7 @@ public:
     /** @brief Empties the atlas. @requires the creating renderer is alive if a texture is held. @ensures empty; idempotent; invalidates I6 pointers. @invariant establishes I1. */
     void Reset();
 
-    /** @brief Number of frames. @requires none. @ensures 0 iff the atlas is empty. @invariant preserved (const). */
+    /** @brief Number of frames. @requires none. @ensures 0 if the atlas is empty. @invariant preserved (const). */
     int FrameCount() const { return static_cast<int>(m_frames.size()); }
 
     /** @brief Looks up an animation by Aseprite tag name. @requires none. @ensures pointer to it, or nullptr; valid until I6 invalidation. @invariant preserved (const). */
@@ -127,7 +127,7 @@ public:
     void Draw(SDL_Renderer* r, int id, float x, float y, bool flipX = false) const;
 
 private:
-    /** @brief The throwing implementation behind Load. @requires as Load. @ensures true iff fully loaded; may throw nlohmann::json::exception; on false/throw the caller must Reset(). @invariant may break I1 until Load restores it. */
+    /** @brief The throwing implementation behind Load. @requires as Load. @ensures true if fully loaded; may throw nlohmann::json::exception; on false/throw the caller must Reset(). @invariant may break I1 until Load restores it. */
     bool LoadImpl(SDL_Renderer* r, const std::string& jsonPath);
 
     /** Frame data. Invariant (Aseprite output): offset + src size <= sourceSize. */

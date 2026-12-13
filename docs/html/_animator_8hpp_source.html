@@ -113,17 +113,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_animator_8hpp
   <div class="headertitle"><div class="title">Animator.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<a href="_animator_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">//= laz | wishgender</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">//= Tue, Dec 08, 2026</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">//= 12:01:47 UTC-05:00</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">//= engine\include\engine\Animator.hpp</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">//= Dependencies =//</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;engine/Atlas.hpp&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="_atlas_8hpp.html">engine/Atlas.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">namespace </span>engine {</div>
+<div class="foldopen" id="foldopen00011" data-start="{" data-end="}">
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="namespaceengine.html">   11</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceengine.html">engine</a> {</div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
 <div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classengine_1_1_animator.html">   21</a></span><span class="keyword">class </span><a class="code hl_class" href="classengine_1_1_animator.html">Animator</a> {</div>
@@ -150,8 +151,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_animator_8hpp
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <span class="keywordflow">return</span> m_anim-&gt;frames.back().frame;</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        }</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code hl_struct" href="structengine_1_1_anim_frame.html">AnimFrame</a>&amp; f : m_anim-&gt;frames) {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            <span class="keywordflow">if</span> (t &lt; f.duration) <span class="keywordflow">return</span> f.frame;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            t -= f.duration;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            <span class="keywordflow">if</span> (t &lt; f.<a class="code hl_variable" href="structengine_1_1_anim_frame.html#ab6e61df6fe4df4b602d849273099e10d">duration</a>) <span class="keywordflow">return</span> f.<a class="code hl_variable" href="structengine_1_1_anim_frame.html#a3012de84dd12c21f87e5ea9926750e1c">frame</a>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            t -= f.<a class="code hl_variable" href="structengine_1_1_anim_frame.html#ab6e61df6fe4df4b602d849273099e10d">duration</a>;</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        }</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordflow">return</span> m_anim-&gt;frames.back().frame;</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
@@ -171,12 +172,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_animator_8hpp
 </div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>} <span class="comment">//= namespace engine</span></div>
+</div>
+<div class="ttc" id="a_atlas_8hpp_html"><div class="ttname"><a href="_atlas_8hpp.html">Atlas.hpp</a></div></div>
 <div class="ttc" id="aclassengine_1_1_animator_html"><div class="ttname"><a href="classengine_1_1_animator.html">engine::Animator</a></div><div class="ttdoc">Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.</div><div class="ttdef"><b>Definition</b> Animator.hpp:21</div></div>
 <div class="ttc" id="aclassengine_1_1_animator_html_a89b5f4fff4366574dd58c594f3b69f87"><div class="ttname"><a href="classengine_1_1_animator.html#a89b5f4fff4366574dd58c594f3b69f87">engine::Animator::Update</a></div><div class="ttdeci">void Update(double dt)</div><div class="ttdoc">Advances time. @requires dt &gt;= 0 and finite. @ensures elapsed time grows by dt; the selected animatio...</div><div class="ttdef"><b>Definition</b> Animator.hpp:39</div></div>
 <div class="ttc" id="aclassengine_1_1_animator_html_a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a"><div class="ttname"><a href="classengine_1_1_animator.html#a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a">engine::Animator::Play</a></div><div class="ttdeci">void Play(const Animation *anim, bool loop=true, bool restart=false)</div><div class="ttdoc">Selects what to play. @requires anim is null or satisfies I2. dt-independent. @ensures If anim differ...</div><div class="ttdef"><b>Definition</b> Animator.hpp:31</div></div>
-<div class="ttc" id="aclassengine_1_1_animator_html_aa1a1a5fd13e722d98adf90d3c40d9f00"><div class="ttname"><a href="classengine_1_1_animator.html#aa1a1a5fd13e722d98adf90d3c40d9f00">engine::Animator::Frame</a></div><div class="ttdeci">int Frame() const</div><div class="ttdoc">Current atlas frame index. @requires I2. @ensures -1 iff nothing is playing. Looping: the frame at (t...</div><div class="ttdef"><b>Definition</b> Animator.hpp:48</div></div>
-<div class="ttc" id="aclassengine_1_1_animator_html_afe6d955b3d2810d893839f0ff47d519c"><div class="ttname"><a href="classengine_1_1_animator.html#afe6d955b3d2810d893839f0ff47d519c">engine::Animator::Finished</a></div><div class="ttdeci">bool Finished() const</div><div class="ttdoc">Has a one-shot finished? @requires I2. @ensures true iff an animation is selected,...</div><div class="ttdef"><b>Definition</b> Animator.hpp:65</div></div>
+<div class="ttc" id="aclassengine_1_1_animator_html_aa1a1a5fd13e722d98adf90d3c40d9f00"><div class="ttname"><a href="classengine_1_1_animator.html#aa1a1a5fd13e722d98adf90d3c40d9f00">engine::Animator::Frame</a></div><div class="ttdeci">int Frame() const</div><div class="ttdoc">Current atlas frame index. @requires I2. @ensures -1 if nothing is playing. Looping: the frame at (ti...</div><div class="ttdef"><b>Definition</b> Animator.hpp:48</div></div>
+<div class="ttc" id="aclassengine_1_1_animator_html_afe6d955b3d2810d893839f0ff47d519c"><div class="ttname"><a href="classengine_1_1_animator.html#afe6d955b3d2810d893839f0ff47d519c">engine::Animator::Finished</a></div><div class="ttdeci">bool Finished() const</div><div class="ttdoc">Has a one-shot finished? @requires I2. @ensures true if an animation is selected, is non-looping,...</div><div class="ttdef"><b>Definition</b> Animator.hpp:65</div></div>
+<div class="ttc" id="anamespaceengine_html"><div class="ttname"><a href="namespaceengine.html">engine</a></div><div class="ttdef"><b>Definition</b> Animator.hpp:11</div></div>
 <div class="ttc" id="astructengine_1_1_anim_frame_html"><div class="ttname"><a href="structengine_1_1_anim_frame.html">engine::AnimFrame</a></div><div class="ttdoc">One entry of an animation timeline.</div><div class="ttdef"><b>Definition</b> Atlas.hpp:19</div></div>
+<div class="ttc" id="astructengine_1_1_anim_frame_html_a3012de84dd12c21f87e5ea9926750e1c"><div class="ttname"><a href="structengine_1_1_anim_frame.html#a3012de84dd12c21f87e5ea9926750e1c">engine::AnimFrame::frame</a></div><div class="ttdeci">int frame</div><div class="ttdef"><b>Definition</b> Atlas.hpp:20</div></div>
+<div class="ttc" id="astructengine_1_1_anim_frame_html_ab6e61df6fe4df4b602d849273099e10d"><div class="ttname"><a href="structengine_1_1_anim_frame.html#ab6e61df6fe4df4b602d849273099e10d">engine::AnimFrame::duration</a></div><div class="ttdeci">float duration</div><div class="ttdef"><b>Definition</b> Atlas.hpp:21</div></div>
 <div class="ttc" id="astructengine_1_1_animation_html"><div class="ttname"><a href="structengine_1_1_animation.html">engine::Animation</a></div><div class="ttdoc">A playable frame sequence (an Aseprite tag, direction already expanded).</div><div class="ttdef"><b>Definition</b> Atlas.hpp:29</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
@@ -184,7 +190,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_animator_8hpp
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>engine</b></li><li class="navelem"><b>include</b></li><li class="navelem"><b>engine</b></li><li class="navelem"><b>Animator.hpp</b></li>
+    <li class="navelem"><a href="dir_996f45160da62e1a3d7f6046fad68f51.html">engine</a></li><li class="navelem"><a href="dir_bafa501d493553e442f19f5f8dd7b29c.html">include</a></li><li class="navelem"><a href="dir_b166f286d1e560dbaaaaf478c7d4daf6.html">engine</a></li><li class="navelem"><a href="_animator_8hpp.html">Animator.hpp</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

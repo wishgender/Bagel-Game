@@ -123,16 +123,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classengine_1_
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a208e0cbba42932ee2da594b4efc620c6" id="r_a208e0cbba42932ee2da594b4efc620c6"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#a208e0cbba42932ee2da594b4efc620c6">~Game</a> ()=default</td></tr>
 <tr class="memdesc:a208e0cbba42932ee2da594b4efc620c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Virtual destructor. @requires none. @ensures derived part destroyed.  <br /></td></tr>
-<tr class="memitem:af63d2ce26e6bfc431ece844ba5804b16" id="r_af63d2ce26e6bfc431ece844ba5804b16"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#af63d2ce26e6bfc431ece844ba5804b16">OnInit</a> (SDL_Renderer *)</td></tr>
-<tr class="memdesc:af63d2ce26e6bfc431ece844ba5804b16"><td class="mdescLeft">&#160;</td><td class="mdescRight">One-time setup before any other callback. @requires renderer is non-null and stays valid until OnShutdown returns. @ensures (implementer) Returns true iff the game is ready to run. On false, <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> aborts WITHOUT calling OnShutdown, so release anything acquired before returning false.  <br /></td></tr>
+<tr class="memitem:a723f26a4854c61e65bb163089afa54cc" id="r_a723f26a4854c61e65bb163089afa54cc"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a723f26a4854c61e65bb163089afa54cc">OnInit</a> (SDL_Renderer *, <a class="el" href="classengine_1_1_asset_manager.html">AssetManager</a> &amp;assets)</td></tr>
+<tr class="memdesc:a723f26a4854c61e65bb163089afa54cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">One-time setup before any other callback. @requires renderer is non-null; <span class="tt">assets</span> stays valid until OnShutdown returns (<a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> destroys it right afterwards, before the renderer). @ensures (implementer) Returns true if the game is ready to run. On false, <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> aborts WITHOUT calling OnShutdown. Anything obtained through <span class="tt">assets</span> is freed by <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> either way; raw resources the game created itself must be released before returning false.  <br /></td></tr>
 <tr class="memitem:a72bf2a33183af4d3a0a22999bc47b1f9" id="r_a72bf2a33183af4d3a0a22999bc47b1f9"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a72bf2a33183af4d3a0a22999bc47b1f9">OnEvent</a> (const SDL_Event &amp;)</td></tr>
 <tr class="memdesc:a72bf2a33183af4d3a0a22999bc47b1f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives every SDL event, after <a class="el" href="classengine_1_1_input.html#ae2d98bcf0f1123780fb74bc475c2c004" title="Feeds one SDL event into the raw state. @requires none (any event is accepted; unrelated events are i...">Input::OnEvent</a> has seen it. @requires called only between OnInit and OnShutdown. @ensures (implementer) retains no pointer into the event beyond the call.  <br /></td></tr>
 <tr class="memitem:ad534e917ba5410f845c82d6a02837f03" id="r_ad534e917ba5410f845c82d6a02837f03"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ad534e917ba5410f845c82d6a02837f03">Update</a> (double dt, <a class="el" href="classengine_1_1_input.html">Input</a> &amp;input)=0</td></tr>
-<tr class="memdesc:ad534e917ba5410f845c82d6a02837f03"><td class="mdescLeft">&#160;</td><td class="mdescRight">One fixed logic step. @requires dt == 1 / AppConfig::tickRate exactly. <span class="tt">input</span> is valid only during this call (do not store it). Called 0..(1 + 0.25 * tickRate) times per loop iteration. @ensures (implementer) advances game state by exactly dt; draws nothing.  <br /></td></tr>
+<tr class="memdesc:ad534e917ba5410f845c82d6a02837f03"><td class="mdescLeft">&#160;</td><td class="mdescRight">One fixed logic step. @requires dt == 1 / <a class="el" href="structengine_1_1_app_config.html#a20fb2748bdc45a0698238e9b06d8d4ef">AppConfig::tickRate</a> exactly. <span class="tt">input</span> is valid only during this call (do not store it). Called 0..(1 + 0.25 * tickRate) times per loop iteration. @ensures (implementer) advances game state by exactly dt; draws nothing.  <br /></td></tr>
 <tr class="memitem:aff795048206daf3b1249b6471853be4a" id="r_aff795048206daf3b1249b6471853be4a"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#aff795048206daf3b1249b6471853be4a">Render</a> (SDL_Renderer *, double alpha)=0</td></tr>
 <tr class="memdesc:aff795048206daf3b1249b6471853be4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws one frame. @requires 0 &lt;= alpha &lt; 1 (fraction of a tick elapsed since the last Update); called exactly once per loop iteration, after that iteration's Update calls. @ensures (implementer) calls SDL_RenderPresent itself; <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> does not present.  <br /></td></tr>
 <tr class="memitem:acbe37826eed26ec9bd2fdf1253040484" id="r_acbe37826eed26ec9bd2fdf1253040484"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#acbe37826eed26ec9bd2fdf1253040484">OnShutdown</a> ()</td></tr>
-<tr class="memdesc:acbe37826eed26ec9bd2fdf1253040484"><td class="mdescLeft">&#160;</td><td class="mdescRight">Teardown while the renderer is still alive. @requires called exactly once, iff OnInit returned true, before the renderer is destroyed. @ensures (implementer) every renderer-bound resource (textures, atlases) is released.  <br /></td></tr>
+<tr class="memdesc:acbe37826eed26ec9bd2fdf1253040484"><td class="mdescLeft">&#160;</td><td class="mdescRight">Teardown while the renderer is still alive. @requires called exactly once, if OnInit returned true, before the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> and renderer are destroyed. @ensures (implementer) every raw renderer-bound resource the game created itself is released. Assets from the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> need no cleanup here; <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> frees them afterwards.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Interface the game implements; <a class="el" href="classengine_1_1_app.html#a9460df65ff9c126468f85de3e20430ed" title="Initializes SDL, runs the game until quit, then shuts SDL down. @requires main thread; SDL is not ini...">App::Run</a> drives it. </p>
@@ -195,8 +195,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="af63d2ce26e6bfc431ece844ba5804b16" name="af63d2ce26e6bfc431ece844ba5804b16"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af63d2ce26e6bfc431ece844ba5804b16">&#9670;&#160;</a></span>OnInit()</h2>
+<a id="a723f26a4854c61e65bb163089afa54cc" name="a723f26a4854c61e65bb163089afa54cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a723f26a4854c61e65bb163089afa54cc">&#9670;&#160;</a></span>OnInit()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -207,8 +207,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">virtual bool engine::Game::OnInit </td>
           <td>(</td>
-          <td class="paramtype">SDL_Renderer *</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">SDL_Renderer *</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="classengine_1_1_asset_manager.html">AssetManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>assets</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -218,7 +222,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>One-time setup before any other callback. @requires renderer is non-null and stays valid until OnShutdown returns. @ensures (implementer) Returns true iff the game is ready to run. On false, <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> aborts WITHOUT calling OnShutdown, so release anything acquired before returning false. </p>
+<p>One-time setup before any other callback. @requires renderer is non-null; <span class="tt">assets</span> stays valid until OnShutdown returns (<a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> destroys it right afterwards, before the renderer). @ensures (implementer) Returns true if the game is ready to run. On false, <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> aborts WITHOUT calling OnShutdown. Anything obtained through <span class="tt">assets</span> is freed by <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> either way; raw resources the game created itself must be released before returning false. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>none. </dd></dl>
 
 </div>
@@ -246,7 +250,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Teardown while the renderer is still alive. @requires called exactly once, iff OnInit returned true, before the renderer is destroyed. @ensures (implementer) every renderer-bound resource (textures, atlases) is released. </p>
+<p>Teardown while the renderer is still alive. @requires called exactly once, if OnInit returned true, before the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> and renderer are destroyed. @ensures (implementer) every raw renderer-bound resource the game created itself is released. Assets from the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> need no cleanup here; <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> frees them afterwards. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>none. </dd></dl>
 
 </div>
@@ -310,7 +314,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>One fixed logic step. @requires dt == 1 / AppConfig::tickRate exactly. <span class="tt">input</span> is valid only during this call (do not store it). Called 0..(1 + 0.25 * tickRate) times per loop iteration. @ensures (implementer) advances game state by exactly dt; draws nothing. </p>
+<p>One fixed logic step. @requires dt == 1 / <a class="el" href="structengine_1_1_app_config.html#a20fb2748bdc45a0698238e9b06d8d4ef">AppConfig::tickRate</a> exactly. <span class="tt">input</span> is valid only during this call (do not store it). Called 0..(1 + 0.25 * tickRate) times per loop iteration. @ensures (implementer) advances game state by exactly dt; draws nothing. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>input is inside a BeginTick/EndTick pair for the whole call. </dd></dl>
 
 </div>
@@ -331,7 +335,7 @@ Public Member Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="classengine_1_1_game.html">Game</a></li>
+    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="classengine_1_1_game.html">Game</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

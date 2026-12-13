@@ -10,12 +10,15 @@
 #include "engine/Input.hpp"
 
 namespace engine {
+
+class AssetManager; //= forward declaration; games include engine/AssetManager.hpp themselves
+
 /**
  * @brief Startup settings for App. Plain data, no behavior.
  *
- * @invariant A usable config has windowWidth, windowHeight, logicalWidth,
- *            logicalHeight > 0, and tickRate finite and > 0. Nothing enforces
- *            this; App::App lists it as a requirement.
+ * @invariant A usable config has windowWidth, windowHeight, logicalWidth, logicalHeight > 0, and
+ *            tickRate finite and > 0. assetRoot is a directory path or empty (empty means
+ *            "<executable directory>/assets/"). Nothing enforces this; App::App lists it as a requirement.
  */
 struct AppConfig {
     std::string title = "Bagel Game";
@@ -26,6 +29,8 @@ struct AppConfig {
     int logicalHeight = 270;
     //= fixed logic updates per second
     double tickRate = 120.0; 
+    //= where relative asset paths resolve; empty = default (see above)
+    std::string assetRoot;
 };
 
 /**
@@ -42,12 +47,14 @@ public:
 
     /**
      * @brief One-time setup before any other callback.
-     * @requires renderer is non-null and stays valid until OnShutdown returns.
-     * @ensures  (implementer) Returns true iff the game is ready to run. On false, App aborts
-     *           WITHOUT calling OnShutdown, so release anything acquired before returning false.
+     * @requires renderer is non-null; `assets` stays valid until OnShutdown returns (App destroys it
+     *           right afterwards, before the renderer).
+     * @ensures  (implementer) Returns true if the game is ready to run. On false, App aborts WITHOUT
+     *           calling OnShutdown. Anything obtained through `assets` is freed by App either way;
+     *           raw resources the game created itself must be released before returning false.
      * @invariant none.
      */
-    virtual bool OnInit(SDL_Renderer*) {return true;}
+    virtual bool OnInit(SDL_Renderer*, AssetManager& assets) { return true; }
 
     /**
      * @brief Receives every SDL event, after Input::OnEvent has seen it.
@@ -77,8 +84,9 @@ public:
 
     /**
      * @brief Teardown while the renderer is still alive.
-     * @requires called exactly once, iff OnInit returned true, before the renderer is destroyed.
-     * @ensures  (implementer) every renderer-bound resource (textures, atlases) is released.
+     * @requires called exactly once, if OnInit returned true, before the AssetManager and renderer are destroyed.
+     * @ensures  (implementer) every raw renderer-bound resource the game created itself is released.
+     *           Assets from the AssetManager need no cleanup here; App frees them afterwards.
      * @invariant none.
      */
     virtual void OnShutdown() {}
@@ -102,10 +110,12 @@ public:
     /**
      * @brief Initializes SDL, runs the game until quit, then shuts SDL down.
      * @requires main thread; SDL is not initialized or used elsewhere; `game` outlives the call.
-     * @ensures  Returns 0 iff init succeeded and the loop ended on SDL_EVENT_QUIT; returns 1 if
+     * @ensures  Returns 0 if init succeeded and the loop ended on SDL_EVENT_QUIT; returns 1 if
      *           SDL init, window, renderer, or Game::OnInit failed. On every return path all SDL
      *           resources created here are released and SDL_Quit has been called.
      *           Frame time is clamped to 0.25 s, so a stall cannot cause unbounded catch-up.
+     *           The AssetManager exists exactly from before OnInit until after OnShutdown, and
+     *           is destroyed before the renderer.
      * @invariant the config is not modified.
      */
     int Run(Game& game);
