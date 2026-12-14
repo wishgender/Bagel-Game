@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 </div><!--header-->
 <div class="contents">
 
-<p>Where an entity is, plus last tick's position for render interpolation. <span class="tt">pos</span> is the entity's ANCHOR in level-local pixels: bottom-center ("feet"). Colliders and sprites are placed relative to it.  
+<p>Where an entity is, plus last tick's position for render interpolation. <span class="tt"><a class="el" href="#aa19757cd89932d96a99414ffaba0c75e">pos</a></span> is the entity's ANCHOR in level-local pixels: bottom-center ("feet"). Colliders and sprites are placed relative to it.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="_components_8hpp_source.html">Components.hpp</a>&gt;</code></p>
@@ -129,13 +129,11 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:aa19757cd89932d96a99414ffaba0c75e" id="r_aa19757cd89932d96a99414ffaba0c75e"><td class="memItemLeft"><a id="aa19757cd89932d96a99414ffaba0c75e" name="aa19757cd89932d96a99414ffaba0c75e"></a>
-SDL_FPoint&#160;</td><td class="memItemRight"><b>pos</b> {}</td></tr>
-<tr class="memitem:a0f6c748ffc03cb90641e2b72a65de252" id="r_a0f6c748ffc03cb90641e2b72a65de252"><td class="memItemLeft"><a id="a0f6c748ffc03cb90641e2b72a65de252" name="a0f6c748ffc03cb90641e2b72a65de252"></a>
-SDL_FPoint&#160;</td><td class="memItemRight"><b>prev</b> {}</td></tr>
+<tr class="memitem:aa19757cd89932d96a99414ffaba0c75e" id="r_aa19757cd89932d96a99414ffaba0c75e"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#aa19757cd89932d96a99414ffaba0c75e">pos</a> {}</td></tr>
+<tr class="memitem:a0f6c748ffc03cb90641e2b72a65de252" id="r_a0f6c748ffc03cb90641e2b72a65de252"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#a0f6c748ffc03cb90641e2b72a65de252">prev</a> {}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Where an entity is, plus last tick's position for render interpolation. <span class="tt">pos</span> is the entity's ANCHOR in level-local pixels: bottom-center ("feet"). Colliders and sprites are placed relative to it. </p>
+<div class="textblock"><p>Where an entity is, plus last tick's position for render interpolation. <span class="tt"><a class="el" href="#aa19757cd89932d96a99414ffaba0c75e">pos</a></span> is the entity's ANCHOR in level-local pixels: bottom-center ("feet"). Colliders and sprites are placed relative to it. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>(I1) pos and prev are finite with magnitude &lt; 4096 px. Above that, float spacing approaches the collision tolerance (1e-3 px); keep entities in level-local coordinates and re-base on room transitions rather than using world coordinates. (I2) prev is the value pos had at the start of the current tick (SnapshotTransforms), or equals pos for a fresh or teleported entity. </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a776a18ef38c3670ae1dae84fa06a237a" name="a776a18ef38c3670ae1dae84fa06a237a"></a>
@@ -194,6 +192,35 @@ SDL_FPoint&#160;</td><td class="memItemRight"><b>prev</b> {}</td></tr>
 
 </div>
 </div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="aa19757cd89932d96a99414ffaba0c75e" name="aa19757cd89932d96a99414ffaba0c75e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa19757cd89932d96a99414ffaba0c75e">&#9670;&#160;</a></span>pos</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SDL_FPoint engine::Transform::pos {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0f6c748ffc03cb90641e2b72a65de252" name="a0f6c748ffc03cb90641e2b72a65de252"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f6c748ffc03cb90641e2b72a65de252">&#9670;&#160;</a></span>prev</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SDL_FPoint engine::Transform::prev {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
 <li>engine/include/engine/<a class="el" href="_components_8hpp_source.html">Components.hpp</a></li>
 </ul>
@@ -210,7 +237,7 @@ SDL_FPoint&#160;</td><td class="memItemRight"><b>prev</b> {}</td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="structengine_1_1_transform.html">Transform</a></li>
+    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="structengine_1_1_transform.html">Transform</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

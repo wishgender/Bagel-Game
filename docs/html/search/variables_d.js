@@ -7,5 +7,6 @@ var searchData=
   ['tilesetpath_4',['tilesetPath',['../structengine_1_1_ldtk_tile_layer.html#ae1a6e349309ca165be1018c104790885',1,'engine::LdtkTileLayer']]],
   ['tilesize_5',['tileSize',['../structengine_1_1_ldtk_tile_layer.html#ab29c6d0acffcc91987a0272a69d52375',1,'engine::LdtkTileLayer']]],
   ['title_6',['title',['../structengine_1_1_app_config.html#a4d80a82a89dc732407e1321dc41d605b',1,'engine::AppConfig']]],
-  ['totalduration_7',['totalDuration',['../structengine_1_1_animation.html#a38bad6c7fd4d2f3667beeaf9f6cc1a41',1,'engine::Animation']]]
+  ['totalduration_7',['totalDuration',['../structengine_1_1_animation.html#a38bad6c7fd4d2f3667beeaf9f6cc1a41',1,'engine::Animation']]],
+  ['typeid_8',['typeId',['../structengine_1_1_ldtk_source.html#a2db5d316f746435b79282e34ad1754f6',1,'engine::LdtkSource']]]
 ];

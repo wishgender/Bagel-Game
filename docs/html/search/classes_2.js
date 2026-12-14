@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['game_0',['Game',['../classengine_1_1_game.html',1,'engine']]]
+  ['dead_0',['Dead',['../structengine_1_1_dead.html',1,'engine']]]
 ];

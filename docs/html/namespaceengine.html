@@ -6,6 +6,7 @@
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Bagel Game: engine Namespace Reference</title>
+<link rel="icon" href="bagel.png" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -132,6 +133,12 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid). Move-only (owns a <a class="el" href="classengine_1_1_texture.html" title="Move-only RAII owner of one SDL_Texture.">Texture</a>).  <a href="classengine_1_1_atlas.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Camera" id="r_Camera"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_camera.html">Camera</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">2D camera with smoothed follow, room bounds, and tick interpolation.  <a href="classengine_1_1_camera.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Collider" id="r_Collider"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structengine_1_1_collider.html">Collider</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axis-aligned collision box relative to the entity's anchor.  <a href="structengine_1_1_collider.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Dead" id="r_Dead"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structengine_1_1_dead.html">Dead</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tag: destroy this entity as the next ReapDead.  <a href="structengine_1_1_dead.html#details">More...</a><br /></td></tr>
+<tr class="memitem:EntityWorld" id="r_EntityWorld"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_entity_world.html">EntityWorld</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owns the entity registry and the LDtk spawner table.  <a href="classengine_1_1_entity_world.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Game" id="r_Game"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_game.html">Game</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface the game implements; <a class="el" href="classengine_1_1_app.html#a9460df65ff9c126468f85de3e20430ed" title="Initializes SDL, runs the game until quit, then shuts SDL down. @requires main thread; SDL is not ini...">App::Run</a> drives it.  <a href="classengine_1_1_game.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Input" id="r_Input"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_input.html">Input</a></td></tr>
@@ -142,6 +149,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One level of an LDtk world.  <a href="structengine_1_1_ldtk_level.html#details">More...</a><br /></td></tr>
 <tr class="memitem:LdtkOptions" id="r_LdtkOptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structengine_1_1_ldtk_options.html">LdtkOptions</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How to interpret the project.  <a href="structengine_1_1_ldtk_options.html#details">More...</a><br /></td></tr>
+<tr class="memitem:LdtkSource" id="r_LdtkSource"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structengine_1_1_ldtk_source.html">LdtkSource</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Links an entity back to the LDtk instance it was spawned from.  <a href="structengine_1_1_ldtk_source.html#details">More...</a><br /></td></tr>
 <tr class="memitem:LdtkTile" id="r_LdtkTile"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structengine_1_1_ldtk_tile.html">LdtkTile</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One placed tile.  <a href="structengine_1_1_ldtk_tile.html#details">More...</a><br /></td></tr>
 <tr class="memitem:LdtkTileLayer" id="r_LdtkTileLayer"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structengine_1_1_ldtk_tile_layer.html">LdtkTileLayer</a></td></tr>
@@ -156,10 +165,16 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A named region over time (hitbox, hurtbox, ...).  <a href="structengine_1_1_slice.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SliceKey" id="r_SliceKey"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structengine_1_1_slice_key.html">SliceKey</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A slice rectangle that applies from <span class="tt"><a class="el" href="structengine_1_1_slice_key.html#ae0641ed5a7e83623b612828b5371c31c">frame</a></span> until the next key.  <a href="structengine_1_1_slice_key.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Sprite" id="r_Sprite"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structengine_1_1_sprite.html">Sprite</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws one atlas frame relative to the entity's anchor.  <a href="structengine_1_1_sprite.html#details">More...</a><br /></td></tr>
+<tr class="memitem:SpriteRenderer" id="r_SpriteRenderer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_sprite_renderer.html">SpriteRenderer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws all visible Sprites in layer order, with interpolation and view culling. Holds a scratch buffer reused across frames to avoid per-frame allocation.  <a href="classengine_1_1_sprite_renderer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Texture" id="r_Texture"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_texture.html">Texture</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move-only RAII owner of one SDL_Texture.  <a href="classengine_1_1_texture.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Tilemap" id="r_Tilemap"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_tilemap.html">Tilemap</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A dense grid of collision tiles in world space (cell (c, r) covers pixels [c*ts, (c+1)*ts) x [r*ts, (r+1)*ts)).  <a href="classengine_1_1_tilemap.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Transform" id="r_Transform"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structengine_1_1_transform.html">Transform</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where an entity is, plus last tick's position for render interpolation. <span class="tt"><a class="el" href="structengine_1_1_transform.html#aa19757cd89932d96a99414ffaba0c75e">pos</a></span> is the entity's ANCHOR in level-local pixels: bottom-center ("feet"). Colliders and sprites are placed relative to it.  <a href="structengine_1_1_transform.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -196,6 +211,18 @@ Functions</h2></td></tr>
 <tr class="memdesc:ae50ec6faec79f32cee70e163aeb04ac1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is the box standing on something? @requires box.w &gt; 0, box.h &gt; 0. @ensures true if moving the box down by 0.1 px would be blocked by a Solid tile or a OneWay tile; the box itself is not modified.  <br /></td></tr>
 <tr class="memitem:a59530b9939f4a605886390d3d1a87880" id="r_a59530b9939f4a605886390d3d1a87880"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a59530b9939f4a605886390d3d1a87880">IsTouchingWall</a> (const <a class="el" href="classengine_1_1_tilemap.html">Tilemap</a> &amp;map, const SDL_FRect &amp;box, int dir)</td></tr>
 <tr class="memdesc:a59530b9939f4a605886390d3d1a87880"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is the box touching a wall? @requires box.w &gt; 0, box.h &gt; 0; dir is -1 (left) or +1 (right). @ensures true if moving 0.1 px in that direction would be blocked by a Solid tile; box unchanged.  <br /></td></tr>
+<tr class="memitem:a39daca25066c2e24b2bb0c5da8179822" id="r_a39daca25066c2e24b2bb0c5da8179822"><td class="memItemLeft">SDL_FRect&#160;</td><td class="memItemRight"><a class="el" href="#a39daca25066c2e24b2bb0c5da8179822">WorldBox</a> (const <a class="el" href="structengine_1_1_transform.html">Transform</a> &amp;t, const <a class="el" href="structengine_1_1_collider.html">Collider</a> &amp;c)</td></tr>
+<tr class="memdesc:a39daca25066c2e24b2bb0c5da8179822"><td class="mdescLeft">&#160;</td><td class="mdescRight">World-space AABB of an entity's collider. @requires t and c satisty their invariants. @ensures returns {t.pos + c.local offset, c.local size}.  <br /></td></tr>
+<tr class="memitem:a12b2b5e498215c6cc803709aa5784093" id="r_a12b2b5e498215c6cc803709aa5784093"><td class="memItemLeft"><a class="el" href="structengine_1_1_move_result.html">MoveResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a12b2b5e498215c6cc803709aa5784093">MoveEntity</a> (const <a class="el" href="classengine_1_1_tilemap.html">Tilemap</a> &amp;map, <a class="el" href="structengine_1_1_transform.html">Transform</a> &amp;t, const <a class="el" href="structengine_1_1_collider.html">Collider</a> &amp;c, SDL_FPoint delta, bool dropThrough=false)</td></tr>
+<tr class="memdesc:a12b2b5e498215c6cc803709aa5784093"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves an entity by <span class="tt">delta</span> with tile collision @requires map satisfies <a class="el" href="classengine_1_1_tilemap.html" title="A dense grid of collision tiles in world space (cell (c, r) covers pixels [c*ts, (c+1)*ts) x [r*ts,...">Tilemap</a>'s invariant; c satisfies <a class="el" href="structengine_1_1_collider.html" title="Axis-aligned collision box relative to the entity&#39;s anchor.">Collider</a>'s invariant; delta finite; t.pos has magnitude &lt; 4096 (so the position round trip stays far below the 1e-3 px collision tolerance); the entity does not start embedded in solid tiles. @ensures t.pos is updated so the world box equals MoveAndCollide's result for that delta; t.prev is NOT touched (call SnapshotTransforms once per tick before moving). Returns which sides were hit, exactly as MoveAndCollide defines them.  <br /></td></tr>
+<tr class="memitem:ae694a835094f763ea1abbda33248255b" id="r_ae694a835094f763ea1abbda33248255b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae694a835094f763ea1abbda33248255b">SnapshotTransforms</a> (entt::registry &amp;reg)</td></tr>
+<tr class="memdesc:ae694a835094f763ea1abbda33248255b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records each entity's current position for interpolation. @requires called exactly once per fixed tick, before anything moves entities this tick. @ensures every <a class="el" href="structengine_1_1_transform.html" title="Where an entity is, plus last tick&#39;s position for render interpolation. pos is the entity&#39;s ANCHOR in...">Transform</a> has prev == pos.  <br /></td></tr>
+<tr class="memitem:a236679ca6610b429bc6ccab31976872c" id="r_a236679ca6610b429bc6ccab31976872c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a236679ca6610b429bc6ccab31976872c">UpdateAnimators</a> (entt::registry &amp;reg, double dt)</td></tr>
+<tr class="memdesc:a236679ca6610b429bc6ccab31976872c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances animators and pushes their current frame into the entity's <a class="el" href="structengine_1_1_sprite.html" title="Draws one atlas frame relative to the entity&#39;s anchor.">Sprite</a>. @requires dt &gt;= 0 and finite; each <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> satisfies its invariant (its <a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a> is still alive). @ensures for every entity with both <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> and <a class="el" href="structengine_1_1_sprite.html" title="Draws one atlas frame relative to the entity&#39;s anchor.">Sprite</a>: the animator advanced by dt and sprite.frame == animator.Frame() (-1 if nothing is playing). Entities with only one of the two are untouched.  <br /></td></tr>
+<tr class="memitem:a0788da2bb96bf2f5b6bb2f5c52a9503e" id="r_a0788da2bb96bf2f5b6bb2f5c52a9503e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0788da2bb96bf2f5b6bb2f5c52a9503e">ReapDead</a> (entt::registry &amp;reg)</td></tr>
+<tr class="memdesc:a0788da2bb96bf2f5b6bb2f5c52a9503e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys every entity tagged <a class="el" href="structengine_1_1_dead.html" title="Tag: destroy this entity as the next ReapDead.">Dead</a>. @requires not called while iterating a view over <span class="tt">reg</span>. @ensures no entity carries <a class="el" href="structengine_1_1_dead.html" title="Tag: destroy this entity as the next ReapDead.">Dead</a> afterwards; entities without the tag are untouched; handles to destroyed entities are invalid.  <br /></td></tr>
+<tr class="memitem:a4dae488d3cb64154a3076106ecd70192" id="r_a4dae488d3cb64154a3076106ecd70192"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4dae488d3cb64154a3076106ecd70192">DrawColliders</a> (const entt::registry &amp;reg, SDL_Renderer *renderer, SDL_FPoint camera, double alpha)</td></tr>
+<tr class="memdesc:a4dae488d3cb64154a3076106ecd70192"><td class="mdescLeft">&#160;</td><td class="mdescRight">Debug overlay: draws every <a class="el" href="structengine_1_1_collider.html" title="Axis-aligned collision box relative to the entity&#39;s anchor.">Collider</a> as a translucent box with an outline. @requires renderer is live; camera is the view's top-left in level pixels; 0 &lt;= alpha &lt;= 1. @ensures every entity with <a class="el" href="structengine_1_1_transform.html" title="Where an entity is, plus last tick&#39;s position for render interpolation. pos is the entity&#39;s ANCHOR in...">Transform</a> and <a class="el" href="structengine_1_1_collider.html" title="Axis-aligned collision box relative to the entity&#39;s anchor.">Collider</a> is drawn at its interpolated position; the blend mode is left as NONE (not restored to its previous value) and the draw color is unspecified. No component is modified.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -292,6 +319,40 @@ Variables</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a4dae488d3cb64154a3076106ecd70192" name="a4dae488d3cb64154a3076106ecd70192"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4dae488d3cb64154a3076106ecd70192">&#9670;&#160;</a></span>DrawColliders()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void engine::DrawColliders </td>
+          <td>(</td>
+          <td class="paramtype">const entt::registry &amp;</td>          <td class="paramname"><span class="paramname"><em>reg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SDL_Renderer *</td>          <td class="paramname"><span class="paramname"><em>renderer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SDL_FPoint</td>          <td class="paramname"><span class="paramname"><em>camera</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>alpha</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Debug overlay: draws every <a class="el" href="structengine_1_1_collider.html" title="Axis-aligned collision box relative to the entity&#39;s anchor.">Collider</a> as a translucent box with an outline. @requires renderer is live; camera is the view's top-left in level pixels; 0 &lt;= alpha &lt;= 1. @ensures every entity with <a class="el" href="structengine_1_1_transform.html" title="Where an entity is, plus last tick&#39;s position for render interpolation. pos is the entity&#39;s ANCHOR in...">Transform</a> and <a class="el" href="structengine_1_1_collider.html" title="Axis-aligned collision box relative to the entity&#39;s anchor.">Collider</a> is drawn at its interpolated position; the blend mode is left as NONE (not restored to its previous value) and the draw color is unspecified. No component is modified. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd><span class="tt">reg</span> unchanged (const). </dd></dl>
+
+</div>
+</div>
 <a id="ae50ec6faec79f32cee70e163aeb04ac1" name="ae50ec6faec79f32cee70e163aeb04ac1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae50ec6faec79f32cee70e163aeb04ac1">&#9670;&#160;</a></span>IsOnFloor()</h2>
 
@@ -379,6 +440,45 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a12b2b5e498215c6cc803709aa5784093" name="a12b2b5e498215c6cc803709aa5784093"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12b2b5e498215c6cc803709aa5784093">&#9670;&#160;</a></span>MoveEntity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structengine_1_1_move_result.html">MoveResult</a> engine::MoveEntity </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classengine_1_1_tilemap.html">Tilemap</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>map</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structengine_1_1_transform.html">Transform</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structengine_1_1_collider.html">Collider</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SDL_FPoint</td>          <td class="paramname"><span class="paramname"><em>delta</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>dropThrough</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Moves an entity by <span class="tt">delta</span> with tile collision @requires map satisfies <a class="el" href="classengine_1_1_tilemap.html" title="A dense grid of collision tiles in world space (cell (c, r) covers pixels [c*ts, (c+1)*ts) x [r*ts,...">Tilemap</a>'s invariant; c satisfies <a class="el" href="structengine_1_1_collider.html" title="Axis-aligned collision box relative to the entity&#39;s anchor.">Collider</a>'s invariant; delta finite; t.pos has magnitude &lt; 4096 (so the position round trip stays far below the 1e-3 px collision tolerance); the entity does not start embedded in solid tiles. @ensures t.pos is updated so the world box equals MoveAndCollide's result for that delta; t.prev is NOT touched (call SnapshotTransforms once per tick before moving). Returns which sides were hit, exactly as MoveAndCollide defines them. </p>
+<p>Intended order within one fixed tick: SnapshotTransforms -&gt; game systems that move entities (MoveEntity, AI, ...) -&gt; UpdateAnimators -&gt; ReapDead Per rendered frame: <a class="el" href="classengine_1_1_sprite_renderer.html#aef8a01191288707c889e13b97a0a939c" title="Draws every visible, in-view sprite. @requires renderer is the one the sprites&#39; atlases were loaded w...">SpriteRenderer::Draw</a> (between the background and foreground tile passes). </p><dl class="section invariant"><dt>Invariant</dt><dd>map unchanged; c unchanged. </dd></dl>
+
+</div>
+</div>
 <a id="ac1c3d53b202e23ced92117e7662a4a11" name="ac1c3d53b202e23ced92117e7662a4a11"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac1c3d53b202e23ced92117e7662a4a11">&#9670;&#160;</a></span>OverlapsSolid()</h2>
 
@@ -400,6 +500,102 @@ Variables</h2></td></tr>
 
 <p>Does the box overlap any Solid tile? @requires box.w &gt; 0, box.h &gt; 0. @ensures true if some Solid tile (counting the outside tile beyond the map edges) overlaps the box by more than ~1e-3 px on both axes; OneWay tiles are ignored. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>stateless; map unchanged. </dd></dl>
+
+</div>
+</div>
+<a id="a0788da2bb96bf2f5b6bb2f5c52a9503e" name="a0788da2bb96bf2f5b6bb2f5c52a9503e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0788da2bb96bf2f5b6bb2f5c52a9503e">&#9670;&#160;</a></span>ReapDead()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void engine::ReapDead </td>
+          <td>(</td>
+          <td class="paramtype">entt::registry &amp;</td>          <td class="paramname"><span class="paramname"><em>reg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Destroys every entity tagged <a class="el" href="structengine_1_1_dead.html" title="Tag: destroy this entity as the next ReapDead.">Dead</a>. @requires not called while iterating a view over <span class="tt">reg</span>. @ensures no entity carries <a class="el" href="structengine_1_1_dead.html" title="Tag: destroy this entity as the next ReapDead.">Dead</a> afterwards; entities without the tag are untouched; handles to destroyed entities are invalid. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>none beyond the above. </dd></dl>
+
+</div>
+</div>
+<a id="ae694a835094f763ea1abbda33248255b" name="ae694a835094f763ea1abbda33248255b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae694a835094f763ea1abbda33248255b">&#9670;&#160;</a></span>SnapshotTransforms()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void engine::SnapshotTransforms </td>
+          <td>(</td>
+          <td class="paramtype">entt::registry &amp;</td>          <td class="paramname"><span class="paramname"><em>reg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Records each entity's current position for interpolation. @requires called exactly once per fixed tick, before anything moves entities this tick. @ensures every <a class="el" href="structengine_1_1_transform.html" title="Where an entity is, plus last tick&#39;s position for render interpolation. pos is the entity&#39;s ANCHOR in...">Transform</a> has prev == pos. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>only <a class="el" href="structengine_1_1_transform.html#a0f6c748ffc03cb90641e2b72a65de252">Transform::prev</a> is written. </dd></dl>
+
+</div>
+</div>
+<a id="a236679ca6610b429bc6ccab31976872c" name="a236679ca6610b429bc6ccab31976872c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a236679ca6610b429bc6ccab31976872c">&#9670;&#160;</a></span>UpdateAnimators()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void engine::UpdateAnimators </td>
+          <td>(</td>
+          <td class="paramtype">entt::registry &amp;</td>          <td class="paramname"><span class="paramname"><em>reg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advances animators and pushes their current frame into the entity's <a class="el" href="structengine_1_1_sprite.html" title="Draws one atlas frame relative to the entity&#39;s anchor.">Sprite</a>. @requires dt &gt;= 0 and finite; each <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> satisfies its invariant (its <a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a> is still alive). @ensures for every entity with both <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> and <a class="el" href="structengine_1_1_sprite.html" title="Draws one atlas frame relative to the entity&#39;s anchor.">Sprite</a>: the animator advanced by dt and sprite.frame == animator.Frame() (-1 if nothing is playing). Entities with only one of the two are untouched. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>only <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> state and <a class="el" href="structengine_1_1_sprite.html#aed50554c8b083b0b4fcb6807dacd7f22">Sprite::frame</a> are written. </dd></dl>
+
+</div>
+</div>
+<a id="a39daca25066c2e24b2bb0c5da8179822" name="a39daca25066c2e24b2bb0c5da8179822"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39daca25066c2e24b2bb0c5da8179822">&#9670;&#160;</a></span>WorldBox()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">SDL_FRect engine::WorldBox </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structengine_1_1_transform.html">Transform</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structengine_1_1_collider.html">Collider</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>World-space AABB of an entity's collider. @requires t and c satisty their invariants. @ensures returns {t.pos + c.local offset, c.local size}. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>pure. </dd></dl>
 
 </div>
 </div>

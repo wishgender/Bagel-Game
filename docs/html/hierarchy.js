@@ -8,6 +8,9 @@ var hierarchy =
     [ "engine::AssetManager", "classengine_1_1_asset_manager.html", null ],
     [ "engine::Atlas", "classengine_1_1_atlas.html", null ],
     [ "engine::Camera", "classengine_1_1_camera.html", null ],
+    [ "engine::Collider", "structengine_1_1_collider.html", null ],
+    [ "engine::Dead", "structengine_1_1_dead.html", null ],
+    [ "engine::EntityWorld", "classengine_1_1_entity_world.html", null ],
     [ "engine::Game", "classengine_1_1_game.html", [
       [ "TestGame", "class_test_game.html", null ]
     ] ],
@@ -15,6 +18,7 @@ var hierarchy =
     [ "engine::LdtkEntity", "structengine_1_1_ldtk_entity.html", null ],
     [ "engine::LdtkLevel", "structengine_1_1_ldtk_level.html", null ],
     [ "engine::LdtkOptions", "structengine_1_1_ldtk_options.html", null ],
+    [ "engine::LdtkSource", "structengine_1_1_ldtk_source.html", null ],
     [ "engine::LdtkTile", "structengine_1_1_ldtk_tile.html", null ],
     [ "engine::LdtkTileLayer", "structengine_1_1_ldtk_tile_layer.html", null ],
     [ "engine::LdtkWorld", "classengine_1_1_ldtk_world.html", null ],
@@ -22,6 +26,8 @@ var hierarchy =
     [ "engine::MoveResult", "structengine_1_1_move_result.html", null ],
     [ "engine::Slice", "structengine_1_1_slice.html", null ],
     [ "engine::SliceKey", "structengine_1_1_slice_key.html", null ],
+    [ "engine::Sprite", "structengine_1_1_sprite.html", null ],
+    [ "engine::SpriteRenderer", "classengine_1_1_sprite_renderer.html", null ],
     [ "engine::AssetManager::Stats", "structengine_1_1_asset_manager_1_1_stats.html", null ],
     [ "engine::Texture", "classengine_1_1_texture.html", null ],
     [ "engine::Tilemap", "classengine_1_1_tilemap.html", null ],

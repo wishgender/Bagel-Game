@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['moveresult_0',['MoveResult',['../structengine_1_1_move_result.html',1,'engine']]]
+  ['input_0',['Input',['../classengine_1_1_input.html',1,'engine']]]
 ];

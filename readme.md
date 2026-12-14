@@ -22,10 +22,10 @@ The following are what I want to implement before working on player movement and
   * ~~Draw LDtk tile and auto-layers from their tileset with visible-range culling.~~
 * ~~Asset manager:~~
   * ~~A central cache for textures, atlases, and sounds keyed by path, owning their lifetimes.~~
-* Entities and components
-  * A transform with previous and current position (for interpolation)
-  * sprite plus animator
-  * collider
+* ~~Entities and components~~
+  * ~~A transform with previous and current position (for interpolation)~~
+  * ~~sprite plus animator~~
+  * ~~collider~~
 * Debug tooling - Dear ImGui overlay
   * collision box visualization
   * frame-time display
