@@ -126,8 +126,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:adf89d03c4b274e1792794b40812c5426"><td class="mdescLeft">&#160;</td><td class="mdescRight">Installs the default bindings. @requires none (SDL need not be initialized yet). @ensures all queries false/0; keys A/D/W/S + arrows, Space/K jump, J/X attack, L/LShift dash, Esc pause, plus matching gamepad buttons; no gamepad is held until the first SDL_EVENT_GAMEPAD_ADDED reaches OnEvent.  <br /></td></tr>
 <tr class="memitem:abf09c873854573288877dd992e4d4dac" id="r_abf09c873854573288877dd992e4d4dac"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abf09c873854573288877dd992e4d4dac">~Input</a> ()</td></tr>
 <tr class="memdesc:abf09c873854573288877dd992e4d4dac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the gamepad if still open. @requires if a gamepad is held, SDL has not been shut down (call <a class="el" href="#ad8f90535242e4b4b3f51558efaa5136f" title="Closes the held gamepad. @requires SDL has not been shut down. @ensures no gamepad is open; idempoten...">Shutdown()</a> first otherwise). @ensures no gamepad open.  <br /></td></tr>
-<tr class="memitem:a267f252b10051728c310c82e856b85bd" id="r_a267f252b10051728c310c82e856b85bd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a267f252b10051728c310c82e856b85bd">Input</a> (const Input &amp;)=delete</td></tr>
-<tr class="memitem:a879fcbc85fb36efdc2468fbefda6ef77" id="r_a879fcbc85fb36efdc2468fbefda6ef77"><td class="memItemLeft"><a class="el" href="#adf89d03c4b274e1792794b40812c5426">Input</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a879fcbc85fb36efdc2468fbefda6ef77">operator=</a> (const <a class="el" href="#adf89d03c4b274e1792794b40812c5426">Input</a> &amp;)=delete</td></tr>
+<tr class="memitem:a267f252b10051728c310c82e856b85bd" id="r_a267f252b10051728c310c82e856b85bd"><td class="memItemLeft"><a id="a267f252b10051728c310c82e856b85bd" name="a267f252b10051728c310c82e856b85bd"></a>
+&#160;</td><td class="memItemRight"><b>Input</b> (const Input &amp;)=delete</td></tr>
+<tr class="memitem:a879fcbc85fb36efdc2468fbefda6ef77" id="r_a879fcbc85fb36efdc2468fbefda6ef77"><td class="memItemLeft"><a id="a879fcbc85fb36efdc2468fbefda6ef77" name="a879fcbc85fb36efdc2468fbefda6ef77"></a>
+<a class="el" href="#adf89d03c4b274e1792794b40812c5426">Input</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const <a class="el" href="#adf89d03c4b274e1792794b40812c5426">Input</a> &amp;)=delete</td></tr>
 <tr class="memitem:ae2d98bcf0f1123780fb74bc475c2c004" id="r_ae2d98bcf0f1123780fb74bc475c2c004"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae2d98bcf0f1123780fb74bc475c2c004">OnEvent</a> (const SDL_Event &amp;e)</td></tr>
 <tr class="memdesc:ae2d98bcf0f1123780fb74bc475c2c004"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feeds one SDL event into the raw state. @requires none (any event is accepted; unrelated events are ignored). @ensures raw key state updated; presses of bound keys/buttons latched; gamepad hot-plug and window-focus-loss handled (focus loss releases all keys). Snapshot queries do NOT change until the next BeginTick.  <br /></td></tr>
 <tr class="memitem:a38d2f2bb87778d605f1b9f61cc7f91d5" id="r_a38d2f2bb87778d605f1b9f61cc7f91d5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a38d2f2bb87778d605f1b9f61cc7f91d5">BeginTick</a> ()</td></tr>
@@ -136,24 +138,24 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:acecec1a7a7ef335390d303b1b75044b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the tick. @requires matched with the preceding BeginTick. @ensures latched presses cleared; previous-down state saved for edge detection; every press age increased by one (saturating).  <br /></td></tr>
 <tr class="memitem:ad8f90535242e4b4b3f51558efaa5136f" id="r_ad8f90535242e4b4b3f51558efaa5136f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad8f90535242e4b4b3f51558efaa5136f">Shutdown</a> ()</td></tr>
 <tr class="memdesc:ad8f90535242e4b4b3f51558efaa5136f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the held gamepad. @requires SDL has not been shut down. @ensures no gamepad is open; idempotent.  <br /></td></tr>
-<tr class="memitem:aa54dd62dc3bbafaa2fed5100d834c661" id="r_aa54dd62dc3bbafaa2fed5100d834c661"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa54dd62dc3bbafaa2fed5100d834c661">Down</a> (<a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a> a) const</td></tr>
-<tr class="memdesc:aa54dd62dc3bbafaa2fed5100d834c661"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is the action held this tick. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures true if held or latched (see I4).  <br /></td></tr>
-<tr class="memitem:a8e7883f68f25d08d16930e53cc74804f" id="r_a8e7883f68f25d08d16930e53cc74804f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8e7883f68f25d08d16930e53cc74804f">Pressed</a> (<a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a> a) const</td></tr>
-<tr class="memdesc:a8e7883f68f25d08d16930e53cc74804f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Went down this tick. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures true for exactly one tick per press, even for sub-tick taps.  <br /></td></tr>
-<tr class="memitem:a06178538981e6713433f36c9b01689f1" id="r_a06178538981e6713433f36c9b01689f1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a06178538981e6713433f36c9b01689f1">Released</a> (<a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a> a) const</td></tr>
-<tr class="memdesc:a06178538981e6713433f36c9b01689f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Went up this tick. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures true for exactly one tick per release.  <br /></td></tr>
-<tr class="memitem:aad881017a0cc946fcbf2455f0d2ee1cd" id="r_aad881017a0cc946fcbf2455f0d2ee1cd"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aad881017a0cc946fcbf2455f0d2ee1cd">Value</a> (<a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a> a) const</td></tr>
-<tr class="memdesc:aad881017a0cc946fcbf2455f0d2ee1cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Analog strength. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures result in [0, 1]; digital sources give 0 or 1; stick deadzone is rescaled.  <br /></td></tr>
-<tr class="memitem:aa9ba2a83bec9ef9663a1255f5bef8d9d" id="r_aa9ba2a83bec9ef9663a1255f5bef8d9d"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aa9ba2a83bec9ef9663a1255f5bef8d9d">Axis</a> (<a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a> neg, <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a> pos) const</td></tr>
-<tr class="memdesc:aa9ba2a83bec9ef9663a1255f5bef8d9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signed axis from two opposing actions. @requires neg, pos != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures returns clamp(Value(pos) - Value(neg), -1, 1); both held gives 0.  <br /></td></tr>
-<tr class="memitem:a6607799fdd1cfec8f617e2288ab887db" id="r_a6607799fdd1cfec8f617e2288ab887db"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6607799fdd1cfec8f617e2288ab887db">ConsumePress</a> (<a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a> a, int bufferTicks)</td></tr>
-<tr class="memdesc:a6607799fdd1cfec8f617e2288ab887db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Jump-buffer helper: spends a recent press. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>; bufferTicks &gt;= 0; called during a tick. @ensures Returns true if <span class="tt">a</span> was pressed within the last bufferTicks ticks (this tick counts as age 0) and that press has not been consumed. On true the press is consumed, so repeat calls return false until the next press. On false nothing changes.  <br /></td></tr>
-<tr class="memitem:a7336f7fa4bbcd2dc93443827294f77b9" id="r_a7336f7fa4bbcd2dc93443827294f77b9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7336f7fa4bbcd2dc93443827294f77b9">ClearBindings</a> (<a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a> a)</td></tr>
-<tr class="memdesc:a7336f7fa4bbcd2dc93443827294f77b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes all key and button bindings for an action. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures the action can no longer be triggered until rebound.  <br /></td></tr>
-<tr class="memitem:a3e9eb11b2a09e13804e4c75008db5e7e" id="r_a3e9eb11b2a09e13804e4c75008db5e7e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3e9eb11b2a09e13804e4c75008db5e7e">BindKey</a> (<a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a> a, SDL_Scancode key)</td></tr>
-<tr class="memdesc:a3e9eb11b2a09e13804e4c75008db5e7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a keyboard binding. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures key appended (duplicates allowed) if 0 &lt; key &lt; SDL_SCANCODE_COUNT; otherwise ignored. Takes effect on the next OnEvent / BeginTick.  <br /></td></tr>
-<tr class="memitem:a1448da1b93f1167a7fd9ef9cd28b47a3" id="r_a1448da1b93f1167a7fd9ef9cd28b47a3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1448da1b93f1167a7fd9ef9cd28b47a3">BindButton</a> (<a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a> a, SDL_GamepadButton button)</td></tr>
-<tr class="memdesc:a1448da1b93f1167a7fd9ef9cd28b47a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a gamepad-button binding. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures button appended (duplicates allowed).  <br /></td></tr>
+<tr class="memitem:aa54dd62dc3bbafaa2fed5100d834c661" id="r_aa54dd62dc3bbafaa2fed5100d834c661"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa54dd62dc3bbafaa2fed5100d834c661">Down</a> (Action a) const</td></tr>
+<tr class="memdesc:aa54dd62dc3bbafaa2fed5100d834c661"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is the action held this tick. @requires a != Action::Count. @ensures true &lt;=&gt; held or latched (see I4).  <br /></td></tr>
+<tr class="memitem:a8e7883f68f25d08d16930e53cc74804f" id="r_a8e7883f68f25d08d16930e53cc74804f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8e7883f68f25d08d16930e53cc74804f">Pressed</a> (Action a) const</td></tr>
+<tr class="memdesc:a8e7883f68f25d08d16930e53cc74804f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Went down this tick. @requires a != Action::Count. @ensures true for exactly one tick per press, even for sub-tick taps.  <br /></td></tr>
+<tr class="memitem:a06178538981e6713433f36c9b01689f1" id="r_a06178538981e6713433f36c9b01689f1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a06178538981e6713433f36c9b01689f1">Released</a> (Action a) const</td></tr>
+<tr class="memdesc:a06178538981e6713433f36c9b01689f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Went up this tick. @requires a != Action::Count. @ensures true for exactly one tick per release.  <br /></td></tr>
+<tr class="memitem:aad881017a0cc946fcbf2455f0d2ee1cd" id="r_aad881017a0cc946fcbf2455f0d2ee1cd"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aad881017a0cc946fcbf2455f0d2ee1cd">Value</a> (Action a) const</td></tr>
+<tr class="memdesc:aad881017a0cc946fcbf2455f0d2ee1cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Analog strength. @requires a != Action::Count. @ensures result in [0, 1]; digital sources give 0 or 1; stick deadzone is rescaled.  <br /></td></tr>
+<tr class="memitem:aa9ba2a83bec9ef9663a1255f5bef8d9d" id="r_aa9ba2a83bec9ef9663a1255f5bef8d9d"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aa9ba2a83bec9ef9663a1255f5bef8d9d">Axis</a> (Action neg, Action pos) const</td></tr>
+<tr class="memdesc:aa9ba2a83bec9ef9663a1255f5bef8d9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signed axis from two opposing actions. @requires neg, pos != Action::Count. @ensures returns clamp(Value(pos) - Value(neg), -1, 1); both held gives 0.  <br /></td></tr>
+<tr class="memitem:a6607799fdd1cfec8f617e2288ab887db" id="r_a6607799fdd1cfec8f617e2288ab887db"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6607799fdd1cfec8f617e2288ab887db">ConsumePress</a> (Action a, int bufferTicks)</td></tr>
+<tr class="memdesc:a6607799fdd1cfec8f617e2288ab887db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Jump-buffer helper: spends a recent press. @requires a != Action::Count; bufferTicks &gt;= 0; called during a tick. @ensures Returns true &lt;=&gt; <span class="tt">a</span> was pressed within the last bufferTicks ticks (this tick counts as age 0) and that press has not been consumed. On true the press is consumed, so repeat calls return false until the next press. On false nothing changes.  <br /></td></tr>
+<tr class="memitem:a7336f7fa4bbcd2dc93443827294f77b9" id="r_a7336f7fa4bbcd2dc93443827294f77b9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7336f7fa4bbcd2dc93443827294f77b9">ClearBindings</a> (Action a)</td></tr>
+<tr class="memdesc:a7336f7fa4bbcd2dc93443827294f77b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes all key and button bindings for an action. @requires a != Action::Count. @ensures the action can no longer be triggered until rebound.  <br /></td></tr>
+<tr class="memitem:a3e9eb11b2a09e13804e4c75008db5e7e" id="r_a3e9eb11b2a09e13804e4c75008db5e7e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3e9eb11b2a09e13804e4c75008db5e7e">BindKey</a> (Action a, SDL_Scancode key)</td></tr>
+<tr class="memdesc:a3e9eb11b2a09e13804e4c75008db5e7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a keyboard binding. @requires a != Action::Count. @ensures key appended (duplicates allowed) &lt;=&gt; 0 &lt; key &lt; SDL_SCANCODE_COUNT; otherwise ignored. Takes effect on the next OnEvent / BeginTick.  <br /></td></tr>
+<tr class="memitem:a1448da1b93f1167a7fd9ef9cd28b47a3" id="r_a1448da1b93f1167a7fd9ef9cd28b47a3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1448da1b93f1167a7fd9ef9cd28b47a3">BindButton</a> (Action a, SDL_GamepadButton button)</td></tr>
+<tr class="memdesc:a1448da1b93f1167a7fd9ef9cd28b47a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a gamepad-button binding. @requires a != Action::Count. @ensures button appended (duplicates allowed).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Maps keyboard and one gamepad onto Actions, with per-tick edge detection and press buffering. </p>
@@ -161,7 +163,7 @@ Public Member Functions</h2></td></tr>
 <dl class="section invariant"><dt>Invariant</dt><dd>(I1) Queries return the snapshot from the most recent BeginTick (all false/0 before the first), regardless of events received since. (I2) Pressed(a) implies Down(a); Released(a) implies !Down(a); never both. (I3) 0 &lt;= Value(a) &lt;= 1; -1 &lt;= Axis(n, p) &lt;= 1. (I4) Down(a) holds if Value(a) &gt;= 0.5 OR a press was latched since the previous tick, so a tap shorter than one tick still reads Down and Pressed for exactly one tick (Value may stay 0 for such a tap). (I5) Every scancode stored in a binding is in (0, SDL_SCANCODE_COUNT). (I6) The held gamepad is null or open; at most one is held. Main thread only. </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="adf89d03c4b274e1792794b40812c5426" name="adf89d03c4b274e1792794b40812c5426"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adf89d03c4b274e1792794b40812c5426">&#9670;&#160;</a></span>Input() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#adf89d03c4b274e1792794b40812c5426">&#9670;&#160;</a></span>Input()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -208,31 +210,6 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a267f252b10051728c310c82e856b85bd" name="a267f252b10051728c310c82e856b85bd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a267f252b10051728c310c82e856b85bd">&#9670;&#160;</a></span>Input() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">engine::Input::Input </td>
-          <td>(</td>
-          <td class="paramtype">const Input &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aa9ba2a83bec9ef9663a1255f5bef8d9d" name="aa9ba2a83bec9ef9663a1255f5bef8d9d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa9ba2a83bec9ef9663a1255f5bef8d9d">&#9670;&#160;</a></span>Axis()</h2>
@@ -243,17 +220,17 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">float engine::Input::Axis </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a></td>          <td class="paramname"><span class="paramname"><em>neg</em></span>, </td>
+          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>neg</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a></td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;) const</td>
+          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;) const</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Signed axis from two opposing actions. @requires neg, pos != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures returns clamp(Value(pos) - Value(neg), -1, 1); both held gives 0. </p>
+<p>Signed axis from two opposing actions. @requires neg, pos != Action::Count. @ensures returns clamp(Value(pos) - Value(neg), -1, 1); both held gives 0. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -287,7 +264,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void engine::Input::BindButton </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a></td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -297,7 +274,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Adds a gamepad-button binding. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures button appended (duplicates allowed). </p>
+<p>Adds a gamepad-button binding. @requires a != Action::Count. @ensures button appended (duplicates allowed). </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved. </dd></dl>
 
 </div>
@@ -311,7 +288,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void engine::Input::BindKey </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a></td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -321,7 +298,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Adds a keyboard binding. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures key appended (duplicates allowed) if 0 &lt; key &lt; SDL_SCANCODE_COUNT; otherwise ignored. Takes effect on the next OnEvent / BeginTick. </p>
+<p>Adds a keyboard binding. @requires a != Action::Count. @ensures key appended (duplicates allowed) &lt;=&gt; 0 &lt; key &lt; SDL_SCANCODE_COUNT; otherwise ignored. Takes effect on the next OnEvent / BeginTick. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I5. </dd></dl>
 
 </div>
@@ -335,13 +312,13 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void engine::Input::ClearBindings </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a></td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
+          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Removes all key and button bindings for an action. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures the action can no longer be triggered until rebound. </p>
+<p>Removes all key and button bindings for an action. @requires a != Action::Count. @ensures the action can no longer be triggered until rebound. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I5. </dd></dl>
 
 </div>
@@ -355,7 +332,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">bool engine::Input::ConsumePress </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a></td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -365,7 +342,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Jump-buffer helper: spends a recent press. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>; bufferTicks &gt;= 0; called during a tick. @ensures Returns true if <span class="tt">a</span> was pressed within the last bufferTicks ticks (this tick counts as age 0) and that press has not been consumed. On true the press is consumed, so repeat calls return false until the next press. On false nothing changes. </p>
+<p>Jump-buffer helper: spends a recent press. @requires a != Action::Count; bufferTicks &gt;= 0; called during a tick. @ensures Returns true &lt;=&gt; <span class="tt">a</span> was pressed within the last bufferTicks ticks (this tick counts as age 0) and that press has not been consumed. On true the press is consumed, so repeat calls return false until the next press. On false nothing changes. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I6; only the press age of <span class="tt">a</span> is modified. </dd></dl>
 
 </div>
@@ -382,7 +359,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">bool engine::Input::Down </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a></td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
+          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -393,7 +370,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Is the action held this tick. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures true if held or latched (see I4). </p>
+<p>Is the action held this tick. @requires a != Action::Count. @ensures true &lt;=&gt; held or latched (see I4). </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -438,31 +415,6 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a879fcbc85fb36efdc2468fbefda6ef77" name="a879fcbc85fb36efdc2468fbefda6ef77"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a879fcbc85fb36efdc2468fbefda6ef77">&#9670;&#160;</a></span>operator=()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#adf89d03c4b274e1792794b40812c5426">Input</a> &amp; engine::Input::operator= </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="#adf89d03c4b274e1792794b40812c5426">Input</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a8e7883f68f25d08d16930e53cc74804f" name="a8e7883f68f25d08d16930e53cc74804f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8e7883f68f25d08d16930e53cc74804f">&#9670;&#160;</a></span>Pressed()</h2>
 
@@ -475,7 +427,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">bool engine::Input::Pressed </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a></td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
+          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -486,7 +438,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Went down this tick. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures true for exactly one tick per press, even for sub-tick taps. </p>
+<p>Went down this tick. @requires a != Action::Count. @ensures true for exactly one tick per press, even for sub-tick taps. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -503,7 +455,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">bool engine::Input::Released </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a></td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
+          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -514,7 +466,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Went up this tick. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures true for exactly one tick per release. </p>
+<p>Went up this tick. @requires a != Action::Count. @ensures true for exactly one tick per release. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -551,7 +503,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">float engine::Input::Value </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076">Action</a></td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
+          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -562,14 +514,14 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Analog strength. @requires a != <a class="el" href="namespaceengine.html#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>. @ensures result in [0, 1]; digital sources give 0 or 1; stick deadzone is rescaled. </p>
+<p>Analog strength. @requires a != Action::Count. @ensures result in [0, 1]; digital sources give 0 or 1; stick deadzone is rescaled. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>engine/include/engine/<a class="el" href="_input_8hpp_source.html">Input.hpp</a></li>
-<li>engine/src/core/<a class="el" href="_input_8cpp.html">Input.cpp</a></li>
+<li>engine/src/core/<b>Input.cpp</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -584,7 +536,7 @@ Public Member Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="classengine_1_1_input.html">Input</a></li>
+    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="classengine_1_1_input.html">Input</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

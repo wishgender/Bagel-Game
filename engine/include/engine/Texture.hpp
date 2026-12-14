@@ -45,7 +45,7 @@ public:
     /**
      * @brief Loads an image file into a static RGBA texture with nearest-neighbor scaling and alpha blending.
      * @requires r is a live renderer; path names a readable image stb_image can decode.
-     * @ensures  Any previous texture is released first. Returns true if the texture was created;
+     * @ensures  Any previous texture is released first. Returns true <=> the texture was created;
      *           then Valid() and Width()/Height() equal the image size. On false, !Valid().
      * @invariant preserves I1-I3.
      */
@@ -54,16 +54,16 @@ public:
     /** @brief Destroys the texture if any. @requires if Valid(), the creating renderer is alive. @ensures !Valid(); idempotent. @invariant preserves I1-I3. */
     void Reset();
 
-    /** @brief Raw handle (non-owning). @requires none. @ensures non-null if Valid(); do not destroy it. @invariant preserved (const). */
+    /** @brief Raw handle (non-owning). @requires none. @ensures non-null <=> Valid(); do not destroy it. @invariant preserved (const). */
     SDL_Texture* Get() const { return m_tex; }
     
-    /** @brief Pixel width. @requires none. @ensures > 0 if Valid(), else 0. @invariant preserved (const). */
+    /** @brief Pixel width. @requires none. @ensures > 0 <=> Valid(), else 0. @invariant preserved (const). */
     int Width() const { return m_w; }
 
-    /** @brief Pixel height. @requires none. @ensures > 0 if Valid(), else 0. @invariant preserved (const). */
+    /** @brief Pixel height. @requires none. @ensures > 0 <=> Valid(), else 0. @invariant preserved (const). */
     int Height() const { return m_h; }
 
-    /** @brief Holds a texture? @requires none. @ensures true if a texture is owned. @invariant preserved (const). */
+    /** @brief Holds a texture? @requires none. @ensures true <=> a texture is owned. @invariant preserved (const). */
     bool Valid() const { return m_tex != nullptr; }
 
     private:

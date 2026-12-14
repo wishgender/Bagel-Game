@@ -127,13 +127,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a89b5f4fff4366574dd58c594f3b69f87" id="r_a89b5f4fff4366574dd58c594f3b69f87"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a89b5f4fff4366574dd58c594f3b69f87">Update</a> (double dt)</td></tr>
 <tr class="memdesc:a89b5f4fff4366574dd58c594f3b69f87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances time. @requires dt &gt;= 0 and finite. @ensures elapsed time grows by dt; the selected animation is unchanged.  <br /></td></tr>
 <tr class="memitem:aa1a1a5fd13e722d98adf90d3c40d9f00" id="r_aa1a1a5fd13e722d98adf90d3c40d9f00"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aa1a1a5fd13e722d98adf90d3c40d9f00">Frame</a> () const</td></tr>
-<tr class="memdesc:aa1a1a5fd13e722d98adf90d3c40d9f00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current atlas frame index. @requires I2. @ensures -1 if nothing is playing. Looping: the frame at (time mod totalDuration). Non-looping: the frame at time, holding the last frame once time &gt;= totalDuration.  <br /></td></tr>
+<tr class="memdesc:aa1a1a5fd13e722d98adf90d3c40d9f00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current atlas frame index. @requires I2. @ensures -1 &lt;=&gt; nothing is playing. Looping: the frame at (time mod totalDuration). Non-looping: the frame at time, holding the last frame once time &gt;= totalDuration.  <br /></td></tr>
 <tr class="memitem:afe6d955b3d2810d893839f0ff47d519c" id="r_afe6d955b3d2810d893839f0ff47d519c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afe6d955b3d2810d893839f0ff47d519c">Finished</a> () const</td></tr>
-<tr class="memdesc:afe6d955b3d2810d893839f0ff47d519c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Has a one-shot finished? @requires I2. @ensures true if an animation is selected, is non-looping, and its full duration has elapsed; always false for looping or nothing.  <br /></td></tr>
+<tr class="memdesc:afe6d955b3d2810d893839f0ff47d519c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Has a one-shot finished? @requires I2. @ensures true &lt;=&gt; an animation is selected, is non-looping, and its full duration has elapsed; always false for looping or nothing.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Plays one <a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a> by elapsed time. Advanced from the fixed Update so timing is deterministic. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) time &gt;= 0. (I2) The <a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a> pointer is null or points into an <a class="el" href="classengine_1_1_atlas.html" title="A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid)...">Atlas</a> that is neither reloaded, reset, nor destroyed while this <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> uses it. (I3) <a class="el" href="#aa1a1a5fd13e722d98adf90d3c40d9f00" title="Current atlas frame index. @requires I2. @ensures -1 if nothing is playing. Looping: the frame at (ti...">Frame()</a> == -1 if nothing is playing; otherwise it is a valid frame of that <a class="el" href="classengine_1_1_atlas.html" title="A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid)...">Atlas</a>. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>(I1) time &gt;= 0. (I2) The <a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a> pointer is null or points into an <a class="el" href="classengine_1_1_atlas.html" title="A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid)...">Atlas</a> that is neither reloaded, reset, nor destroyed while this <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> uses it. (I3) <a class="el" href="#aa1a1a5fd13e722d98adf90d3c40d9f00" title="Current atlas frame index. @requires I2. @ensures -1 &lt;=&gt; nothing is playing. Looping: the frame at (t...">Frame()</a> == -1 &lt;=&gt; nothing is playing; otherwise it is a valid frame of that <a class="el" href="classengine_1_1_atlas.html" title="A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid)...">Atlas</a>. </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="afe6d955b3d2810d893839f0ff47d519c" name="afe6d955b3d2810d893839f0ff47d519c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afe6d955b3d2810d893839f0ff47d519c">&#9670;&#160;</a></span>Finished()</h2>
@@ -158,7 +158,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Has a one-shot finished? @requires I2. @ensures true if an animation is selected, is non-looping, and its full duration has elapsed; always false for looping or nothing. </p>
+<p>Has a one-shot finished? @requires I2. @ensures true &lt;=&gt; an animation is selected, is non-looping, and its full duration has elapsed; always false for looping or nothing. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -186,7 +186,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Current atlas frame index. @requires I2. @ensures -1 if nothing is playing. Looping: the frame at (time mod totalDuration). Non-looping: the frame at time, holding the last frame once time &gt;= totalDuration. </p>
+<p>Current atlas frame index. @requires I2. @ensures -1 &lt;=&gt; nothing is playing. Looping: the frame at (time mod totalDuration). Non-looping: the frame at time, holding the last frame once time &gt;= totalDuration. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -272,7 +272,7 @@ Public Member Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="classengine_1_1_animator.html">Animator</a></li>
+    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="classengine_1_1_animator.html">Animator</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

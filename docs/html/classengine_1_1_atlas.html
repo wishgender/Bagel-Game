@@ -123,15 +123,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classengine_1_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a7677b3855deab21c863553b1b4eece1f" id="r_a7677b3855deab21c863553b1b4eece1f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7677b3855deab21c863553b1b4eece1f">Load</a> (SDL_Renderer *r, const std::string &amp;jsonPath)</td></tr>
-<tr class="memdesc:a7677b3855deab21c863553b1b4eece1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads an Aseprite JSON export (array or hash) and its PNG, which must sit beside the JSON. @requires r is a live renderer; jsonPath is a readable Aseprite export (tags exported to get animations); frame rects lie inside the image (not validated); no <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> or other pointer into the old contents is still in use (I6). @ensures Returns true if the JSON parsed, the texture loaded, and &gt;= 1 frame exists. Then: frames are in export order, tags become animations (bad tags are skipped with a log), slices are loaded and sorted. On false the atlas is empty. Never throws.  <br /></td></tr>
+<tr class="memdesc:a7677b3855deab21c863553b1b4eece1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads an Aseprite JSON export (array or hash) and its PNG, which must sit beside the JSON. @requires r is a live renderer; jsonPath is a readable Aseprite export (tags exported to get animations); frame rects lie inside the image (not validated); no <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> or other pointer into the old contents is still in use (I6). @ensures Returns true &lt;=&gt; the JSON parsed, the texture loaded, and &gt;= 1 frame exists. Then: frames are in export order, tags become animations (bad tags are skipped with a log), slices are loaded and sorted. On false the atlas is empty. Never throws.  <br /></td></tr>
 <tr class="memitem:a9035f89e0630294425f89957fc252583" id="r_a9035f89e0630294425f89957fc252583"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9035f89e0630294425f89957fc252583">LoadGrid</a> (SDL_Renderer *r, const std::string &amp;imagePath, int cellW, int cellH)</td></tr>
-<tr class="memdesc:a9035f89e0630294425f89957fc252583"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slices an image into a uniform grid (tilesets). @requires r is a live renderer; cellW &gt; 0 and cellH &gt; 0; no pointers into old contents in use. @ensures Returns true if the image loaded and holds at least one whole cell. Then frames are floor(W/cellW) * floor(H/cellH) cells in row-major order (partial edge cells dropped), with no animations or slices. On false the atlas is empty.  <br /></td></tr>
+<tr class="memdesc:a9035f89e0630294425f89957fc252583"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slices an image into a uniform grid (tilesets). @requires r is a live renderer; cellW &gt; 0 and cellH &gt; 0; no pointers into old contents in use. @ensures Returns true &lt;=&gt; the image loaded and holds at least one whole cell. Then frames are floor(W/cellW) * floor(H/cellH) cells in row-major order (partial edge cells dropped), with no animations or slices. On false the atlas is empty.  <br /></td></tr>
 <tr class="memitem:a6036fb7dd2c7f49252f82a7c79219926" id="r_a6036fb7dd2c7f49252f82a7c79219926"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6036fb7dd2c7f49252f82a7c79219926">Reset</a> ()</td></tr>
 <tr class="memdesc:a6036fb7dd2c7f49252f82a7c79219926"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empties the atlas. @requires the creating renderer is alive if a texture is held. @ensures empty; idempotent; invalidates I6 pointers.  <br /></td></tr>
 <tr class="memitem:a740a43c120ae2fb3383aa113f5db3a49" id="r_a740a43c120ae2fb3383aa113f5db3a49"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49">FrameCount</a> () const</td></tr>
-<tr class="memdesc:a740a43c120ae2fb3383aa113f5db3a49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of frames. @requires none. @ensures 0 if the atlas is empty.  <br /></td></tr>
+<tr class="memdesc:a740a43c120ae2fb3383aa113f5db3a49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of frames. @requires none. @ensures 0 &lt;=&gt; the atlas is empty.  <br /></td></tr>
 <tr class="memitem:add5feab4ebebbd3ff25d4f4de12baf28" id="r_add5feab4ebebbd3ff25d4f4de12baf28"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#add5feab4ebebbd3ff25d4f4de12baf28">FrameSize</a> (int frame) const</td></tr>
-<tr class="memdesc:add5feab4ebebbd3ff25d4f4de12baf28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Untrimmed size of a frame in pixels. @requires 0 &lt;= frame &lt; <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames. @requires none. @ensures 0 if the atlas is empty.">FrameCount()</a>. @ensures returns that frame's source size (width, height).  <br /></td></tr>
+<tr class="memdesc:add5feab4ebebbd3ff25d4f4de12baf28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Untrimmed size of a frame in pixels. @requires 0 &lt;= frame &lt; <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames. @requires none. @ensures 0 &lt;=&gt; the atlas is empty.">FrameCount()</a>. @ensures returns that frame's source size (width, height).  <br /></td></tr>
 <tr class="memitem:a907d41a4937455246a64c2e48dd3011d" id="r_a907d41a4937455246a64c2e48dd3011d"><td class="memItemLeft">const <a class="el" href="structengine_1_1_animation.html">Animation</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a907d41a4937455246a64c2e48dd3011d">FindAnimation</a> (const std::string &amp;tag) const</td></tr>
 <tr class="memdesc:a907d41a4937455246a64c2e48dd3011d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Looks up an animation by Aseprite tag name. @requires none. @ensures pointer to it, or nullptr; valid until I6 invalidation.  <br /></td></tr>
 <tr class="memitem:a99560adb4dbc15482b700537b3193306" id="r_a99560adb4dbc15482b700537b3193306"><td class="memItemLeft">const <a class="el" href="structengine_1_1_slice.html">Slice</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a99560adb4dbc15482b700537b3193306">FindSlice</a> (const std::string &amp;name) const</td></tr>
@@ -141,7 +141,7 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid). Move-only (owns a <a class="el" href="classengine_1_1_texture.html" title="Move-only RAII owner of one SDL_Texture.">Texture</a>). </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) Empty (no texture, frames, animations, or slices) or fully loaded; a failed Load/LoadGrid leaves it empty. (I2) <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames. @requires none. @ensures 0 if the atlas is empty.">FrameCount()</a> equals the number of frames; frame ids are 0..<a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames. @requires none. @ensures 0 if the atlas is empty.">FrameCount()</a>-1. (I3) Every <a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a> has &gt;= 1 frame, valid indices, and totalDuration &gt; 0. (I4) <a class="el" href="structengine_1_1_slice.html" title="A named region over time (hitbox, hurtbox, ...).">Slice</a> keys are sorted by frame. (I5) The creating renderer outlives the atlas's texture; call <a class="el" href="#a6036fb7dd2c7f49252f82a7c79219926" title="Empties the atlas. @requires the creating renderer is alive if a texture is held. @ensures empty; ide...">Reset()</a> first. (I6) Pointers from FindAnimation/FindSlice are invalidated by Load, LoadGrid, Reset, and destruction. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>(I1) Empty (no texture, frames, animations, or slices) or fully loaded; a failed Load/LoadGrid leaves it empty. (I2) <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames. @requires none. @ensures 0 &lt;=&gt; the atlas is empty.">FrameCount()</a> equals the number of frames; frame ids are 0..<a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames. @requires none. @ensures 0 &lt;=&gt; the atlas is empty.">FrameCount()</a>-1. (I3) Every <a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a> has &gt;= 1 frame, valid indices, and totalDuration &gt; 0. (I4) <a class="el" href="structengine_1_1_slice.html" title="A named region over time (hitbox, hurtbox, ...).">Slice</a> keys are sorted by frame. (I5) The creating renderer outlives the atlas's texture; call <a class="el" href="#a6036fb7dd2c7f49252f82a7c79219926" title="Empties the atlas. @requires the creating renderer is alive if a texture is held. @ensures empty; ide...">Reset()</a> first. (I6) Pointers from FindAnimation/FindSlice are invalidated by Load, LoadGrid, Reset, and destruction. </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a8f0a812056ec20b1bba1c83b92615aca" name="a8f0a812056ec20b1bba1c83b92615aca"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8f0a812056ec20b1bba1c83b92615aca">&#9670;&#160;</a></span>Draw()</h2>
@@ -245,7 +245,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Number of frames. @requires none. @ensures 0 if the atlas is empty. </p>
+<p>Number of frames. @requires none. @ensures 0 &lt;=&gt; the atlas is empty. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -273,7 +273,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Untrimmed size of a frame in pixels. @requires 0 &lt;= frame &lt; <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames. @requires none. @ensures 0 if the atlas is empty.">FrameCount()</a>. @ensures returns that frame's source size (width, height). </p>
+<p>Untrimmed size of a frame in pixels. @requires 0 &lt;= frame &lt; <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames. @requires none. @ensures 0 &lt;=&gt; the atlas is empty.">FrameCount()</a>. @ensures returns that frame's source size (width, height). </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -297,7 +297,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Loads an Aseprite JSON export (array or hash) and its PNG, which must sit beside the JSON. @requires r is a live renderer; jsonPath is a readable Aseprite export (tags exported to get animations); frame rects lie inside the image (not validated); no <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> or other pointer into the old contents is still in use (I6). @ensures Returns true if the JSON parsed, the texture loaded, and &gt;= 1 frame exists. Then: frames are in export order, tags become animations (bad tags are skipped with a log), slices are loaded and sorted. On false the atlas is empty. Never throws. </p>
+<p>Loads an Aseprite JSON export (array or hash) and its PNG, which must sit beside the JSON. @requires r is a live renderer; jsonPath is a readable Aseprite export (tags exported to get animations); frame rects lie inside the image (not validated); no <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> or other pointer into the old contents is still in use (I6). @ensures Returns true &lt;=&gt; the JSON parsed, the texture loaded, and &gt;= 1 frame exists. Then: frames are in export order, tags become animations (bad tags are skipped with a log), slices are loaded and sorted. On false the atlas is empty. Never throws. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I4. </dd></dl>
 
 </div>
@@ -331,7 +331,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Slices an image into a uniform grid (tilesets). @requires r is a live renderer; cellW &gt; 0 and cellH &gt; 0; no pointers into old contents in use. @ensures Returns true if the image loaded and holds at least one whole cell. Then frames are floor(W/cellW) * floor(H/cellH) cells in row-major order (partial edge cells dropped), with no animations or slices. On false the atlas is empty. </p>
+<p>Slices an image into a uniform grid (tilesets). @requires r is a live renderer; cellW &gt; 0 and cellH &gt; 0; no pointers into old contents in use. @ensures Returns true &lt;=&gt; the image loaded and holds at least one whole cell. Then frames are floor(W/cellW) * floor(H/cellH) cells in row-major order (partial edge cells dropped), with no animations or slices. On false the atlas is empty. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I4. </dd></dl>
 
 </div>
@@ -358,7 +358,7 @@ Public Member Functions</h2></td></tr>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>engine/include/engine/<a class="el" href="_atlas_8hpp_source.html">Atlas.hpp</a></li>
-<li>engine/src/render/<a class="el" href="_atlas_8cpp.html">Atlas.cpp</a></li>
+<li>engine/src/render/<b>Atlas.cpp</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -373,7 +373,7 @@ Public Member Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="classengine_1_1_atlas.html">Atlas</a></li>
+    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="classengine_1_1_atlas.html">Atlas</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

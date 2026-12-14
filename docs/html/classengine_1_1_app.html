@@ -125,7 +125,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a28964409d644cb8392ba74a886e359b2" id="r_a28964409d644cb8392ba74a886e359b2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a28964409d644cb8392ba74a886e359b2">App</a> (<a class="el" href="structengine_1_1_app_config.html">AppConfig</a> cfg)</td></tr>
 <tr class="memdesc:a28964409d644cb8392ba74a886e359b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the configuration; touches no SDL state. @requires cfg satisfies the <a class="el" href="structengine_1_1_app_config.html" title="Startup settings for App. Plain data, no behavior.">AppConfig</a> invariant. @ensures the config is stored unchanged.  <br /></td></tr>
 <tr class="memitem:a9460df65ff9c126468f85de3e20430ed" id="r_a9460df65ff9c126468f85de3e20430ed"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9460df65ff9c126468f85de3e20430ed">Run</a> (<a class="el" href="classengine_1_1_game.html">Game</a> &amp;game)</td></tr>
-<tr class="memdesc:a9460df65ff9c126468f85de3e20430ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes SDL, runs the game until quit, then shuts SDL down. @requires main thread; SDL is not initialized or used elsewhere; <span class="tt">game</span> outlives the call. @ensures Returns 0 if init succeeded and the loop ended on SDL_EVENT_QUIT; returns 1 if SDL init, window, renderer, or <a class="el" href="classengine_1_1_game.html#a723f26a4854c61e65bb163089afa54cc" title="One-time setup before any other callback. @requires renderer is non-null; assets stays valid until On...">Game::OnInit</a> failed. On every return path all SDL resources created here are released and SDL_Quit has been called. Frame time is clamped to 0.25 s, so a stall cannot cause unbounded catch-up. The <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> exists exactly from before OnInit until after OnShutdown, and is destroyed before the renderer.  <br /></td></tr>
+<tr class="memdesc:a9460df65ff9c126468f85de3e20430ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes SDL, runs the game until quit, then shuts SDL down. @requires main thread; SDL is not initialized or used elsewhere; <span class="tt">game</span> outlives the call. @ensures Returns 0 &lt;=&gt; init succeeded and the loop ended on SDL_EVENT_QUIT; returns 1 if SDL init, window, renderer, or <a class="el" href="classengine_1_1_game.html#a723f26a4854c61e65bb163089afa54cc" title="One-time setup before any other callback. @requires renderer is non-null; assets stays valid until On...">Game::OnInit</a> failed. On every return path all SDL resources created here are released and SDL_Quit has been called. Frame time is clamped to 0.25 s, so a stall cannot cause unbounded catch-up. The <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> exists exactly from before OnInit until after OnShutdown, and is destroyed before the renderer.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Owns the SDL window/renderer and runs the fixed-timestep main loop. </p>
@@ -175,14 +175,14 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Initializes SDL, runs the game until quit, then shuts SDL down. @requires main thread; SDL is not initialized or used elsewhere; <span class="tt">game</span> outlives the call. @ensures Returns 0 if init succeeded and the loop ended on SDL_EVENT_QUIT; returns 1 if SDL init, window, renderer, or <a class="el" href="classengine_1_1_game.html#a723f26a4854c61e65bb163089afa54cc" title="One-time setup before any other callback. @requires renderer is non-null; assets stays valid until On...">Game::OnInit</a> failed. On every return path all SDL resources created here are released and SDL_Quit has been called. Frame time is clamped to 0.25 s, so a stall cannot cause unbounded catch-up. The <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> exists exactly from before OnInit until after OnShutdown, and is destroyed before the renderer. </p>
+<p>Initializes SDL, runs the game until quit, then shuts SDL down. @requires main thread; SDL is not initialized or used elsewhere; <span class="tt">game</span> outlives the call. @ensures Returns 0 &lt;=&gt; init succeeded and the loop ended on SDL_EVENT_QUIT; returns 1 if SDL init, window, renderer, or <a class="el" href="classengine_1_1_game.html#a723f26a4854c61e65bb163089afa54cc" title="One-time setup before any other callback. @requires renderer is non-null; assets stays valid until On...">Game::OnInit</a> failed. On every return path all SDL resources created here are released and SDL_Quit has been called. Frame time is clamped to 0.25 s, so a stall cannot cause unbounded catch-up. The <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> exists exactly from before OnInit until after OnShutdown, and is destroyed before the renderer. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>the config is not modified. </dd></dl>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>engine/include/engine/<a class="el" href="_app_8hpp_source.html">App.hpp</a></li>
-<li>engine/src/core/<a class="el" href="_app_8cpp.html">App.cpp</a></li>
+<li>engine/src/core/<b>App.cpp</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -197,7 +197,7 @@ Public Member Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="classengine_1_1_app.html">App</a></li>
+    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="classengine_1_1_app.html">App</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

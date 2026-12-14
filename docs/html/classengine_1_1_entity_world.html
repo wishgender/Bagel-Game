@@ -122,14 +122,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classengine_1_
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:ae92d67bc1e38deaa7c5d4ea2f95f91ed" id="r_ae92d67bc1e38deaa7c5d4ea2f95f91ed"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ae92d67bc1e38deaa7c5d4ea2f95f91ed">SpawnFn</a> = std::function&lt;entt::entity(<a class="el" href="#acaeb46475dbfc15c997c74b0522865ae">EntityWorld</a>&amp;, const <a class="el" href="structengine_1_1_ldtk_entity.html">LdtkEntity</a>&amp;, SDL_FPoint pos)&gt;</td></tr>
+<tr class="memitem:ae92d67bc1e38deaa7c5d4ea2f95f91ed" id="r_ae92d67bc1e38deaa7c5d4ea2f95f91ed"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ae92d67bc1e38deaa7c5d4ea2f95f91ed">SpawnFn</a> = std::function&lt;entt::entity(EntityWorld&amp;, const <a class="el" href="structengine_1_1_ldtk_entity.html">LdtkEntity</a>&amp;, SDL_FPoint pos)&gt;</td></tr>
 <tr class="memdesc:ae92d67bc1e38deaa7c5d4ea2f95f91ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds one entity for an LDtk instance. @requires (caller) <span class="tt">pos</span> is the instance's pivot position in level pixels plus SpawnLevel's offset. @ensures (implementer) Returns the new entity, or entt::null to skip. Must not call Register, SpawnLevel, DespawnLevel, or Clear on the world.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:acaeb46475dbfc15c997c74b0522865ae" id="r_acaeb46475dbfc15c997c74b0522865ae"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acaeb46475dbfc15c997c74b0522865ae">EntityWorld</a> ()=default</td></tr>
-<tr class="memitem:a83fb7267a044a376638db551f9f617bd" id="r_a83fb7267a044a376638db551f9f617bd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a83fb7267a044a376638db551f9f617bd">EntityWorld</a> (const EntityWorld &amp;)=delete</td></tr>
-<tr class="memitem:afd88e0a188c30836c05b8e3488e1ba86" id="r_afd88e0a188c30836c05b8e3488e1ba86"><td class="memItemLeft"><a class="el" href="#acaeb46475dbfc15c997c74b0522865ae">EntityWorld</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#afd88e0a188c30836c05b8e3488e1ba86">operator=</a> (const <a class="el" href="#acaeb46475dbfc15c997c74b0522865ae">EntityWorld</a> &amp;)=delete</td></tr>
+<tr class="memitem:a83fb7267a044a376638db551f9f617bd" id="r_a83fb7267a044a376638db551f9f617bd"><td class="memItemLeft"><a id="a83fb7267a044a376638db551f9f617bd" name="a83fb7267a044a376638db551f9f617bd"></a>
+&#160;</td><td class="memItemRight"><b>EntityWorld</b> (const EntityWorld &amp;)=delete</td></tr>
+<tr class="memitem:afd88e0a188c30836c05b8e3488e1ba86" id="r_afd88e0a188c30836c05b8e3488e1ba86"><td class="memItemLeft"><a id="afd88e0a188c30836c05b8e3488e1ba86" name="afd88e0a188c30836c05b8e3488e1ba86"></a>
+EntityWorld &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const EntityWorld &amp;)=delete</td></tr>
 <tr class="memitem:acad35dcfc5ab241aa7c801732efa7b12" id="r_acad35dcfc5ab241aa7c801732efa7b12"><td class="memItemLeft">entt::registry &amp;&#160;</td><td class="memItemRight"><a class="el" href="#acad35dcfc5ab241aa7c801732efa7b12">Registry</a> ()</td></tr>
 <tr class="memdesc:acad35dcfc5ab241aa7c801732efa7b12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw registry access for game-specific components and views. @requires none. @ensures reference valid for this world's lifetime.  <br /></td></tr>
 <tr class="memitem:a22aaed4039f0b93c328079f01610d179" id="r_a22aaed4039f0b93c328079f01610d179"><td class="memItemLeft">const entt::registry &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a22aaed4039f0b93c328079f01610d179">Registry</a> () const</td></tr>
@@ -141,7 +142,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3b296bb2a46218c61f86294c2f78a165" id="r_a3b296bb2a46218c61f86294c2f78a165"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a3b296bb2a46218c61f86294c2f78a165">SpawnLevel</a> (const <a class="el" href="structengine_1_1_ldtk_level.html">LdtkLevel</a> &amp;level, SDL_FPoint offset={})</td></tr>
 <tr class="memdesc:a3b296bb2a46218c61f86294c2f78a165"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawns every registered-type entity of a level. @requires <span class="tt">level</span> satisfies <a class="el" href="structengine_1_1_ldtk_level.html" title="One level of an LDtk world.">LdtkLevel</a>'s invariant; offset finite; spawners already registered. @ensures For each instance in file order whose type has a spawner, the spawner is called with the pivot position plus offset; every valid entity it returns gets an <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a>. Instances of unregistered types are logged and skipped. Returns the number of entities spawned.  <br /></td></tr>
 <tr class="memitem:acd4bf373034868e57dc7761cbceea766" id="r_acd4bf373034868e57dc7761cbceea766"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#acd4bf373034868e57dc7761cbceea766">DespawnLevel</a> (const std::string &amp;levelId)</td></tr>
-<tr class="memdesc:acd4bf373034868e57dc7761cbceea766"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys every entity spawned from a level. @requires not called from inside a spawner or while iterating a view over <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a>. @ensures every entity whose <a class="el" href="structengine_1_1_ldtk_source.html#a870bc9a172fba987cd37bfa42cb479db">LdtkSource.levelId</a> == levelId is destroyed; returns how many. Entities without an <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a> are untouched.  <br /></td></tr>
+<tr class="memdesc:acd4bf373034868e57dc7761cbceea766"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys every entity spawned from a level. @requires not called from inside a spawner or while iterating a view over <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a>. @ensures every entity whose LdtkSource.levelId == levelId is destroyed; returns how many. Entities without an <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a> are untouched.  <br /></td></tr>
 <tr class="memitem:adc9d574d90814db71edbc96bec960b21" id="r_adc9d574d90814db71edbc96bec960b21"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adc9d574d90814db71edbc96bec960b21">Clear</a> ()</td></tr>
 <tr class="memdesc:adc9d574d90814db71edbc96bec960b21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys all entities. Spawners stay registered. @requires not called while iterating a view. @ensures the registry holds no entities; every entity handle and component pointer is invalid.  <br /></td></tr>
 </table>
@@ -156,64 +157,13 @@ Public Member Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#ae92d67bc1e38deaa7c5d4ea2f95f91ed">engine::EntityWorld::SpawnFn</a> = std::function&lt;entt::entity(<a class="el" href="#acaeb46475dbfc15c997c74b0522865ae">EntityWorld</a>&amp;, const <a class="el" href="structengine_1_1_ldtk_entity.html">LdtkEntity</a>&amp;, SDL_FPoint pos)&gt;</td>
+          <td class="memname">using <a class="el" href="#ae92d67bc1e38deaa7c5d4ea2f95f91ed">engine::EntityWorld::SpawnFn</a> = std::function&lt;entt::entity(EntityWorld&amp;, const <a class="el" href="structengine_1_1_ldtk_entity.html">LdtkEntity</a>&amp;, SDL_FPoint pos)&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Builds one entity for an LDtk instance. @requires (caller) <span class="tt">pos</span> is the instance's pivot position in level pixels plus SpawnLevel's offset. @ensures (implementer) Returns the new entity, or entt::null to skip. Must not call Register, SpawnLevel, DespawnLevel, or Clear on the world. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>none. </dd></dl>
-
-</div>
-</div>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="acaeb46475dbfc15c997c74b0522865ae" name="acaeb46475dbfc15c997c74b0522865ae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acaeb46475dbfc15c997c74b0522865ae">&#9670;&#160;</a></span>EntityWorld() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">engine::EntityWorld::EntityWorld </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a83fb7267a044a376638db551f9f617bd" name="a83fb7267a044a376638db551f9f617bd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a83fb7267a044a376638db551f9f617bd">&#9670;&#160;</a></span>EntityWorld() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">engine::EntityWorld::EntityWorld </td>
-          <td>(</td>
-          <td class="paramtype">const EntityWorld &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
 
 </div>
 </div>
@@ -273,33 +223,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Destroys every entity spawned from a level. @requires not called from inside a spawner or while iterating a view over <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a>. @ensures every entity whose <a class="el" href="structengine_1_1_ldtk_source.html#a870bc9a172fba987cd37bfa42cb479db">LdtkSource.levelId</a> == levelId is destroyed; returns how many. Entities without an <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a> are untouched. </p>
+<p>Destroys every entity spawned from a level. @requires not called from inside a spawner or while iterating a view over <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a>. @ensures every entity whose LdtkSource.levelId == levelId is destroyed; returns how many. Entities without an <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a> are untouched. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
-
-</div>
-</div>
-<a id="afd88e0a188c30836c05b8e3488e1ba86" name="afd88e0a188c30836c05b8e3488e1ba86"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afd88e0a188c30836c05b8e3488e1ba86">&#9670;&#160;</a></span>operator=()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#acaeb46475dbfc15c997c74b0522865ae">EntityWorld</a> &amp; engine::EntityWorld::operator= </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="#acaeb46475dbfc15c997c74b0522865ae">EntityWorld</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
 
 </div>
 </div>
@@ -409,7 +334,7 @@ Public Member Functions</h2></td></tr>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>engine/include/engine/<a class="el" href="_entity_world_8hpp_source.html">EntityWorld.hpp</a></li>
-<li>engine/src/ecs/<a class="el" href="_entity_world_8cpp.html">EntityWorld.cpp</a></li>
+<li>engine/src/ecs/<b>EntityWorld.cpp</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -424,7 +349,7 @@ Public Member Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="classengine_1_1_entity_world.html">EntityWorld</a></li>
+    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="classengine_1_1_entity_world.html">EntityWorld</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

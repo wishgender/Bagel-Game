@@ -125,32 +125,34 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:acb93eded0a0b245371386c4c8e092fb6" id="r_acb93eded0a0b245371386c4c8e092fb6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acb93eded0a0b245371386c4c8e092fb6">Texture</a> ()=default</td></tr>
 <tr class="memdesc:acb93eded0a0b245371386c4c8e092fb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empty texture. @requires none. @ensures !Valid().  <br /></td></tr>
 <tr class="memitem:a32f6b7ab22ea2b56d911ae5373025205" id="r_a32f6b7ab22ea2b56d911ae5373025205"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a32f6b7ab22ea2b56d911ae5373025205">~Texture</a> ()</td></tr>
-<tr class="memdesc:a32f6b7ab22ea2b56d911ae5373025205"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases the texture. @requires if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>, the creating renderer is still alive (I4). @ensures texture destroyed.  <br /></td></tr>
-<tr class="memitem:a25cab5ffd24630aa3d68d2ecfcbfdfab" id="r_a25cab5ffd24630aa3d68d2ecfcbfdfab"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a25cab5ffd24630aa3d68d2ecfcbfdfab">Texture</a> (const Texture &amp;)=delete</td></tr>
-<tr class="memitem:a1e6a61facc2adce6ce2c454e8122c2e9" id="r_a1e6a61facc2adce6ce2c454e8122c2e9"><td class="memItemLeft"><a class="el" href="#acb93eded0a0b245371386c4c8e092fb6">Texture</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1e6a61facc2adce6ce2c454e8122c2e9">operator=</a> (const <a class="el" href="#acb93eded0a0b245371386c4c8e092fb6">Texture</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a32f6b7ab22ea2b56d911ae5373025205"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases the texture. @requires if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>, the creating renderer is still alive (I4). @ensures texture destroyed.  <br /></td></tr>
+<tr class="memitem:a25cab5ffd24630aa3d68d2ecfcbfdfab" id="r_a25cab5ffd24630aa3d68d2ecfcbfdfab"><td class="memItemLeft"><a id="a25cab5ffd24630aa3d68d2ecfcbfdfab" name="a25cab5ffd24630aa3d68d2ecfcbfdfab"></a>
+&#160;</td><td class="memItemRight"><b>Texture</b> (const Texture &amp;)=delete</td></tr>
+<tr class="memitem:a1e6a61facc2adce6ce2c454e8122c2e9" id="r_a1e6a61facc2adce6ce2c454e8122c2e9"><td class="memItemLeft"><a id="a1e6a61facc2adce6ce2c454e8122c2e9" name="a1e6a61facc2adce6ce2c454e8122c2e9"></a>
+<a class="el" href="#acb93eded0a0b245371386c4c8e092fb6">Texture</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const <a class="el" href="#acb93eded0a0b245371386c4c8e092fb6">Texture</a> &amp;)=delete</td></tr>
 <tr class="memitem:ab84257a48a49e7fcddcd6c8db1590f04" id="r_ab84257a48a49e7fcddcd6c8db1590f04"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab84257a48a49e7fcddcd6c8db1590f04">Texture</a> (Texture &amp;&amp;o) noexcept</td></tr>
-<tr class="memdesc:ab84257a48a49e7fcddcd6c8db1590f04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes ownership from <span class="tt">o</span>. @requires none. @ensures this holds o's former state; !o.<a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>.  <br /></td></tr>
+<tr class="memdesc:ab84257a48a49e7fcddcd6c8db1590f04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes ownership from <span class="tt">o</span>. @requires none. @ensures this holds o's former state; !o.<a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>.  <br /></td></tr>
 <tr class="memitem:a4c7cd6ef725a813982760c4bef396090" id="r_a4c7cd6ef725a813982760c4bef396090"><td class="memItemLeft"><a class="el" href="#acb93eded0a0b245371386c4c8e092fb6">Texture</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4c7cd6ef725a813982760c4bef396090">operator=</a> (<a class="el" href="#acb93eded0a0b245371386c4c8e092fb6">Texture</a> &amp;&amp;rhs) noexcept</td></tr>
-<tr class="memdesc:a4c7cd6ef725a813982760c4bef396090"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move-assigns. @requires if this is <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>, its renderer is alive (it is released). @ensures this holds o's former state, o is empty; self-move is a no-op.  <br /></td></tr>
+<tr class="memdesc:a4c7cd6ef725a813982760c4bef396090"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move-assigns. @requires if this is <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>, its renderer is alive (it is released). @ensures this holds o's former state, o is empty; self-move is a no-op.  <br /></td></tr>
 <tr class="memitem:ae2158c7d0c948f4005495f0fea38f526" id="r_ae2158c7d0c948f4005495f0fea38f526"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae2158c7d0c948f4005495f0fea38f526">Load</a> (SDL_Renderer *r, const std::string &amp;path)</td></tr>
-<tr class="memdesc:ae2158c7d0c948f4005495f0fea38f526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads an image file into a static RGBA texture with nearest-neighbor scaling and alpha blending. @requires r is a live renderer; path names a readable image stb_image can decode. @ensures Any previous texture is released first. Returns true if the texture was created; then <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a> and <a class="el" href="#a42aa9618e93a5715bc28d58138c61cdc" title="Pixel width. @requires none. @ensures &gt; 0 if Valid(), else 0.">Width()</a>/Height() equal the image size. On false, !Valid().  <br /></td></tr>
+<tr class="memdesc:ae2158c7d0c948f4005495f0fea38f526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads an image file into a static RGBA texture with nearest-neighbor scaling and alpha blending. @requires r is a live renderer; path names a readable image stb_image can decode. @ensures Any previous texture is released first. Returns true &lt;=&gt; the texture was created; then <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a> and <a class="el" href="#a42aa9618e93a5715bc28d58138c61cdc" title="Pixel width. @requires none. @ensures &gt; 0 &lt;=&gt; Valid(), else 0.">Width()</a>/Height() equal the image size. On false, !Valid().  <br /></td></tr>
 <tr class="memitem:a3d335999bd5e06ad44f8940beeb93c06" id="r_a3d335999bd5e06ad44f8940beeb93c06"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3d335999bd5e06ad44f8940beeb93c06">Reset</a> ()</td></tr>
-<tr class="memdesc:a3d335999bd5e06ad44f8940beeb93c06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the texture if any. @requires if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>, the creating renderer is alive. @ensures !Valid(); idempotent.  <br /></td></tr>
+<tr class="memdesc:a3d335999bd5e06ad44f8940beeb93c06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the texture if any. @requires if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>, the creating renderer is alive. @ensures !Valid(); idempotent.  <br /></td></tr>
 <tr class="memitem:adcdeb74ecc744d521f2853e7fd6f9d78" id="r_adcdeb74ecc744d521f2853e7fd6f9d78"><td class="memItemLeft">SDL_Texture *&#160;</td><td class="memItemRight"><a class="el" href="#adcdeb74ecc744d521f2853e7fd6f9d78">Get</a> () const</td></tr>
-<tr class="memdesc:adcdeb74ecc744d521f2853e7fd6f9d78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw handle (non-owning). @requires none. @ensures non-null if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>; do not destroy it.  <br /></td></tr>
+<tr class="memdesc:adcdeb74ecc744d521f2853e7fd6f9d78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw handle (non-owning). @requires none. @ensures non-null &lt;=&gt; <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>; do not destroy it.  <br /></td></tr>
 <tr class="memitem:a42aa9618e93a5715bc28d58138c61cdc" id="r_a42aa9618e93a5715bc28d58138c61cdc"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a42aa9618e93a5715bc28d58138c61cdc">Width</a> () const</td></tr>
-<tr class="memdesc:a42aa9618e93a5715bc28d58138c61cdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pixel width. @requires none. @ensures &gt; 0 if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>, else 0.  <br /></td></tr>
+<tr class="memdesc:a42aa9618e93a5715bc28d58138c61cdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pixel width. @requires none. @ensures &gt; 0 &lt;=&gt; <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>, else 0.  <br /></td></tr>
 <tr class="memitem:aedee94c57c80fdc17642ff70e1a4a008" id="r_aedee94c57c80fdc17642ff70e1a4a008"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aedee94c57c80fdc17642ff70e1a4a008">Height</a> () const</td></tr>
-<tr class="memdesc:aedee94c57c80fdc17642ff70e1a4a008"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pixel height. @requires none. @ensures &gt; 0 if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>, else 0.  <br /></td></tr>
+<tr class="memdesc:aedee94c57c80fdc17642ff70e1a4a008"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pixel height. @requires none. @ensures &gt; 0 &lt;=&gt; <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>, else 0.  <br /></td></tr>
 <tr class="memitem:af4a9784f6f6af8b1b3df6523f3ef22fc" id="r_af4a9784f6f6af8b1b3df6523f3ef22fc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc">Valid</a> () const</td></tr>
-<tr class="memdesc:af4a9784f6f6af8b1b3df6523f3ef22fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds a texture? @requires none. @ensures true if a texture is owned.  <br /></td></tr>
+<tr class="memdesc:af4a9784f6f6af8b1b3df6523f3ef22fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Move-only RAII owner of one SDL_Texture. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a> if the texture handle is non-null. (I2) <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a> implies <a class="el" href="#a42aa9618e93a5715bc28d58138c61cdc" title="Pixel width. @requires none. @ensures &gt; 0 if Valid(), else 0.">Width()</a> &gt; 0 and <a class="el" href="#aedee94c57c80fdc17642ff70e1a4a008" title="Pixel height. @requires none. @ensures &gt; 0 if Valid(), else 0.">Height()</a> &gt; 0; otherwise both are 0. (I3) This object is the sole owner of the handle. (I4) The creating SDL_Renderer outlives every <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a> <a class="el" href="classengine_1_1_texture.html" title="Move-only RAII owner of one SDL_Texture.">Texture</a>; <a class="el" href="#a3d335999bd5e06ad44f8940beeb93c06" title="Destroys the texture if any. @requires if Valid(), the creating renderer is alive....">Reset()</a> or the destructor must run before that renderer is destroyed. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>(I1) <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a> &lt;=&gt; the texture handle is non-null. (I2) <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a> implies <a class="el" href="#a42aa9618e93a5715bc28d58138c61cdc" title="Pixel width. @requires none. @ensures &gt; 0 &lt;=&gt; Valid(), else 0.">Width()</a> &gt; 0 and <a class="el" href="#aedee94c57c80fdc17642ff70e1a4a008" title="Pixel height. @requires none. @ensures &gt; 0 &lt;=&gt; Valid(), else 0.">Height()</a> &gt; 0; otherwise both are 0. (I3) This object is the sole owner of the handle. (I4) The creating SDL_Renderer outlives every <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a> <a class="el" href="classengine_1_1_texture.html" title="Move-only RAII owner of one SDL_Texture.">Texture</a>; <a class="el" href="#a3d335999bd5e06ad44f8940beeb93c06" title="Destroys the texture if any. @requires if Valid(), the creating renderer is alive....">Reset()</a> or the destructor must run before that renderer is destroyed. </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="acb93eded0a0b245371386c4c8e092fb6" name="acb93eded0a0b245371386c4c8e092fb6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acb93eded0a0b245371386c4c8e092fb6">&#9670;&#160;</a></span>Texture() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acb93eded0a0b245371386c4c8e092fb6">&#9670;&#160;</a></span>Texture() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -200,38 +202,13 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Releases the texture. @requires if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>, the creating renderer is still alive (I4). @ensures texture destroyed. </p>
+<p>Releases the texture. @requires if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>, the creating renderer is still alive (I4). @ensures texture destroyed. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>n/a (object ceases to exist). </dd></dl>
 
 </div>
 </div>
-<a id="a25cab5ffd24630aa3d68d2ecfcbfdfab" name="a25cab5ffd24630aa3d68d2ecfcbfdfab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a25cab5ffd24630aa3d68d2ecfcbfdfab">&#9670;&#160;</a></span>Texture() <span class="overload">[2/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">engine::Texture::Texture </td>
-          <td>(</td>
-          <td class="paramtype">const Texture &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="ab84257a48a49e7fcddcd6c8db1590f04" name="ab84257a48a49e7fcddcd6c8db1590f04"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab84257a48a49e7fcddcd6c8db1590f04">&#9670;&#160;</a></span>Texture() <span class="overload">[3/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab84257a48a49e7fcddcd6c8db1590f04">&#9670;&#160;</a></span>Texture() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -253,7 +230,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Takes ownership from <span class="tt">o</span>. @requires none. @ensures this holds o's former state; !o.<a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>. </p>
+<p>Takes ownership from <span class="tt">o</span>. @requires none. @ensures this holds o's former state; !o.<a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3 on both objects. </dd></dl>
 
 </div>
@@ -282,7 +259,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Raw handle (non-owning). @requires none. @ensures non-null if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>; do not destroy it. </p>
+<p>Raw handle (non-owning). @requires none. @ensures non-null &lt;=&gt; <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>; do not destroy it. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -310,7 +287,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Pixel height. @requires none. @ensures &gt; 0 if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>, else 0. </p>
+<p>Pixel height. @requires none. @ensures &gt; 0 &lt;=&gt; <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>, else 0. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -334,38 +311,13 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Loads an image file into a static RGBA texture with nearest-neighbor scaling and alpha blending. @requires r is a live renderer; path names a readable image stb_image can decode. @ensures Any previous texture is released first. Returns true if the texture was created; then <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a> and <a class="el" href="#a42aa9618e93a5715bc28d58138c61cdc" title="Pixel width. @requires none. @ensures &gt; 0 if Valid(), else 0.">Width()</a>/Height() equal the image size. On false, !Valid(). </p>
+<p>Loads an image file into a static RGBA texture with nearest-neighbor scaling and alpha blending. @requires r is a live renderer; path names a readable image stb_image can decode. @ensures Any previous texture is released first. Returns true &lt;=&gt; the texture was created; then <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a> and <a class="el" href="#a42aa9618e93a5715bc28d58138c61cdc" title="Pixel width. @requires none. @ensures &gt; 0 &lt;=&gt; Valid(), else 0.">Width()</a>/Height() equal the image size. On false, !Valid(). </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
 
 </div>
 </div>
-<a id="a1e6a61facc2adce6ce2c454e8122c2e9" name="a1e6a61facc2adce6ce2c454e8122c2e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1e6a61facc2adce6ce2c454e8122c2e9">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#acb93eded0a0b245371386c4c8e092fb6">Texture</a> &amp; engine::Texture::operator= </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="#acb93eded0a0b245371386c4c8e092fb6">Texture</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a4c7cd6ef725a813982760c4bef396090" name="a4c7cd6ef725a813982760c4bef396090"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4c7cd6ef725a813982760c4bef396090">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c7cd6ef725a813982760c4bef396090">&#9670;&#160;</a></span>operator=()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -387,7 +339,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Move-assigns. @requires if this is <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>, its renderer is alive (it is released). @ensures this holds o's former state, o is empty; self-move is a no-op. </p>
+<p>Move-assigns. @requires if this is <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>, its renderer is alive (it is released). @ensures this holds o's former state, o is empty; self-move is a no-op. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3 on both objects. </dd></dl>
 
 </div>
@@ -407,7 +359,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Destroys the texture if any. @requires if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>, the creating renderer is alive. @ensures !Valid(); idempotent. </p>
+<p>Destroys the texture if any. @requires if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>, the creating renderer is alive. @ensures !Valid(); idempotent. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
 
 </div>
@@ -435,7 +387,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Holds a texture? @requires none. @ensures true if a texture is owned. </p>
+<p>Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -463,14 +415,14 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Pixel width. @requires none. @ensures &gt; 0 if <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true if a texture is owned.">Valid()</a>, else 0. </p>
+<p>Pixel width. @requires none. @ensures &gt; 0 &lt;=&gt; <a class="el" href="#af4a9784f6f6af8b1b3df6523f3ef22fc" title="Holds a texture? @requires none. @ensures true &lt;=&gt; a texture is owned.">Valid()</a>, else 0. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>engine/include/engine/<a class="el" href="_texture_8hpp_source.html">Texture.hpp</a></li>
-<li>engine/src/render/<a class="el" href="_texture_8cpp.html">Texture.cpp</a></li>
+<li>engine/src/render/<b>Texture.cpp</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -485,7 +437,7 @@ Public Member Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="classengine_1_1_texture.html">Texture</a></li>
+    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="classengine_1_1_texture.html">Texture</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

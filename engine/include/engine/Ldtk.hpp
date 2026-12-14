@@ -49,7 +49,7 @@ struct LdtkTile {
  * @brief A visible LDtk layer that draws tiles (Tiles layers and tileset-backed auto-layers).
  * @invariant tilesetPath is non-empty (resolved relative to the .ldtk file); tileSize > 0;
  *            0 <= opacity <= 1; tiles are in stacking order (later draws over earlier);
- *            foreground is true if the layer sits above the level's first Entities layer in
+ *            foreground is true <=> the layer sits above the level's first Entities layer in
  *            LDtk's layer list (false for every layer if the level has no Entities layer).
  */
 struct LdtkTileLayer {
@@ -100,7 +100,7 @@ public:
      * @brief Loads a .ldtk project, including projects that save levels to separate files.
      * @requires ldtkPath names a readable LDtk project; external level files (if any) sit at their
      *           relative paths from the project's folder; no pointers into the old levels in use.
-     * @ensures  Returns true if at least one level with a usable collision layer was loaded. On
+     * @ensures  Returns true <=> at least one level with a usable collision layer was loaded. On
      *           true, Levels() holds exactly those levels in file order (others are skipped with a
      *           log). On false, Levels() is empty. Never throws. Each level's tileLayers lists its
      *           visible layers that have a known tileset and at least one tile, bottom-most first.

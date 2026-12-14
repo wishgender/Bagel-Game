@@ -130,7 +130,7 @@ Inheritance diagram for TestGame:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9f35b66422e481a84a1abfdbaafd89f1" id="r_a9f35b66422e481a84a1abfdbaafd89f1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9f35b66422e481a84a1abfdbaafd89f1">OnInit</a> (SDL_Renderer *, <a class="el" href="classengine_1_1_asset_manager.html">engine::AssetManager</a> &amp;assets) override</td></tr>
-<tr class="memdesc:a9f35b66422e481a84a1abfdbaafd89f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the world, registers spawners, spawns the level. @requires Game::OnInit's. @ensures true if world.ldtk loaded and Level_0 exists; nothing to release on failure.  <br /></td></tr>
+<tr class="memdesc:a9f35b66422e481a84a1abfdbaafd89f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the world, registers spawners, spawns the level. @requires Game::OnInit's. @ensures true &lt;=&gt; world.ldtk loaded and Level_0 exists; nothing to release on failure.  <br /></td></tr>
 <tr class="memitem:a6373c0515fb67fd34ce454d5feeb7d02" id="r_a6373c0515fb67fd34ce454d5feeb7d02"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6373c0515fb67fd34ce454d5feeb7d02">Update</a> (double dt, <a class="el" href="classengine_1_1_input.html">engine::Input</a> &amp;in) override</td></tr>
 <tr class="memdesc:a6373c0515fb67fd34ce454d5feeb7d02"><td class="mdescLeft">&#160;</td><td class="mdescRight">One fixed tick: snapshot, move the player with tile collision, animate, reap. Esc toggles the overlay @requires Game::Update. @ensures entity state advanced by dt; camera eased toward the player.  <br /></td></tr>
 <tr class="memitem:a0802fff37228169f385b7d8ffd26af9d" id="r_a0802fff37228169f385b7d8ffd26af9d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0802fff37228169f385b7d8ffd26af9d">Render</a> (SDL_Renderer *r, double alpha) override</td></tr>
@@ -141,7 +141,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a72bf2a33183af4d3a0a22999bc47b1f9 pub_methods_classengine_1_1_game" id="r_a72bf2a33183af4d3a0a22999bc47b1f9"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_game.html#a72bf2a33183af4d3a0a22999bc47b1f9">OnEvent</a> (const SDL_Event &amp;)</td></tr>
 <tr class="memdesc:a72bf2a33183af4d3a0a22999bc47b1f9 pub_methods_classengine_1_1_game"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives every SDL event, after <a class="el" href="classengine_1_1_input.html#ae2d98bcf0f1123780fb74bc475c2c004" title="Feeds one SDL event into the raw state. @requires none (any event is accepted; unrelated events are i...">Input::OnEvent</a> has seen it. @requires called only between OnInit and OnShutdown. @ensures (implementer) retains no pointer into the event beyond the call.  <br /></td></tr>
 <tr class="memitem:acbe37826eed26ec9bd2fdf1253040484 pub_methods_classengine_1_1_game" id="r_acbe37826eed26ec9bd2fdf1253040484"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_game.html#acbe37826eed26ec9bd2fdf1253040484">OnShutdown</a> ()</td></tr>
-<tr class="memdesc:acbe37826eed26ec9bd2fdf1253040484 pub_methods_classengine_1_1_game"><td class="mdescLeft">&#160;</td><td class="mdescRight">Teardown while the renderer is still alive. @requires called exactly once, if OnInit returned true, before the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> and renderer are destroyed. @ensures (implementer) every raw renderer-bound resource the game created itself is released. Assets from the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> need no cleanup here; <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> frees them afterwards.  <br /></td></tr>
+<tr class="memdesc:acbe37826eed26ec9bd2fdf1253040484 pub_methods_classengine_1_1_game"><td class="mdescLeft">&#160;</td><td class="mdescRight">Teardown while the renderer is still alive. @requires called exactly once, &lt;=&gt; OnInit returned true, before the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> and renderer are destroyed. @ensures (implementer) every raw renderer-bound resource the game created itself is released. Assets from the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> need no cleanup here; <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> frees them afterwards.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Manual test harness: a free-moving player entity in an LDtk level. </p>
@@ -174,7 +174,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Loads the world, registers spawners, spawns the level. @requires Game::OnInit's. @ensures true if world.ldtk loaded and Level_0 exists; nothing to release on failure. </p>
+<p>Loads the world, registers spawners, spawns the level. @requires Game::OnInit's. @ensures true &lt;=&gt; world.ldtk loaded and Level_0 exists; nothing to release on failure. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes the class invariant. </dd></dl>
 
 <p>Reimplemented from <a class="el" href="classengine_1_1_game.html#a723f26a4854c61e65bb163089afa54cc">engine::Game</a>.</p>
@@ -250,7 +250,7 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>game/src/<a class="el" href="main_8cpp.html">main.cpp</a></li>
+<li>game/src/<b>main.cpp</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

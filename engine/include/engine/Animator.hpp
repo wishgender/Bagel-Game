@@ -16,7 +16,7 @@ namespace engine {
  * @invariant (I1) time >= 0.
  *            (I2) The Animation pointer is null or points into an Atlas that is neither reloaded,
  *                 reset, nor destroyed while this Animator uses it.
- *            (I3) Frame() == -1 if nothing is playing; otherwise it is a valid frame of that Atlas.
+ *            (I3) Frame() == -1 <=> nothing is playing; otherwise it is a valid frame of that Atlas.
  */
 class Animator {
     public:
@@ -41,7 +41,7 @@ class Animator {
     /**
      * @brief Current atlas frame index.
      * @requires I2.
-     * @ensures  -1 if nothing is playing. Looping: the frame at (time mod totalDuration).
+     * @ensures  -1 <=> nothing is playing. Looping: the frame at (time mod totalDuration).
      *           Non-looping: the frame at time, holding the last frame once time >= totalDuration.
      * @invariant preserved (const).
      */
@@ -61,7 +61,7 @@ class Animator {
         return m_anim->frames.back().frame;
     }
 
-    /** @brief Has a one-shot finished? @requires I2. @ensures true if an animation is selected, is non-looping, and its full duration has elapsed; always false for looping or nothing. @invariant preserved (const). */
+    /** @brief Has a one-shot finished? @requires I2. @ensures true <=> an animation is selected, is non-looping, and its full duration has elapsed; always false for looping or nothing. @invariant preserved (const). */
     bool Finished() const {
         return m_anim && !m_loop && m_time >= m_anim->totalDuration;
     }

@@ -95,7 +95,7 @@ public:
     /**
      * @brief Destroys one texture.
      * @requires nothing still uses the pointer or anything caching it (e.g. a LevelRenderer must be Reset first).
-     * @ensures Returns true if an entry existed and was destroyed. Other entries are untouched.
+     * @ensures Returns true <=> an entry existed and was destroyed. Other entries are untouched.
      * @invariant preserves I1-I4.
      */
     bool UnloadTexture(const std::string& path);
@@ -103,7 +103,7 @@ public:
     /** 
      * @brief Destroys one atlas. 
      * @requires nothing still uses it, its Animation*\Slice*, or an Animator playing it. 
-     * @ensures true if an entry existed and was destroyed; others untouched. 
+     * @ensures true <=> an entry existed and was destroyed; others untouched. 
      * @invariant preserves I1-I4. 
      */
     bool UnloadAtlas(const std::string& jsonPath);
@@ -111,7 +111,7 @@ public:
     /**
      * @brief Destroys one LDtk world.
      * @requires nothing still uses it or its levels (LdtkLevel*).
-     * @ensures  true if an entry existed and was destroyed; others untouched
+     * @ensures  true <=> an entry existed and was destroyed; others untouched
      * @invariant preserves I1-I4.
      */
     bool UnloadWorld(const std::string& ldtkPath);

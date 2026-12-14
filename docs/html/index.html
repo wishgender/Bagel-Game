@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Bagel Game: Main Page</title>
+<title>Bagel Game: Bagel Game Overview</title>
 <link rel="icon" href="bagel.png" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -110,10 +110,92 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div>
 </div>
 
-<div class="header">
-  <div class="headertitle"><div class="title">Bagel Game Documentation</div></div>
+<div><div class="header">
+  <div class="headertitle"><div class="title">Bagel Game Overview </div></div>
 </div><!--header-->
 <div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_readme"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+a platformer about bagel.</h1>
+<ul>
+<li>custom engine in C++</li>
+<li>build system is CMake</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+To-Do List:</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Goals for baseline functionality</h2>
+<p>The following are what I want to implement before working on player movement and physics:</p>
+<ul>
+<li><strike>main loop</strike></li>
+<li><strike>input</strike></li>
+<li><strike>textures/atlas</strike></li>
+<li><strike>animation - Aseprite</strike></li>
+<li><strike>camera</strike></li>
+<li><strike>tile collision</strike></li>
+<li><strike>LDtk level loading</strike></li>
+<li><strike>tile layer rendering:</strike><ul>
+<li><strike>Draw LDtk tile and auto-layers from their tileset with visible-range culling.</strike></li>
+</ul>
+</li>
+<li><strike>Asset manager:</strike><ul>
+<li><strike>A central cache for textures, atlases, and sounds keyed by path, owning their lifetimes.</strike></li>
+</ul>
+</li>
+<li><strike>Entities and components</strike><ul>
+<li><strike>A transform with previous and current position (for interpolation)</strike></li>
+<li><strike>sprite plus animator</strike></li>
+<li><strike>collider</strike></li>
+</ul>
+</li>
+<li>Debug tooling - Dear ImGui overlay<ul>
+<li>collision box visualization</li>
+<li>frame-time display</li>
+<li>pause/frame-step<ul>
+<li>frame step will be very helpful for tuning jumps</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Scene/state stack<ul>
+<li>Title</li>
+<li>gameplay</li>
+<li>pause</li>
+<li>fades between them</li>
+</ul>
+</li>
+<li>Audio - miniaudio wrapper<ul>
+<li>pooled SFX</li>
+<li>looping music with crossfade</li>
+<li>volume buses</li>
+</ul>
+</li>
+<li>Text and UI<ul>
+<li>SDL3_ttf or a bitmap font</li>
+<li>basic menu and HUD widgets</li>
+</ul>
+</li>
+<li>Room/world manager - the core metroidvania system<ul>
+<li>Neighbor room loading</li>
+<li>transitions</li>
+<li>persistent world flags<ul>
+<li>abilities</li>
+<li>opened doors</li>
+<li>collected items</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Settings and saves - JSON files<ul>
+<li>rebinding</li>
+<li>volume</li>
+<li>fullscreen</li>
+<li>save slots</li>
+</ul>
+</li>
+</ul>
+<p><img src="assets/bagel.png" alt="bagel" style="max-width: 200px;max-height:200px" class="inline"/> </p>
+</div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
 </div><!-- doc-content -->

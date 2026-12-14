@@ -28,7 +28,7 @@ struct Player{};
  */
 class TestGame : public engine::Game {
 public:
-    /** @brief Loads the world, registers spawners, spawns the level. @requires Game::OnInit's. @ensures true if world.ldtk loaded and Level_0 exists; nothing to release on failure. @invariant establishes the class invariant. */
+    /** @brief Loads the world, registers spawners, spawns the level. @requires Game::OnInit's. @ensures true <=> world.ldtk loaded and Level_0 exists; nothing to release on failure. @invariant establishes the class invariant. */
     bool OnInit(SDL_Renderer*, engine::AssetManager& assets) override {
         using namespace engine;
 

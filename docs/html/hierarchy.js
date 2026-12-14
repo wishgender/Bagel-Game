@@ -10,6 +10,8 @@ var hierarchy =
     [ "engine::Camera", "classengine_1_1_camera.html", null ],
     [ "engine::Collider", "structengine_1_1_collider.html", null ],
     [ "engine::Dead", "structengine_1_1_dead.html", null ],
+    [ "engine::DebugState", "structengine_1_1_debug_state.html", null ],
+    [ "engine::DebugUI", "classengine_1_1_debug_u_i.html", null ],
     [ "engine::EntityWorld", "classengine_1_1_entity_world.html", null ],
     [ "engine::Game", "classengine_1_1_game.html", [
       [ "TestGame", "class_test_game.html", null ]

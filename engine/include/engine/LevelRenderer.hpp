@@ -36,7 +36,7 @@ public:
     /**
      * @brief Fetches every tileset the level's tile layers need.
      * @requires `assets` is live; level's tileset paths name readable images (failures are logged).
-     * @ensures  Returns true if every tile layer's tileset is held on return. Already-held paths
+     * @ensures  Returns true <=> every tile layer's tileset is held on return. Already-held paths
      *           are not fetched again; entries from earlier levels are kept. On false, Draw skips
      *           the layers whose tileset failed.
      * @invariant preserves I1.

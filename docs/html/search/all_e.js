@@ -1,11 +1,18 @@
 var searchData=
 [
-  ['pause_0',['Pause',['../namespaceengine.html#a392720619febef8c7ed8124121cab076a105b296a83f9c105355403f3332af50f',1,'engine']]],
-  ['pivot_1',['pivot',['../structengine_1_1_slice_key.html#a6f212b76c3c386a213929c2f074d09e8',1,'engine::SliceKey::pivot'],['../structengine_1_1_ldtk_entity.html#a1184319c2e573c1f2c8bdcdcbd2ae1b0',1,'engine::LdtkEntity::pivot']]],
-  ['platformer_20about_20bagel_2',['a platformer about bagel.',['../md_readme.html#autotoc_md1',1,'']]],
-  ['play_3',['Play',['../classengine_1_1_animator.html#a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a',1,'engine::Animator']]],
-  ['pos_4',['pos',['../structengine_1_1_transform.html#aa19757cd89932d96a99414ffaba0c75e',1,'engine::Transform::pos'],['../structengine_1_1_ldtk_entity.html#ac9bf9ea294d3984a150f83a62d793b71',1,'engine::LdtkEntity::pos'],['../structengine_1_1_ldtk_tile.html#a5bd76419d78fbfbc4f2d750d7287bdd3',1,'engine::LdtkTile::pos']]],
-  ['prepare_5',['Prepare',['../classengine_1_1_level_renderer.html#a4e46614aa0aaa573630c156e59688496',1,'engine::LevelRenderer']]],
-  ['pressed_6',['Pressed',['../classengine_1_1_input.html#a8e7883f68f25d08d16930e53cc74804f',1,'engine::Input']]],
-  ['prev_7',['prev',['../structengine_1_1_transform.html#a0f6c748ffc03cb90641e2b72a65de252',1,'engine::Transform']]]
+  ['set_0',['Set',['../classengine_1_1_tilemap.html#abe668a61982785095e22e202c4fe9762',1,'engine::Tilemap']]],
+  ['setbounds_1',['SetBounds',['../classengine_1_1_camera.html#ad425fe1af8b29f89cc7e1b047b032535',1,'engine::Camera']]],
+  ['setldtkoptions_2',['SetLdtkOptions',['../classengine_1_1_asset_manager.html#a9568e08e6cfb46633818b3815081d79e',1,'engine::AssetManager']]],
+  ['setoutside_3',['SetOutside',['../classengine_1_1_tilemap.html#a2d573bb3f86da918a387a1c1cc899ad6',1,'engine::Tilemap']]],
+  ['shouldblock_4',['ShouldBlock',['../classengine_1_1_debug_u_i.html#a3c276096b91b401dadff3ad8a71d17df',1,'engine::DebugUI']]],
+  ['shutdown_5',['Shutdown',['../classengine_1_1_debug_u_i.html#af486ad41f09ed45371e2b08033ca7d8a',1,'engine::DebugUI::Shutdown()'],['../classengine_1_1_input.html#ad8f90535242e4b4b3f51558efaa5136f',1,'engine::Input::Shutdown()']]],
+  ['slice_6',['Slice',['../structengine_1_1_slice.html',1,'engine']]],
+  ['slicekey_7',['SliceKey',['../structengine_1_1_slice_key.html',1,'engine']]],
+  ['snapto_8',['SnapTo',['../classengine_1_1_camera.html#a1aed7139838f8d953f1e509aaeec27a9',1,'engine::Camera']]],
+  ['spawnfn_9',['SpawnFn',['../classengine_1_1_entity_world.html#ae92d67bc1e38deaa7c5d4ea2f95f91ed',1,'engine::EntityWorld']]],
+  ['spawnlevel_10',['SpawnLevel',['../classengine_1_1_entity_world.html#a3b296bb2a46218c61f86294c2f78a165',1,'engine::EntityWorld']]],
+  ['sprite_11',['Sprite',['../structengine_1_1_sprite.html',1,'engine']]],
+  ['spriterenderer_12',['SpriteRenderer',['../classengine_1_1_sprite_renderer.html',1,'engine']]],
+  ['state_13',['State',['../classengine_1_1_debug_u_i.html#a00553d6abe1ad960d3146e4a0f5be561',1,'engine::DebugUI']]],
+  ['stats_14',['Stats',['../structengine_1_1_asset_manager_1_1_stats.html',1,'engine::AssetManager']]]
 ];
