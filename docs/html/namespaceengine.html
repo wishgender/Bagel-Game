@@ -137,6 +137,10 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axis-aligned collision box relative to the entity's anchor.  <a href="structengine_1_1_collider.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Dead" id="r_Dead"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structengine_1_1_dead.html">Dead</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tag: destroy this entity as the next ReapDead.  <a href="structengine_1_1_dead.html#details">More...</a><br /></td></tr>
+<tr class="memitem:DebugState" id="r_DebugState"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structengine_1_1_debug_state.html">DebugState</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulation controls shared between the debug UI and <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a>'s main loop.  <a href="structengine_1_1_debug_state.html#details">More...</a><br /></td></tr>
+<tr class="memitem:DebugUI" id="r_DebugUI"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_debug_u_i.html">DebugUI</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dear ImGui overlay: engine panels, simulation hotkeys, and a frame for game panels. Owned by <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a>; destroyed before the renderer.  <a href="classengine_1_1_debug_u_i.html#details">More...</a><br /></td></tr>
 <tr class="memitem:EntityWorld" id="r_EntityWorld"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_entity_world.html">EntityWorld</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owns the entity registry and the LDtk spawner table.  <a href="classengine_1_1_entity_world.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Game" id="r_Game"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_game.html">Game</a></td></tr>
@@ -206,11 +210,11 @@ Functions</h2></td></tr>
 <tr class="memitem:a0968e1d6608008eee78047673623b265" id="r_a0968e1d6608008eee78047673623b265"><td class="memItemLeft"><a class="el" href="structengine_1_1_move_result.html">MoveResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0968e1d6608008eee78047673623b265">MoveAndCollide</a> (const <a class="el" href="classengine_1_1_tilemap.html">Tilemap</a> &amp;map, SDL_FRect &amp;box, SDL_FPoint delta, bool dropThrough=false)</td></tr>
 <tr class="memdesc:a0968e1d6608008eee78047673623b265"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves <span class="tt">box</span> by <span class="tt">delta</span>, resolving X first and then Y, sweeping every tile on the path so fast movement cannot tunnel. One-way tiles block only downward movement from above.  <br /></td></tr>
 <tr class="memitem:ac1c3d53b202e23ced92117e7662a4a11" id="r_ac1c3d53b202e23ced92117e7662a4a11"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac1c3d53b202e23ced92117e7662a4a11">OverlapsSolid</a> (const <a class="el" href="classengine_1_1_tilemap.html">Tilemap</a> &amp;map, const SDL_FRect &amp;box)</td></tr>
-<tr class="memdesc:ac1c3d53b202e23ced92117e7662a4a11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does the box overlap any Solid tile? @requires box.w &gt; 0, box.h &gt; 0. @ensures true if some Solid tile (counting the outside tile beyond the map edges) overlaps the box by more than ~1e-3 px on both axes; OneWay tiles are ignored.  <br /></td></tr>
+<tr class="memdesc:ac1c3d53b202e23ced92117e7662a4a11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does the box overlap any Solid tile? @requires box.w &gt; 0, box.h &gt; 0. @ensures true &lt;=&gt; some Solid tile (counting the outside tile beyond the map edges) overlaps the box by more than ~1e-3 px on both axes; OneWay tiles are ignored.  <br /></td></tr>
 <tr class="memitem:ae50ec6faec79f32cee70e163aeb04ac1" id="r_ae50ec6faec79f32cee70e163aeb04ac1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae50ec6faec79f32cee70e163aeb04ac1">IsOnFloor</a> (const <a class="el" href="classengine_1_1_tilemap.html">Tilemap</a> &amp;map, const SDL_FRect &amp;box)</td></tr>
-<tr class="memdesc:ae50ec6faec79f32cee70e163aeb04ac1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is the box standing on something? @requires box.w &gt; 0, box.h &gt; 0. @ensures true if moving the box down by 0.1 px would be blocked by a Solid tile or a OneWay tile; the box itself is not modified.  <br /></td></tr>
+<tr class="memdesc:ae50ec6faec79f32cee70e163aeb04ac1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is the box standing on something? @requires box.w &gt; 0, box.h &gt; 0. @ensures true &lt;=&gt; moving the box down by 0.1 px would be blocked by a Solid tile or a OneWay tile; the box itself is not modified.  <br /></td></tr>
 <tr class="memitem:a59530b9939f4a605886390d3d1a87880" id="r_a59530b9939f4a605886390d3d1a87880"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a59530b9939f4a605886390d3d1a87880">IsTouchingWall</a> (const <a class="el" href="classengine_1_1_tilemap.html">Tilemap</a> &amp;map, const SDL_FRect &amp;box, int dir)</td></tr>
-<tr class="memdesc:a59530b9939f4a605886390d3d1a87880"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is the box touching a wall? @requires box.w &gt; 0, box.h &gt; 0; dir is -1 (left) or +1 (right). @ensures true if moving 0.1 px in that direction would be blocked by a Solid tile; box unchanged.  <br /></td></tr>
+<tr class="memdesc:a59530b9939f4a605886390d3d1a87880"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is the box touching a wall? @requires box.w &gt; 0, box.h &gt; 0; dir is -1 (left) or +1 (right). @ensures true &lt;=&gt; moving 0.1 px in that direction would be blocked by a Solid tile; box unchanged.  <br /></td></tr>
 <tr class="memitem:a39daca25066c2e24b2bb0c5da8179822" id="r_a39daca25066c2e24b2bb0c5da8179822"><td class="memItemLeft">SDL_FRect&#160;</td><td class="memItemRight"><a class="el" href="#a39daca25066c2e24b2bb0c5da8179822">WorldBox</a> (const <a class="el" href="structengine_1_1_transform.html">Transform</a> &amp;t, const <a class="el" href="structengine_1_1_collider.html">Collider</a> &amp;c)</td></tr>
 <tr class="memdesc:a39daca25066c2e24b2bb0c5da8179822"><td class="mdescLeft">&#160;</td><td class="mdescRight">World-space AABB of an entity's collider. @requires t and c satisty their invariants. @ensures returns {t.pos + c.local offset, c.local size}.  <br /></td></tr>
 <tr class="memitem:a12b2b5e498215c6cc803709aa5784093" id="r_a12b2b5e498215c6cc803709aa5784093"><td class="memItemLeft"><a class="el" href="structengine_1_1_move_result.html">MoveResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a12b2b5e498215c6cc803709aa5784093">MoveEntity</a> (const <a class="el" href="classengine_1_1_tilemap.html">Tilemap</a> &amp;map, <a class="el" href="structengine_1_1_transform.html">Transform</a> &amp;t, const <a class="el" href="structengine_1_1_collider.html">Collider</a> &amp;c, SDL_FPoint delta, bool dropThrough=false)</td></tr>
@@ -226,6 +230,9 @@ Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:af6dd5fbdb139613792776e6df997dbb5" id="r_af6dd5fbdb139613792776e6df997dbb5"><td class="memItemLeft">constexpr float&#160;</td><td class="memItemRight"><a class="el" href="#af6dd5fbdb139613792776e6df997dbb5">kMinTimeScale</a> = 0.05f</td></tr>
+<tr class="memitem:a2a05747c8f78a21f33c123d578dd56ef" id="r_a2a05747c8f78a21f33c123d578dd56ef"><td class="memItemLeft">constexpr float&#160;</td><td class="memItemRight"><a class="el" href="#a2a05747c8f78a21f33c123d578dd56ef">kMaxTimeScale</a> = 4.0f</td></tr>
+<tr class="memitem:a1de4b07ef20769eacaad8142a5bd8455" id="r_a1de4b07ef20769eacaad8142a5bd8455"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#a1de4b07ef20769eacaad8142a5bd8455">kMaxPendingSteps</a> = 8</td></tr>
 <tr class="memitem:a0e25310a3c947332eb99f6e654948a06" id="r_a0e25310a3c947332eb99f6e654948a06"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#a0e25310a3c947332eb99f6e654948a06">kActionCount</a> = static_cast&lt;int&gt;(<a class="el" href="#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>)</td></tr>
 </table>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
@@ -372,7 +379,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Is the box standing on something? @requires box.w &gt; 0, box.h &gt; 0. @ensures true if moving the box down by 0.1 px would be blocked by a Solid tile or a OneWay tile; the box itself is not modified. </p>
+<p>Is the box standing on something? @requires box.w &gt; 0, box.h &gt; 0. @ensures true &lt;=&gt; moving the box down by 0.1 px would be blocked by a Solid tile or a OneWay tile; the box itself is not modified. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>stateless; map unchanged. </dd></dl>
 
 </div>
@@ -401,7 +408,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Is the box touching a wall? @requires box.w &gt; 0, box.h &gt; 0; dir is -1 (left) or +1 (right). @ensures true if moving 0.1 px in that direction would be blocked by a Solid tile; box unchanged. </p>
+<p>Is the box touching a wall? @requires box.w &gt; 0, box.h &gt; 0; dir is -1 (left) or +1 (right). @ensures true &lt;=&gt; moving 0.1 px in that direction would be blocked by a Solid tile; box unchanged. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>stateless; map unchanged. </dd></dl>
 
 </div>
@@ -436,7 +443,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Moves <span class="tt">box</span> by <span class="tt">delta</span>, resolving X first and then Y, sweeping every tile on the path so fast movement cannot tunnel. One-way tiles block only downward movement from above. </p>
-<p>@requires map.TileSize() &gt; 0 (guaranteed by <a class="el" href="classengine_1_1_tilemap.html" title="A dense grid of collision tiles in world space (cell (c, r) covers pixels [c*ts, (c+1)*ts) x [r*ts,...">Tilemap</a>); box.w &gt; 0, box.h &gt; 0; delta finite; box not embedded in Solid tiles (overlap above ~1e-3 px is NOT pushed out). @ensures (1) box.w and box.h are unchanged. (2) Each axis moves in the direction of delta by an amount in [0, |delta|] (plus at most ~1e-3 px of snap correction). (3) If the box overlapped no Solid tile on entry, it overlaps none on exit. (4) hitRight/hitLeft (hitDown/hitUp) is true if delta.x &gt; 0 / &lt; 0 (delta.y &gt; 0 / &lt; 0) and a Solid tile (or, moving down, a OneWay tile) stopped the box, including when it was already flush against it (zero displacement). On a hit the box is snapped exactly to the tile edge. (5) OneWay tiles affect only downward movement, only when !dropThrough, and only tiles whose top edge is at or below the box's bottom edge when the Y pass starts. </p><dl class="section invariant"><dt>Invariant</dt><dd>stateless; <span class="tt">map</span> is not modified. </dd></dl>
+<p>@requires map.TileSize() &gt; 0 (guaranteed by <a class="el" href="classengine_1_1_tilemap.html" title="A dense grid of collision tiles in world space (cell (c, r) covers pixels [c*ts, (c+1)*ts) x [r*ts,...">Tilemap</a>); box.w &gt; 0, box.h &gt; 0; delta finite; box not embedded in Solid tiles (overlap above ~1e-3 px is NOT pushed out). @ensures (1) box.w and box.h are unchanged. (2) Each axis moves in the direction of delta by an amount in [0, |delta|] (plus at most ~1e-3 px of snap correction). (3) If the box overlapped no Solid tile on entry, it overlaps none on exit. (4) hitRight/hitLeft (hitDown/hitUp) is true &lt;=&gt; delta.x &gt; 0 / &lt; 0 (delta.y &gt; 0 / &lt; 0) and a Solid tile (or, moving down, a OneWay tile) stopped the box, including when it was already flush against it (zero displacement). On a hit the box is snapped exactly to the tile edge. (5) OneWay tiles affect only downward movement, only when !dropThrough, and only tiles whose top edge is at or below the box's bottom edge when the Y pass starts. </p><dl class="section invariant"><dt>Invariant</dt><dd>stateless; <span class="tt">map</span> is not modified. </dd></dl>
 
 </div>
 </div>
@@ -498,7 +505,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Does the box overlap any Solid tile? @requires box.w &gt; 0, box.h &gt; 0. @ensures true if some Solid tile (counting the outside tile beyond the map edges) overlaps the box by more than ~1e-3 px on both axes; OneWay tiles are ignored. </p>
+<p>Does the box overlap any Solid tile? @requires box.w &gt; 0, box.h &gt; 0. @ensures true &lt;=&gt; some Solid tile (counting the outside tile beyond the map edges) overlaps the box by more than ~1e-3 px on both axes; OneWay tiles are ignored. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>stateless; map unchanged. </dd></dl>
 
 </div>
@@ -611,6 +618,72 @@ Variables</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">int engine::kActionCount = static_cast&lt;int&gt;(<a class="el" href="#a392720619febef8c7ed8124121cab076ae93f994f01c537c4e2f7d8528c3eb5e9">Action::Count</a>)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1de4b07ef20769eacaad8142a5bd8455" name="a1de4b07ef20769eacaad8142a5bd8455"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1de4b07ef20769eacaad8142a5bd8455">&#9670;&#160;</a></span>kMaxPendingSteps</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int engine::kMaxPendingSteps = 8</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2a05747c8f78a21f33c123d578dd56ef" name="a2a05747c8f78a21f33c123d578dd56ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a05747c8f78a21f33c123d578dd56ef">&#9670;&#160;</a></span>kMaxTimeScale</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float engine::kMaxTimeScale = 4.0f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af6dd5fbdb139613792776e6df997dbb5" name="af6dd5fbdb139613792776e6df997dbb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6dd5fbdb139613792776e6df997dbb5">&#9670;&#160;</a></span>kMinTimeScale</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float engine::kMinTimeScale = 0.05f</td>
         </tr>
       </table>
   </td>

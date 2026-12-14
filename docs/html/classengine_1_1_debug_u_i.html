@@ -122,12 +122,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classengine_1_
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a5fc343fb12656189d3c89be5368de805" id="r_a5fc343fb12656189d3c89be5368de805"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5fc343fb12656189d3c89be5368de805">DebugUI</a> ()=default</td></tr>
 <tr class="memitem:a3f973822f796f1d20cb14b56b8a4432a" id="r_a3f973822f796f1d20cb14b56b8a4432a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3f973822f796f1d20cb14b56b8a4432a">~DebugUI</a> ()</td></tr>
 <tr class="memdesc:a3f973822f796f1d20cb14b56b8a4432a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases ImGui. @requires the renderer given to Init is still alive (I5). @ensures !Available().  <br /></td></tr>
-<tr class="memitem:a6d5353e3cda10258fb277d33e49673c3" id="r_a6d5353e3cda10258fb277d33e49673c3"><td class="memItemLeft"><a id="a6d5353e3cda10258fb277d33e49673c3" name="a6d5353e3cda10258fb277d33e49673c3"></a>
-&#160;</td><td class="memItemRight"><b>DebugUI</b> (const DebugUI &amp;)=delete</td></tr>
-<tr class="memitem:a376cfda078d980113082a07bae2d3a7b" id="r_a376cfda078d980113082a07bae2d3a7b"><td class="memItemLeft"><a id="a376cfda078d980113082a07bae2d3a7b" name="a376cfda078d980113082a07bae2d3a7b"></a>
-DebugUI &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const DebugUI &amp;)=delete</td></tr>
+<tr class="memitem:a6d5353e3cda10258fb277d33e49673c3" id="r_a6d5353e3cda10258fb277d33e49673c3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6d5353e3cda10258fb277d33e49673c3">DebugUI</a> (const DebugUI &amp;)=delete</td></tr>
+<tr class="memitem:a376cfda078d980113082a07bae2d3a7b" id="r_a376cfda078d980113082a07bae2d3a7b"><td class="memItemLeft"><a class="el" href="#a5fc343fb12656189d3c89be5368de805">DebugUI</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a376cfda078d980113082a07bae2d3a7b">operator=</a> (const <a class="el" href="#a5fc343fb12656189d3c89be5368de805">DebugUI</a> &amp;)=delete</td></tr>
 <tr class="memitem:aefeeb39ca6982043ff9ab82fd8bccb06" id="r_aefeeb39ca6982043ff9ab82fd8bccb06"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aefeeb39ca6982043ff9ab82fd8bccb06">Init</a> (SDL_Window *window, SDL_Renderer *renderer)</td></tr>
 <tr class="memdesc:aefeeb39ca6982043ff9ab82fd8bccb06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the ImGui context and SDL3 + SDL_Renderer backends. @requires window and renderer are live and outlive this object; the renderer belongs to the window; not called inside a frame. @ensures Returns true &lt;=&gt; ready (then <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable? @requires none. @ensures true &lt;=&gt; ImGui is initialized (I1).">Available()</a>); on false nothing is left initialized and the hotkeys for pause/step/time scale still work. Writes no imgui.ini. Idempotent once <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable? @requires none. @ensures true &lt;=&gt; ImGui is initialized (I1).">Available()</a>.  <br /></td></tr>
 <tr class="memitem:af486ad41f09ed45371e2b08033ca7d8a" id="r_af486ad41f09ed45371e2b08033ca7d8a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af486ad41f09ed45371e2b08033ca7d8a">Shutdown</a> ()</td></tr>
@@ -153,6 +152,31 @@ DebugUI &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const DebugUI
 <div class="textblock"><p>Dear ImGui overlay: engine panels, simulation hotkeys, and a frame for game panels. Owned by <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a>; destroyed before the renderer. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>(I1) An ImGui context and both backends exist &lt;=&gt; Available (I2) BeginFrame and EndFrame strictly alternate, and only while <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable? @requires none. @ensures true &lt;=&gt; ImGui is initialized (I1).">Available()</a>. (I3) <a class="el" href="#a00553d6abe1ad960d3146e4a0f5be561" title="Simulation controls @requires none. @ensures reference valid for this object&#39;s lifetime; callers must...">State()</a> satisfies <a class="el" href="structengine_1_1_debug_state.html" title="Simulation controls shared between the debug UI and App&#39;s main loop.">DebugState</a>'s invariant. (I4) The frame-time history holds the last min(kHistory, recorded) samples in a ring. (I5) Shutdown (or destruction) happens before the renderer and window are destroyed. Main thread only. </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a5fc343fb12656189d3c89be5368de805" name="a5fc343fb12656189d3c89be5368de805"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fc343fb12656189d3c89be5368de805">&#9670;&#160;</a></span>DebugUI() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">engine::DebugUI::DebugUI </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a3f973822f796f1d20cb14b56b8a4432a" name="a3f973822f796f1d20cb14b56b8a4432a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3f973822f796f1d20cb14b56b8a4432a">&#9670;&#160;</a></span>~DebugUI()</h2>
 
@@ -178,6 +202,31 @@ DebugUI &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const DebugUI
 
 <p>Releases ImGui. @requires the renderer given to Init is still alive (I5). @ensures !Available(). </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>n/a (object ceases to exist). </dd></dl>
+
+</div>
+</div>
+<a id="a6d5353e3cda10258fb277d33e49673c3" name="a6d5353e3cda10258fb277d33e49673c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d5353e3cda10258fb277d33e49673c3">&#9670;&#160;</a></span>DebugUI() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">engine::DebugUI::DebugUI </td>
+          <td>(</td>
+          <td class="paramtype">const DebugUI &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -291,6 +340,31 @@ DebugUI &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const DebugUI
 
 <p>Creates the ImGui context and SDL3 + SDL_Renderer backends. @requires window and renderer are live and outlive this object; the renderer belongs to the window; not called inside a frame. @ensures Returns true &lt;=&gt; ready (then <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable? @requires none. @ensures true &lt;=&gt; ImGui is initialized (I1).">Available()</a>); on false nothing is left initialized and the hotkeys for pause/step/time scale still work. Writes no imgui.ini. Idempotent once <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable? @requires none. @ensures true &lt;=&gt; ImGui is initialized (I1).">Available()</a>. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I1 and I3. </dd></dl>
+
+</div>
+</div>
+<a id="a376cfda078d980113082a07bae2d3a7b" name="a376cfda078d980113082a07bae2d3a7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a376cfda078d980113082a07bae2d3a7b">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a5fc343fb12656189d3c89be5368de805">DebugUI</a> &amp; engine::DebugUI::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a5fc343fb12656189d3c89be5368de805">DebugUI</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -423,7 +497,7 @@ DebugUI &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const DebugUI
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>engine</b></li><li class="navelem"><a href="classengine_1_1_debug_u_i.html">DebugUI</a></li>
+    <li class="navelem"><a href="namespaceengine.html">engine</a></li><li class="navelem"><a href="classengine_1_1_debug_u_i.html">DebugUI</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

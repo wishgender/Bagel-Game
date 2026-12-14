@@ -10,6 +10,8 @@ var namespaceengine =
     [ "Camera", "classengine_1_1_camera.html", "classengine_1_1_camera" ],
     [ "Collider", "structengine_1_1_collider.html", "structengine_1_1_collider" ],
     [ "Dead", "structengine_1_1_dead.html", null ],
+    [ "DebugState", "structengine_1_1_debug_state.html", "structengine_1_1_debug_state" ],
+    [ "DebugUI", "classengine_1_1_debug_u_i.html", "classengine_1_1_debug_u_i" ],
     [ "EntityWorld", "classengine_1_1_entity_world.html", "classengine_1_1_entity_world" ],
     [ "Game", "classengine_1_1_game.html", "classengine_1_1_game" ],
     [ "Input", "classengine_1_1_input.html", "classengine_1_1_input" ],
@@ -60,5 +62,8 @@ var namespaceengine =
     [ "SnapshotTransforms", "namespaceengine.html#ae694a835094f763ea1abbda33248255b", null ],
     [ "UpdateAnimators", "namespaceengine.html#a236679ca6610b429bc6ccab31976872c", null ],
     [ "WorldBox", "namespaceengine.html#a39daca25066c2e24b2bb0c5da8179822", null ],
-    [ "kActionCount", "namespaceengine.html#a0e25310a3c947332eb99f6e654948a06", null ]
+    [ "kActionCount", "namespaceengine.html#a0e25310a3c947332eb99f6e654948a06", null ],
+    [ "kMaxPendingSteps", "namespaceengine.html#a1de4b07ef20769eacaad8142a5bd8455", null ],
+    [ "kMaxTimeScale", "namespaceengine.html#a2a05747c8f78a21f33c123d578dd56ef", null ],
+    [ "kMinTimeScale", "namespaceengine.html#af6dd5fbdb139613792776e6df997dbb5", null ]
 ];
