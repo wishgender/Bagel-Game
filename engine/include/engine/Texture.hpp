@@ -13,7 +13,7 @@ namespace engine {
 /**
  * @brief Move-only RAII owner of one SDL_Texture.
  *
- * @invariant (I1) Valid() if the texture handle is non-null.
+ * @invariant (I1) Valid() <=> the texture handle is non-null.
  *            (I2) Valid() implies Width() > 0 and Height() > 0; otherwise both are 0.
  *            (I3) This object is the sole owner of the handle.
  *            (I4) The creating SDL_Renderer outlives every Valid() Texture; Reset() or the

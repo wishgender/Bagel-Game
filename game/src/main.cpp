@@ -109,7 +109,6 @@ public:
             m_level->collision.DebugDraw(r, cam, vw, vh);
             DrawColliders(reg, r, cam, alpha);
         }
-        SDL_RenderPresent(r);
     }
 
 private:

@@ -49,7 +49,7 @@ public:
      * @brief One-time setup before any other callback.
      * @requires renderer is non-null; `assets` stays valid until OnShutdown returns (App destroys it
      *           right afterwards, before the renderer).
-     * @ensures  (implementer) Returns true if the game is ready to run. On false, App aborts WITHOUT
+     * @ensures  (implementer) Returns true <=> the game is ready to run. On false, App aborts WITHOUT
      *           calling OnShutdown. Anything obtained through `assets` is freed by App either way;
      *           raw resources the game created itself must be released before returning false.
      * @invariant none.
@@ -84,7 +84,7 @@ public:
 
     /**
      * @brief Teardown while the renderer is still alive.
-     * @requires called exactly once, if OnInit returned true, before the AssetManager and renderer are destroyed.
+     * @requires called exactly once, <=> OnInit returned true, before the AssetManager and renderer are destroyed.
      * @ensures  (implementer) every raw renderer-bound resource the game created itself is released.
      *           Assets from the AssetManager need no cleanup here; App frees them afterwards.
      * @invariant none.
@@ -110,7 +110,7 @@ public:
     /**
      * @brief Initializes SDL, runs the game until quit, then shuts SDL down.
      * @requires main thread; SDL is not initialized or used elsewhere; `game` outlives the call.
-     * @ensures  Returns 0 if init succeeded and the loop ended on SDL_EVENT_QUIT; returns 1 if
+     * @ensures  Returns 0 <=> init succeeded and the loop ended on SDL_EVENT_QUIT; returns 1 if
      *           SDL init, window, renderer, or Game::OnInit failed. On every return path all SDL
      *           resources created here are released and SDL_Quit has been called.
      *           Frame time is clamped to 0.25 s, so a stall cannot cause unbounded catch-up.

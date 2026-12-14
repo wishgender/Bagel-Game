@@ -41,6 +41,20 @@ FetchContent_Declare(EnTT
   GIT_REPOSITORY https://github.com/skypjack/entt.git
   GIT_TAG        v3.13.2)
 FetchContent_MakeAvailable(SDL3 nlohmann_json EnTT)
+FetchContent_Declare(imgui
+  GIT_REPOSITORY https://github.com/ocornut/imgui.git
+  GIT_TAG        v1.91.8) # any recent stable tag that ships the SDL3 + SDL_Renderer3 backends
+FetchContent_MakeAvailable(imgui) # ImGui has no CMakeLists, so this only downloads it
+
+add_library(imgui STATIC
+  ${imgui_SOURCE_DIR}/imgui.cpp
+  ${imgui_SOURCE_DIR}/imgui_draw.cpp
+  ${imgui_SOURCE_DIR}/imgui_tables.cpp
+  ${imgui_SOURCE_DIR}/imgui_widgets.cpp
+  ${imgui_SOURCE_DIR}/backends/imgui_impl_sdl3.cpp
+  ${imgui_SOURCE_DIR}/backends/imgui_impl_sdlrenderer3.cpp)
+target_include_directories(imgui PUBLIC ${imgui_SOURCE_DIR} ${imgui_SOURCE_DIR}/backends)
+target_link_libraries(imgui PUBLIC SDL3::SDL3)
 
 add_subdirectory(engine)
 add_subdirectory(game)
