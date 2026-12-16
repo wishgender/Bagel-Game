@@ -123,9 +123,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classengine_1_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a28964409d644cb8392ba74a886e359b2" id="r_a28964409d644cb8392ba74a886e359b2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a28964409d644cb8392ba74a886e359b2">App</a> (<a class="el" href="structengine_1_1_app_config.html">AppConfig</a> cfg)</td></tr>
-<tr class="memdesc:a28964409d644cb8392ba74a886e359b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the configuration; touches no SDL state. @requires cfg satisfies the <a class="el" href="structengine_1_1_app_config.html" title="Startup settings for App. Plain data, no behavior.">AppConfig</a> invariant. @ensures the config is stored unchanged.  <br /></td></tr>
+<tr class="memdesc:a28964409d644cb8392ba74a886e359b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the configuration; touches no SDL state.  <br /></td></tr>
 <tr class="memitem:a9460df65ff9c126468f85de3e20430ed" id="r_a9460df65ff9c126468f85de3e20430ed"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9460df65ff9c126468f85de3e20430ed">Run</a> (<a class="el" href="classengine_1_1_game.html">Game</a> &amp;game)</td></tr>
-<tr class="memdesc:a9460df65ff9c126468f85de3e20430ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes SDL, runs the game until quit, then shuts SDL down. @requires main thread; SDL is not initialized or used elsewhere; <span class="tt">game</span> outlives the call. @ensures Returns 0 &lt;=&gt; init succeeded and the loop ended on SDL_EVENT_QUIT; returns 1 if SDL init, window, renderer, or <a class="el" href="classengine_1_1_game.html#a723f26a4854c61e65bb163089afa54cc" title="One-time setup before any other callback. @requires renderer is non-null; assets stays valid until On...">Game::OnInit</a> failed. On every return path all SDL resources created here are released and SDL_Quit has been called. Frame time is clamped to 0.25 s, so a stall cannot cause unbounded catch-up. The <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> exists exactly from before OnInit until after OnShutdown, and is destroyed before the renderer.  <br /></td></tr>
+<tr class="memdesc:a9460df65ff9c126468f85de3e20430ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes SDL, runs the game until quit, then shuts SDL down.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Owns the SDL window/renderer and runs the fixed-timestep main loop. </p>
@@ -154,7 +154,13 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Stores the configuration; touches no SDL state. @requires cfg satisfies the <a class="el" href="structengine_1_1_app_config.html" title="Startup settings for App. Plain data, no behavior.">AppConfig</a> invariant. @ensures the config is stored unchanged. </p>
+<p>Stores the configuration; touches no SDL state. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">cfg</td><td>Startup settings, copied. @requires cfg satisfies the <a class="el" href="structengine_1_1_app_config.html" title="Startup settings for App. Plain data, no behavior.">AppConfig</a> invariant. @ensures the config is stored unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes the class invariant. </dd></dl>
 
 </div>
@@ -175,8 +181,18 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Initializes SDL, runs the game until quit, then shuts SDL down. @requires main thread; SDL is not initialized or used elsewhere; <span class="tt">game</span> outlives the call. @ensures Returns 0 &lt;=&gt; init succeeded and the loop ended on SDL_EVENT_QUIT; returns 1 if SDL init, window, renderer, or <a class="el" href="classengine_1_1_game.html#a723f26a4854c61e65bb163089afa54cc" title="One-time setup before any other callback. @requires renderer is non-null; assets stays valid until On...">Game::OnInit</a> failed. On every return path all SDL resources created here are released and SDL_Quit has been called. Frame time is clamped to 0.25 s, so a stall cannot cause unbounded catch-up. The <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> exists exactly from before OnInit until after OnShutdown, and is destroyed before the renderer. </p>
+<p>Initializes SDL, runs the game until quit, then shuts SDL down. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">game</td><td>The game to drive. Must outlive the call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 if the loop ended on SDL_EVENT_QUIT; 1 if SDL init, window, renderer, render target, or <a class="el" href="classengine_1_1_game.html#a723f26a4854c61e65bb163089afa54cc" title="One-time setup before any other callback.">Game::OnInit</a> failed (the cause is logged with SDL_Log). @requires main thread; SDL is not initialized or used elsewhere. @ensures On every return path all SDL resources created here are released and SDL_Quit has been called. The <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> and <a class="el" href="classengine_1_1_debug_u_i.html" title="Dear ImGui overlay: engine panels, simulation hotkeys, and a frame for game panels....">DebugUI</a> exist from before OnInit until after OnShutdown and are destroyed before the renderer. Each loop iteration: events (debug hotkeys first), 0+ fixed ticks (only stepped ticks while paused), one <a class="el" href="classengine_1_1_game.html#aff795048206daf3b1249b6471853be4a" title="Draws one frame into the logical-resolution target.">Game::Render</a> into an off-screen target that is scaled to the window (whole-number scale when it fits, letterboxed), optional debug UI on top, and exactly one SDL_RenderPresent. <a class="el" href="classengine_1_1_game.html#ad534e917ba5410f845c82d6a02837f03" title="One fixed logic step.">Game::Update</a> always receives dt == 1/tickRate; the time scale changes how many ticks run, not their length. Frame time is scaled, then clamped to 0.25 s, so catch-up stays bounded. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>the config is not modified. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Blocks until the window is closed. </dd></dl>
+<p>(local lambda in Run) Runs one fixed tick. </p><dl class="section return"><dt>Returns</dt><dd>nothing. @requires inside the main loop; <span class="tt">input</span> and <span class="tt">game</span> are live. @ensures <a class="el" href="classengine_1_1_input.html#a38d2f2bb87778d605f1b9f61cc7f91d5" title="Computes this tick&#39;s snapshot from the latest raw state. @requires not already inside a tick (the pre...">Input::BeginTick</a>, Game::Update(dt), <a class="el" href="classengine_1_1_input.html#acecec1a7a7ef335390d303b1b75044b6" title="Closes the tick. @requires matched with the preceding BeginTick. @ensures latched presses cleared; pr...">Input::EndTick</a> run in that order, once. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>dt is constant for the whole run.</dd></dl>
 
 </div>
 </div>

@@ -123,11 +123,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:ae15cb5d2b479e05a28263118c1a33890" id="r_ae15cb5d2b479e05a28263118c1a33890"><td class="memItemLeft">const <a class="el" href="classengine_1_1_atlas.html">Atlas</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ae15cb5d2b479e05a28263118c1a33890">atlas</a> = nullptr</td></tr>
+<tr class="memdesc:ae15cb5d2b479e05a28263118c1a33890"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed atlas, or nullptr (draws nothing). Must stay loaded while referenced.  <br /></td></tr>
 <tr class="memitem:aed50554c8b083b0b4fcb6807dacd7f22" id="r_aed50554c8b083b0b4fcb6807dacd7f22"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aed50554c8b083b0b4fcb6807dacd7f22">frame</a> = -1</td></tr>
+<tr class="memdesc:aed50554c8b083b0b4fcb6807dacd7f22"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classengine_1_1_atlas.html" title="A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid)...">Atlas</a> frame to show, or -1 for none. UpdateAnimators overwrites it for animated entities.  <br /></td></tr>
 <tr class="memitem:a83814ed44cefbc9dac1423e1c4aa58af" id="r_a83814ed44cefbc9dac1423e1c4aa58af"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#a83814ed44cefbc9dac1423e1c4aa58af">origin</a> {}</td></tr>
+<tr class="memdesc:a83814ed44cefbc9dac1423e1c4aa58af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Offset in pixels from the anchor to the frame's UNTRIMMED top-left.  <br /></td></tr>
 <tr class="memitem:a1ebcc1ea7dc3864911e2036d967eede2" id="r_a1ebcc1ea7dc3864911e2036d967eede2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1ebcc1ea7dc3864911e2036d967eede2">flipX</a> = false</td></tr>
+<tr class="memdesc:a1ebcc1ea7dc3864911e2036d967eede2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mirror horizontally within the frame.  <br /></td></tr>
 <tr class="memitem:ab2a8f2d56efec2a7c347a1b2162965d2" id="r_ab2a8f2d56efec2a7c347a1b2162965d2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab2a8f2d56efec2a7c347a1b2162965d2">visible</a> = true</td></tr>
+<tr class="memdesc:ab2a8f2d56efec2a7c347a1b2162965d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hidden sprites are skipped.  <br /></td></tr>
 <tr class="memitem:a0f30bd54bd2439847bc0d6e1a399ccd9" id="r_a0f30bd54bd2439847bc0d6e1a399ccd9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a0f30bd54bd2439847bc0d6e1a399ccd9">layer</a> = 0</td></tr>
+<tr class="memdesc:a0f30bd54bd2439847bc0d6e1a399ccd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw order: higher on top; ties break by anchor y, then entity id.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Draws one atlas frame relative to the entity's anchor. </p>
@@ -145,6 +151,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Borrowed atlas, or nullptr (draws nothing). Must stay loaded while referenced. </p>
+
 </div>
 </div>
 <a id="a1ebcc1ea7dc3864911e2036d967eede2" name="a1ebcc1ea7dc3864911e2036d967eede2"></a>
@@ -158,6 +166,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Mirror horizontally within the frame. </p>
 
 </div>
 </div>
@@ -173,6 +183,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p><a class="el" href="classengine_1_1_atlas.html" title="A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid)...">Atlas</a> frame to show, or -1 for none. UpdateAnimators overwrites it for animated entities. </p>
+
 </div>
 </div>
 <a id="a0f30bd54bd2439847bc0d6e1a399ccd9" name="a0f30bd54bd2439847bc0d6e1a399ccd9"></a>
@@ -186,6 +198,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Draw order: higher on top; ties break by anchor y, then entity id. </p>
 
 </div>
 </div>
@@ -201,6 +215,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Offset in pixels from the anchor to the frame's UNTRIMMED top-left. </p>
+
 </div>
 </div>
 <a id="ab2a8f2d56efec2a7c347a1b2162965d2" name="ab2a8f2d56efec2a7c347a1b2162965d2"></a>
@@ -214,6 +230,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Hidden sprites are skipped. </p>
 
 </div>
 </div>

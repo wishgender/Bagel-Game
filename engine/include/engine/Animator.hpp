@@ -22,10 +22,15 @@ class Animator {
     public:
     /**
      * @brief Selects what to play.
-     * @requires anim is null or satisfies I2. dt-independent.
-     * @ensures  If anim differs from the current one, or restart is true: it becomes current, `loop`
-     *           is stored, and time resets to 0. Otherwise nothing changes (including `loop`), so
-     *           it is safe to call every tick. Play(nullptr) stops playback.
+     * @param[in] anim    Animation to play, or nullptr to stop. Borrowed: not owned, must satisfy the
+     *                    class's pointer-lifetime invariant.
+     * @param[in] loop    Wrap around at the end (true) or hold the last frame (false). Applied only when a
+     *                    new animation starts.
+     * @param[in] restart Force a restart even if `anim` is already current.
+     * @requires anim is null or satisfies I2.
+     * @ensures  if anim differs from the current one or restart is true: it becomes current, `loop` is
+     *           stored, and time resets to 0; otherwise nothing changes (including `loop`), so it is safe
+     *           to call every tick.
      * @invariant preserves I1-I3.
      */
     void Play(const Animation* anim, bool loop = true, bool restart = false) {
@@ -35,15 +40,23 @@ class Animator {
         m_time = 0.0f;
     }
 
-    /** @brief Advances time. @requires dt >= 0 and finite. @ensures elapsed time grows by dt; the selected animation is unchanged. @invariant preserves I1-I3. */
+    /**
+     * @brief Advances time.
+     * @param[in] dt Seconds to advance; >= 0 and finite (a tick length).
+     * @requires dt >= 0 and finite.
+     * @ensures  elapsed time grows by dt; the selected animation is unchanged.
+     * @invariant preserves I1-I3.
+     */
     void Update(double dt) { m_time += static_cast<float>(dt); }
 
     /**
      * @brief Current atlas frame index.
+     * @return -1 if nothing is playing. Looping: the frame at (time mod totalDuration). Non-looping: the
+     *         frame at time, holding the last frame once time >= totalDuration.
      * @requires I2.
-     * @ensures  -1 <=> nothing is playing. Looping: the frame at (time mod totalDuration).
-     *           Non-looping: the frame at time, holding the last frame once time >= totalDuration.
+     * @ensures  the result is -1 or a valid frame of the animation's atlas.
      * @invariant preserved (const).
+     * @complexity O(frames in the animation).
      */
     int Frame() const {
         if (!m_anim || m_anim->frames.empty()) return -1;
@@ -61,7 +74,14 @@ class Animator {
         return m_anim->frames.back().frame;
     }
 
-    /** @brief Has a one-shot finished? @requires I2. @ensures true <=> an animation is selected, is non-looping, and its full duration has elapsed; always false for looping or nothing. @invariant preserved (const). */
+    /**
+     * @brief Has a one-shot finished?
+     * @return true iff an animation is selected, is non-looping, and its full duration has elapsed; always
+     *         false for looping animations or when nothing is playing.
+     * @requires I2.
+     * @ensures  see @return.
+     * @invariant preserved (const).
+     */
     bool Finished() const {
         return m_anim && !m_loop && m_time >= m_anim->totalDuration;
     }

@@ -24,15 +24,30 @@ namespace engine {
  *                 or equals pos for a fresh or teleported entity.
  */
 struct Transform {
+    /// Anchor (feet) in level pixels. Finite, magnitude < 4096.
     SDL_FPoint pos{};
+    /// pos at the start of the current tick, for interpolation (see SnapshotTransforms).
     SDL_FPoint prev{};
 
-    /** @brief Render-time position blended between ticks. @requires 0 <= alpha <= 1. @ensures returns prev + (pos - prev) * alpha. @invariant preserved (const). */
+    /**
+     * @brief Render-time position blended between ticks.
+     * @param[in] alpha Fraction of a tick elapsed, in [0, 1].
+     * @return prev + (pos - prev) * alpha, in level pixels.
+     * @requires 0 <= alpha <= 1.
+     * @ensures  see @return.
+     * @invariant preserved (const).
+     */
     SDL_FPoint Interpolated(float alpha) const {
         return {prev.x + (pos.x - prev.x) * alpha, prev.y + (pos.y - prev.y) * alpha};
     }
 
-    /** @brief Jumps to p without interpolating across the move (spawns, room entry, respawn). @requires p finite, magnitude < 4096. @ensures pos == prev == p. @invariant establishes I2. */
+    /**
+     * @brief Jumps to p without interpolating across the move (spawns, room entry, respawn).
+     * @param[in] p New anchor position in level pixels; finite, magnitude < 4096.
+     * @requires p finite, magnitude < 4096.
+     * @ensures  pos == prev == p.
+     * @invariant establishes I2.
+     */
     void Teleport(SDL_FPoint p) { pos = prev = p; }
 };
 
@@ -42,6 +57,7 @@ struct Transform {
  *            top-left, e.g. a 12x14 box standing on the anchor is {-6, -14, 12, 14}.
  */
 struct Collider {
+    /// Box relative to the anchor, in pixels: x,y = offset to the box's top-left, w,h = size (> 0).
     SDL_FRect local{};
 };
 
@@ -57,11 +73,17 @@ struct Collider {
  *                 screen draws on top), then entity id.
  */
 struct Sprite {
+    /// Borrowed atlas, or nullptr (draws nothing). Must stay loaded while referenced.
     const Atlas* atlas   = nullptr;
+    /// Atlas frame to show, or -1 for none. UpdateAnimators overwrites it for animated entities.
     int          frame   = -1;
+    /// Offset in pixels from the anchor to the frame's UNTRIMMED top-left.
     SDL_FPoint   origin{};
+    /// Mirror horizontally within the frame.
     bool         flipX   = false;
+    /// Hidden sprites are skipped.
     bool         visible = true;
+    /// Draw order: higher on top; ties break by anchor y, then entity id.
     int          layer   = 0;
 };
 
@@ -72,8 +94,11 @@ struct Sprite {
  *            entities created by EntityWorld::SpawnLevel
  */
 struct LdtkSource {
+    /// LDtk instance id; stable across edits (use as a persistence key).
     std::string iid;
+    /// LDtk entity type identifier.
     std::string typeId;
+    /// Identifier of the level it was spawned from.
     std::string levelId;
 };
 
@@ -85,8 +110,11 @@ struct Dead {};
 
 /**
  * @brief World-space AABB of an entity's collider.
- * @requires t and c satisty their invariants.
- * @ensures  returns {t.pos + c.local offset, c.local size}.
+ * @param[in] t Entity transform.
+ * @param[in] c Entity collider.
+ * @return {t.pos + c.local offset, c.local size}, in level pixels.
+ * @requires t and c satisfy their invariants.
+ * @ensures  see @return.
  * @invariant pure.
  */
 inline SDL_FRect WorldBox(const Transform& t, const Collider& c) {

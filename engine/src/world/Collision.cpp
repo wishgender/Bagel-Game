@@ -14,18 +14,38 @@ namespace {
 constexpr float kEps   = 1e-3f; //= tolerance for float error at tile edges
 constexpr float kProbe = 0.1f;  //= distance used by the Is* probes
 
-/** @brief floor(v / ts) as int. @requires ts > 0; v finite; |v / ts| < INT_MAX. @ensures the largest int <= v / ts. @invariant pure. */
+/**
+ * @brief floor(v / ts) as an int.
+ * @param[in] v  Numerator in pixels; finite.
+ * @param[in] ts Tile size in pixels; > 0.
+ * @return the largest integer <= v / ts.
+ * @requires ts > 0; v finite; |v / ts| < INT_MAX.
+ * @ensures  see @return.
+ * @invariant pure.
+ */
 int FloorDiv(float v, float ts) { return static_cast<int>(std::floor(v / ts)); }
-/** @brief ceil(v / ts) as int. @requires ts > 0; v finite; |v / ts| < INT_MAX. @ensures the smallest int >= v / ts. @invariant pure. */
+
+/** 
+ * @brief ceil(v / ts) as an int. 
+ * @param[in] v Numerator in pixels; finite. 
+ * @param[in] ts Tile size; > 0.
+ * @return the smallest integer >= v / ts. 
+ * @requires ts > 0; v finite; |v / ts| < INT_MAX. 
+ * @ensures see @return. 
+ * @invariant pure. 
+ */
 int CeilDiv(float v, float ts)  { return static_cast<int>(std::ceil(v / ts)); }
 
 /**
  * @brief X pass of MoveAndCollide.
- * @requires map.TileSize() > 0; box.w > 0, box.h > 0; dx finite.
- * @ensures  dx == 0 -> returns false, box unchanged. Otherwise scans the columns the leading edge
- *           enters, in travel order, against every row the box spans (shrunk by kEps); at the
- *           first column containing a Solid tile it snaps the box flush to that column and returns
- *           true. If none blocks, box.x += dx exactly and false is returned. box.y/w/h unchanged;
+ * @param[in]     map Collision grid.
+ * @param[in,out] box Mover AABB; only box.x changes.
+ * @param[in]     dx  Distance along X in pixels; finite.
+ * @return true iff a Solid tile stopped (or already abutted) the box in the direction of dx.
+ * @requires map.TileSize() > 0; box.w > 0, box.h > 0.
+ * @ensures  dx == 0 -> false, box unchanged. Otherwise scans the columns the leading edge enters, in
+ *           travel order, against every row the box spans (shrunk by 1e-3); at the first column holding
+ *           a Solid tile it snaps the box flush and returns true; if none blocks, box.x += dx exactly.
  *           OneWay tiles are ignored.
  * @invariant `map` unchanged; no other state.
  */
@@ -70,10 +90,14 @@ bool MoveX(const Tilemap& map, SDL_FRect& box, float dx) {
 
 /**
  * @brief Y pass of MoveAndCollide (also used by the probes).
- * @requires as MoveX, with dy finite.
- * @ensures  As MoveX along Y with rows/columns swapped. Additionally a OneWay tile blocks <=>
- *           dy > 0 and !dropThrough (candidate rows start at or below the box's bottom edge, so a
- *           box already overlapping a one-way tile is never snapped up).
+ * @param[in]     map         Collision grid.
+ * @param[in,out] box         Mover AABB; only box.y changes.
+ * @param[in]     dy          Distance along Y in pixels; finite. Positive is down.
+ * @param[in]     dropThrough Ignore OneWay tiles.
+ * @return true iff a blocking tile stopped (or already abutted) the box in the direction of dy.
+ * @requires as MoveX.
+ * @ensures  as MoveX along Y. A OneWay tile blocks iff dy > 0 and !dropThrough; candidate rows start at
+ *           or below the box's bottom edge, so a box already overlapping a one-way tile is never snapped up.
  * @invariant `map` unchanged; no other state.
  */
 bool MoveY(const Tilemap& map, SDL_FRect& box, float dy, bool dropThrough) {

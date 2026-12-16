@@ -123,9 +123,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classengine_1_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a4e46614aa0aaa573630c156e59688496" id="r_a4e46614aa0aaa573630c156e59688496"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4e46614aa0aaa573630c156e59688496">Prepare</a> (<a class="el" href="classengine_1_1_asset_manager.html">AssetManager</a> &amp;assets, const <a class="el" href="structengine_1_1_ldtk_level.html">LdtkLevel</a> &amp;level)</td></tr>
-<tr class="memdesc:a4e46614aa0aaa573630c156e59688496"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fetches every tileset the level's tile layers need. @requires <span class="tt">assets</span> is live; level's tileset paths name readable images (failures are logged). @ensures Returns true &lt;=&gt; every tile layer's tileset is held on return. Already-held paths are not fetched again; entries from earlier levels are kept. On false, Draw skips the layers whose tileset failed.  <br /></td></tr>
+<tr class="memdesc:a4e46614aa0aaa573630c156e59688496"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fetches every tileset the level's tile layers need.  <br /></td></tr>
 <tr class="memitem:ac4b7d9a6b325875744e6a92fd6a1542f" id="r_ac4b7d9a6b325875744e6a92fd6a1542f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac4b7d9a6b325875744e6a92fd6a1542f">Draw</a> (SDL_Renderer *renderer, const <a class="el" href="structengine_1_1_ldtk_level.html">LdtkLevel</a> &amp;level, SDL_FPoint camera, float viewW, float viewH, <a class="el" href="namespaceengine.html#adf5ad16ee66f6a04e3f041be597c50fe">LayerPass</a> pass=<a class="el" href="namespaceengine.html#adf5ad16ee66f6a04e3f041be597c50feab1c94ca2fbc3e78fc30069c8d0f01680">LayerPass::All</a>) const</td></tr>
-<tr class="memdesc:ac4b7d9a6b325875744e6a92fd6a1542f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws a level's tile layers, bottom to top. @requires renderer is the one the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> was created with; camera is the view's top-left in level pixels (typically <a class="el" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks. Deliberately not rounded: Atlas::Draw rounds (wor...">Camera::Interpolated</a>); viewW, viewH &gt;= 0; I2 holds. @ensures Every tile of each selected layer whose pixel-rounded rect intersects the view is drawn, in layer order then stacking order, with the layer's opacity. Positions are rounded to whole pixels, so adjacent tiles never gap or overlap. Each touched tileset's alpha modulation is restored to 255 on return. Cost is linear in the tile count of the selected layers.  <br /></td></tr>
+<tr class="memdesc:ac4b7d9a6b325875744e6a92fd6a1542f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws a level's tile layers, bottom to top.  <br /></td></tr>
 <tr class="memitem:ad3d9e4540d1395097f662bf10725ac80" id="r_ad3d9e4540d1395097f662bf10725ac80"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad3d9e4540d1395097f662bf10725ac80">Reset</a> ()</td></tr>
 <tr class="memdesc:ad3d9e4540d1395097f662bf10725ac80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forgets all borrowed textures (does not destroy them). @requires none. @ensures no pointers held; idempotent.  <br /></td></tr>
 </table>
@@ -172,8 +172,18 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Draws a level's tile layers, bottom to top. @requires renderer is the one the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> was created with; camera is the view's top-left in level pixels (typically <a class="el" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks. Deliberately not rounded: Atlas::Draw rounds (wor...">Camera::Interpolated</a>); viewW, viewH &gt;= 0; I2 holds. @ensures Every tile of each selected layer whose pixel-rounded rect intersects the view is drawn, in layer order then stacking order, with the layer's opacity. Positions are rounded to whole pixels, so adjacent tiles never gap or overlap. Each touched tileset's alpha modulation is restored to 255 on return. Cost is linear in the tile count of the selected layers. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>held pointers unchanged (const). </dd></dl>
+<p>Draws a level's tile layers, bottom to top. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">renderer</td><td>Renderer the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> was created with. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">level</td><td>Level to draw. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">camera</td><td>View top-left in level pixels (typically <a class="el" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks.">Camera::Interpolated</a>). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">viewW,viewH</td><td>View size in pixels; &gt;= 0. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pass</td><td>Which layers to draw: Background (below entities), Foreground (above), or All. @requires renderer is the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a>'s; I2 holds. @ensures every tile of each selected layer whose pixel-rounded rect intersects the view is drawn, in layer order then stacking order, with the layer's opacity; positions are rounded so tiles never gap or overlap; each touched tileset's alpha modulation is restored to 255. Never loads, never fails. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>held pointers unchanged (const). @complexity O(tiles in the selected layers). </dd></dl>
 
 </div>
 </div>
@@ -196,8 +206,17 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Fetches every tileset the level's tile layers need. @requires <span class="tt">assets</span> is live; level's tileset paths name readable images (failures are logged). @ensures Returns true &lt;=&gt; every tile layer's tileset is held on return. Already-held paths are not fetched again; entries from earlier levels are kept. On false, Draw skips the layers whose tileset failed. </p>
+<p>Fetches every tileset the level's tile layers need. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">assets</td><td>Asset cache the textures are borrowed from; must outlive the renderer's use of them. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">level</td><td>Level whose tile layers are inspected. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if every tile layer's tileset is held on return; false if any failed (logged), in which case Draw skips those layers. @requires <span class="tt">assets</span> is live; level's tileset paths name readable images. @ensures already-held paths are not fetched again; entries from earlier levels are kept. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>May block on disk I/O the first time a tileset is seen; call during loading. </dd></dl>
 
 </div>
 </div>
@@ -226,6 +245,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Forgets all borrowed textures (does not destroy them). @requires none. @ensures no pointers held; idempotent. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I1 trivially. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Call before <a class="el" href="classengine_1_1_asset_manager.html#ab1f130db04d27585a9de26240c6e51b5" title="Destroys one texture.">AssetManager::UnloadTexture</a> or Clear touches those textures. </dd></dl>
 
 </div>
 </div>

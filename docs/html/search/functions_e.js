@@ -9,5 +9,6 @@ var searchData=
   ['snapshottransforms_6',['SnapshotTransforms',['../namespaceengine.html#ae694a835094f763ea1abbda33248255b',1,'engine']]],
   ['snapto_7',['SnapTo',['../classengine_1_1_camera.html#a1aed7139838f8d953f1e509aaeec27a9',1,'engine::Camera']]],
   ['spawnlevel_8',['SpawnLevel',['../classengine_1_1_entity_world.html#a3b296bb2a46218c61f86294c2f78a165',1,'engine::EntityWorld']]],
-  ['state_9',['State',['../classengine_1_1_debug_u_i.html#a00553d6abe1ad960d3146e4a0f5be561',1,'engine::DebugUI']]]
+  ['spriteorigin_9',['SpriteOrigin',['../namespaceengine.html#ae7fdba05395deeca99b477dd21f06472',1,'engine']]],
+  ['state_10',['State',['../classengine_1_1_debug_u_i.html#a00553d6abe1ad960d3146e4a0f5be561',1,'engine::DebugUI']]]
 ];

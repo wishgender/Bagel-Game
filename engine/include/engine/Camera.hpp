@@ -21,14 +21,22 @@ namespace engine {
  */
 class Camera {
 public:
-    /** @brief Creates a camera with no bounds at (0,0). @requires viewW > 0, viewH > 0. @ensures view size stored; position (0,0). @invariant establishes I1-I3. */
+    /**
+     * @brief Creates a camera with no bounds at (0,0).
+     * @param[in] viewW,viewH View size in pixels; match AppConfig::logicalWidth/Height. Must be > 0.
+     * @requires viewW > 0, viewH > 0.
+     * @ensures  view size stored; position (0,0); no bounds.
+     * @invariant establishes I1-I3.
+     */
     Camera(float viewW, float viewH) : m_viewW(viewW), m_viewH(viewH) {}
 
     /**
      * @brief Confines the camera to a room.
+     * @param[in] bounds Room rectangle in level pixels. Both dimensions must be > 0. Axes where the room
+     *                   is smaller than the view are centered on the room.
      * @requires bounds.w > 0 and bounds.h > 0.
-     * @ensures  Bounds stored; the current position is clamped into them and the previous position
-     *           is set equal to it, so no interpolation blends across the change.
+     * @ensures  bounds stored; current position clamped into them; previous position set equal to it, so
+     *           no interpolation blends across the change.
      * @invariant establishes I2.
      */
     void SetBounds(SDL_FRect bounds) {
@@ -40,8 +48,9 @@ public:
 
     /**
      * @brief Centers on a target instantly (room entry, spawn).
+     * @param[in] tx,ty World point to center on, in level pixels. Finite.
      * @requires tx, ty finite.
-     * @ensures  View centered on (tx, ty), clamped to bounds if set; previous == current, so
+     * @ensures  view centered on (tx, ty), clamped to bounds if set; previous == current, so
      *           Interpolated() returns the position for every alpha.
      * @invariant preserves I2.
      */
@@ -53,10 +62,13 @@ public:
 
     /**
      * @brief Eases toward a target; call once per fixed tick.
+     * @param[in] tx,ty  World point to center on, in level pixels. Finite.
+     * @param[in] dt     Tick length in seconds; >= 0.
+     * @param[in] speed  Responsiveness in 1/seconds; >= 0. Each tick closes a fraction 1 - exp(-speed * dt)
+     *                   of the remaining distance (8 reaches ~90% in about 0.29 s). 0 freezes the camera.
      * @requires tx, ty finite; dt >= 0; speed >= 0.
-     * @ensures  previous := old current; each axis moves a fraction 1 - exp(-speed * dt) of the
-     *           remaining distance to the centered target (frame-rate independent), then is clamped.
-     *           dt == 0 or speed == 0 leaves the position unchanged.
+     * @ensures  previous := old current; each axis eases toward the centered target (frame-rate
+     *           independent), then is clamped. dt == 0 or speed == 0 leaves the position unchanged.
      * @invariant preserves I2.
      */
     void Follow(float tx, float ty, double dt, float speed = 8.0f) {
@@ -67,9 +79,11 @@ public:
         Clamp();
     }
 
-     /**
-     * @brief Render-time camera top-left, blended between ticks. Deliberately not rounded:
-     *        Atlas::Draw rounds (world - camera), which keeps sprites and tiles locked together.
+    /**
+     * @brief Render-time camera top-left, blended between ticks.
+     * @param[in] alpha Fraction of a tick elapsed, in [0, 1] (the alpha given to Game::Render).
+     * @return camera top-left in level pixels. Deliberately NOT rounded: Atlas::Draw rounds (world - camera),
+     *         which keeps sprites and tiles locked together.
      * @requires 0 <= alpha <= 1.
      * @ensures  returns previous + (current - previous) * alpha.
      * @invariant preserved (const).
@@ -80,10 +94,10 @@ public:
                 m_prev.y + (m_pos.y - m_prev.y) * a};
     }
 
-    /** @brief View width. @requires none. @ensures > 0, constant. @invariant preserved (const). */
+    /** @brief View width. @return the width in pixels; > 0 and constant. @requires none. @ensures see @return. @invariant preserved (const). */
     float ViewW() const { return m_viewW; }
     
-    /** @brief View height. @requires none. @ensures > 0, constant. @invariant preserved (const). */
+    /** @brief View height. @return the height in pixels; > 0 and constant. @requires none. @ensures see @return. @invariant preserved (const). */
     float ViewH() const { return m_viewH; }
 
 private:

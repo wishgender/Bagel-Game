@@ -123,11 +123,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a4a6620e5c7c164a320030c9292d3c605" id="r_a4a6620e5c7c164a320030c9292d3c605"><td class="memItemLeft">std::vector&lt; <a class="el" href="structengine_1_1_anim_frame.html">AnimFrame</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4a6620e5c7c164a320030c9292d3c605">frames</a></td></tr>
+<tr class="memdesc:a4a6620e5c7c164a320030c9292d3c605"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frames in play order (reverse/ping-pong already unrolled).  <br /></td></tr>
 <tr class="memitem:a38bad6c7fd4d2f3667beeaf9f6cc1a41" id="r_a38bad6c7fd4d2f3667beeaf9f6cc1a41"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a38bad6c7fd4d2f3667beeaf9f6cc1a41">totalDuration</a> = 0.0f</td></tr>
+<tr class="memdesc:a38bad6c7fd4d2f3667beeaf9f6cc1a41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sum of all frame durations in seconds; &gt; 0 when produced by <a class="el" href="classengine_1_1_atlas.html#a7677b3855deab21c863553b1b4eece1f" title="Loads an Aseprite JSON export (array or hash) and its PNG, which must sit beside the JSON.">Atlas::Load</a>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A playable frame sequence (an Aseprite tag, direction already expanded). </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>When produced by <a class="el" href="classengine_1_1_atlas.html#a7677b3855deab21c863553b1b4eece1f" title="Loads an Aseprite JSON export (array or hash) and its PNG, which must sit beside the JSON....">Atlas::Load</a>: frames is non-empty, every index is valid, and totalDuration == sum of durations &gt; 0. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>When produced by <a class="el" href="classengine_1_1_atlas.html#a7677b3855deab21c863553b1b4eece1f" title="Loads an Aseprite JSON export (array or hash) and its PNG, which must sit beside the JSON.">Atlas::Load</a>: frames is non-empty, every index is valid, and totalDuration == sum of durations &gt; 0. </dd></dl>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a4a6620e5c7c164a320030c9292d3c605" name="a4a6620e5c7c164a320030c9292d3c605"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4a6620e5c7c164a320030c9292d3c605">&#9670;&#160;</a></span>frames</h2>
@@ -140,6 +142,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Frames in play order (reverse/ping-pong already unrolled). </p>
 
 </div>
 </div>
@@ -154,6 +158,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sum of all frame durations in seconds; &gt; 0 when produced by <a class="el" href="classengine_1_1_atlas.html#a7677b3855deab21c863553b1b4eece1f" title="Loads an Aseprite JSON export (array or hash) and its PNG, which must sit beside the JSON.">Atlas::Load</a>. </p>
 
 </div>
 </div>

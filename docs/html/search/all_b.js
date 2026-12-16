@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['layer_0',['layer',['../structengine_1_1_sprite.html#a0f30bd54bd2439847bc0d6e1a399ccd9',1,'engine::Sprite']]],
+  ['layer_0',['layer',['../structengine_1_1_sprite.html#a0f30bd54bd2439847bc0d6e1a399ccd9',1,'engine::Sprite::layer'],['../structengine_1_1_sprite_options.html#aab3773a895b0747e1875cb0705f4010a',1,'engine::SpriteOptions::layer']]],
   ['layerpass_1',['LayerPass',['../namespaceengine.html#adf5ad16ee66f6a04e3f041be597c50fe',1,'engine']]],
   ['ldtk_2ecpp_2',['Ldtk.cpp',['../_ldtk_8cpp.html',1,'']]],
   ['ldtk_2ehpp_3',['Ldtk.hpp',['../_ldtk_8hpp.html',1,'']]],
@@ -22,5 +22,6 @@ var searchData=
   ['loadgrid_19',['LoadGrid',['../classengine_1_1_atlas.html#a9035f89e0630294425f89957fc252583',1,'engine::Atlas']]],
   ['local_20',['local',['../structengine_1_1_collider.html#ac689c44f3682bc5fe1a803599284669b',1,'engine::Collider']]],
   ['logicalheight_21',['logicalHeight',['../structengine_1_1_app_config.html#a3d062ca03636d2888c6128ec5c768622',1,'engine::AppConfig']]],
-  ['logicalwidth_22',['logicalWidth',['../structengine_1_1_app_config.html#a7c7fab47cfdc84d12afc6a2b9a875810',1,'engine::AppConfig']]]
+  ['logicalwidth_22',['logicalWidth',['../structengine_1_1_app_config.html#a7c7fab47cfdc84d12afc6a2b9a875810',1,'engine::AppConfig']]],
+  ['loop_23',['loop',['../structengine_1_1_sprite_options.html#a621188e122b23a28be2b7a739bdfe749',1,'engine::SpriteOptions']]]
 ];

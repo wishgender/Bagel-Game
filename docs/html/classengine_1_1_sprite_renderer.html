@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classengine_1_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aef8a01191288707c889e13b97a0a939c" id="r_aef8a01191288707c889e13b97a0a939c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aef8a01191288707c889e13b97a0a939c">Draw</a> (const entt::registry &amp;reg, SDL_Renderer *renderer, SDL_FPoint camera, float viewW, float viewH, double alpha)</td></tr>
-<tr class="memdesc:aef8a01191288707c889e13b97a0a939c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws every visible, in-view sprite. @requires renderer is the one the sprites' atlases were loaded with; camera is the view's top-left in level pixels (typically <a class="el" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks. Deliberately not rounded: Atlas::Draw rounds (wor...">Camera::Interpolated</a>); viewW, viewH &gt;= 0; 0 &lt;= alpha &lt;= 1; every <a class="el" href="structengine_1_1_sprite.html" title="Draws one atlas frame relative to the entity&#39;s anchor.">Sprite</a> satisfies its invariant; <span class="tt">reg</span> is not modified during the call. @ensures Sprites with a null atlas, frame -1, an out-of-range frame, or visible == false are skipped, as are sprites wholly outside the view. The rest are drawn in order of (layer, interpolated anchor y, entity id), each at its interpolated anchor + origin. No component is modified.  <br /></td></tr>
+<tr class="memdesc:aef8a01191288707c889e13b97a0a939c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws all visible, in-view Sprites in layer order with interpolation.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Draws all visible Sprites in layer order, with interpolation and view culling. Holds a scratch buffer reused across frames to avoid per-frame allocation. </p>
@@ -168,8 +168,18 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Draws every visible, in-view sprite. @requires renderer is the one the sprites' atlases were loaded with; camera is the view's top-left in level pixels (typically <a class="el" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks. Deliberately not rounded: Atlas::Draw rounds (wor...">Camera::Interpolated</a>); viewW, viewH &gt;= 0; 0 &lt;= alpha &lt;= 1; every <a class="el" href="structengine_1_1_sprite.html" title="Draws one atlas frame relative to the entity&#39;s anchor.">Sprite</a> satisfies its invariant; <span class="tt">reg</span> is not modified during the call. @ensures Sprites with a null atlas, frame -1, an out-of-range frame, or visible == false are skipped, as are sprites wholly outside the view. The rest are drawn in order of (layer, interpolated anchor y, entity id), each at its interpolated anchor + origin. No component is modified. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd><span class="tt">reg</span> unchanged (const). </dd></dl>
+<p>Draws all visible, in-view Sprites in layer order with interpolation. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">reg</td><td>Registry to read; not modified. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">renderer</td><td>Renderer the sprites' atlases were loaded with. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">camera</td><td>View top-left in level pixels (typically <a class="el" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks.">Camera::Interpolated</a>). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">viewW,viewH</td><td>View size in pixels; &gt;= 0. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">alpha</td><td>Fraction of a tick elapsed, in [0, 1]. @requires every <a class="el" href="structengine_1_1_sprite.html" title="Draws one atlas frame relative to the entity&#39;s anchor.">Sprite</a> satisfies its invariant; <span class="tt">reg</span> is not modified during the call. @ensures sprites with a null atlas, frame -1, an out-of-range frame, or visible == false are skipped, as are sprites wholly outside the view; the rest are drawn in order of (layer, interpolated anchor y, entity id) at their interpolated anchor + origin. No component is modified. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><span class="tt">reg</span> unchanged (const). @complexity O(n log n) in the number of visible sprites. </dd></dl>
 
 </div>
 </div>

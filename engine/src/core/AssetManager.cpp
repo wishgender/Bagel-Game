@@ -14,10 +14,14 @@ namespace {
 
 /**
  * @brief Returns the cached object for `key`, loading it with `load` on first use.
- * @requires T is default constructible; `load` is callable as bool(T&) and does not touch `cache`.
- * @ensures  Hit: returns the existing object and does not call `load`. Miss: loads into a fresh T;
- *           on success, stores and returns it; on failure, stores nothing and returns nullptr.
- *           The pointer stays valid until the entry is erased from `cache`.
+ * @tparam T      Cached type; default-constructible.
+ * @tparam LoadFn Callable as bool(T&).
+ * @param[in,out] cache Map from key to owned object.
+ * @param[in]     key   Resolved cache key.
+ * @param[in]     load  Fills a fresh T; must not touch `cache`.
+ * @return the cached or newly loaded object (valid until its entry is erased); nullptr if `load` failed.
+ * @requires see tparams.
+ * @ensures  a hit never calls `load`; a failed load stores nothing.
  * @invariant every object in `cache` is one for which `load` returned true.
  */
 template <typename T, typename LoadFn>

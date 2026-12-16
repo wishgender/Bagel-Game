@@ -123,16 +123,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a1416b68487461bab3e7d680cd195cafa" id="r_a1416b68487461bab3e7d680cd195cafa"><td class="memItemLeft">SDL_FRect&#160;</td><td class="memItemRight"><a class="el" href="#a1416b68487461bab3e7d680cd195cafa">Bounds</a> () const</td></tr>
-<tr class="memdesc:a1416b68487461bab3e7d680cd195cafa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Top-left bounds in level pixels. @requires none. @ensures returns {pos - pivot*size, size}.  <br /></td></tr>
+<tr class="memdesc:a1416b68487461bab3e7d680cd195cafa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Top-left bounds in level pixels.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a1a96f67497cecaf00e60a2c52ce9eedf" id="r_a1a96f67497cecaf00e60a2c52ce9eedf"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a1a96f67497cecaf00e60a2c52ce9eedf">id</a></td></tr>
+<tr class="memdesc:a1a96f67497cecaf00e60a2c52ce9eedf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entity type identifier as named in LDtk (e.g. "PlayerStart").  <br /></td></tr>
 <tr class="memitem:a25867e3e577392d3f5e639313ae1f2e7" id="r_a25867e3e577392d3f5e639313ae1f2e7"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a25867e3e577392d3f5e639313ae1f2e7">iid</a></td></tr>
+<tr class="memdesc:a25867e3e577392d3f5e639313ae1f2e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unique instance id; stable across edits, safe as a persistence key.  <br /></td></tr>
 <tr class="memitem:ac9bf9ea294d3984a150f83a62d793b71" id="r_ac9bf9ea294d3984a150f83a62d793b71"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#ac9bf9ea294d3984a150f83a62d793b71">pos</a> {}</td></tr>
+<tr class="memdesc:ac9bf9ea294d3984a150f83a62d793b71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pivot position in level pixels (NOT the top-left; see <a class="el" href="#a1416b68487461bab3e7d680cd195cafa" title="Top-left bounds in level pixels.">Bounds()</a>).  <br /></td></tr>
 <tr class="memitem:ae5e015bd98b848045e51f2dcd0676c6c" id="r_ae5e015bd98b848045e51f2dcd0676c6c"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#ae5e015bd98b848045e51f2dcd0676c6c">size</a> {}</td></tr>
+<tr class="memdesc:ae5e015bd98b848045e51f2dcd0676c6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Width and height in pixels.  <br /></td></tr>
 <tr class="memitem:a1184319c2e573c1f2c8bdcdcbd2ae1b0" id="r_a1184319c2e573c1f2c8bdcdcbd2ae1b0"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#a1184319c2e573c1f2c8bdcdcbd2ae1b0">pivot</a> {}</td></tr>
+<tr class="memdesc:a1184319c2e573c1f2c8bdcdcbd2ae1b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pivot as fractions of size, each in [0, 1] ({0.5, 1} = bottom-center).  <br /></td></tr>
 <tr class="memitem:aa49a54a473eca6dbae7a3271a4a0b057" id="r_aa49a54a473eca6dbae7a3271a4a0b057"><td class="memItemLeft">std::unordered_map&lt; std::string, nlohmann::json &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa49a54a473eca6dbae7a3271a4a0b057">fields</a></td></tr>
+<tr class="memdesc:aa49a54a473eca6dbae7a3271a4a0b057"><td class="mdescLeft">&#160;</td><td class="mdescRight">Custom fields set in LDtk, by field name; values keep their JSON types.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>An entity placed in LDtk. </p>
@@ -161,7 +167,10 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Top-left bounds in level pixels. @requires none. @ensures returns {pos - pivot*size, size}. </p>
+<p>Top-left bounds in level pixels. </p>
+<dl class="section return"><dt>Returns</dt><dd>{pos - pivot * size, size}. @requires none. @ensures see </dd>
+<dd>
+. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -179,6 +188,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Custom fields set in LDtk, by field name; values keep their JSON types. </p>
+
 </div>
 </div>
 <a id="a1a96f67497cecaf00e60a2c52ce9eedf" name="a1a96f67497cecaf00e60a2c52ce9eedf"></a>
@@ -192,6 +203,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Entity type identifier as named in LDtk (e.g. "PlayerStart"). </p>
 
 </div>
 </div>
@@ -207,6 +220,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Unique instance id; stable across edits, safe as a persistence key. </p>
+
 </div>
 </div>
 <a id="a1184319c2e573c1f2c8bdcdcbd2ae1b0" name="a1184319c2e573c1f2c8bdcdcbd2ae1b0"></a>
@@ -220,6 +235,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Pivot as fractions of size, each in [0, 1] ({0.5, 1} = bottom-center). </p>
 
 </div>
 </div>
@@ -235,6 +252,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Pivot position in level pixels (NOT the top-left; see <a class="el" href="#a1416b68487461bab3e7d680cd195cafa" title="Top-left bounds in level pixels.">Bounds()</a>). </p>
+
 </div>
 </div>
 <a id="ae5e015bd98b848045e51f2dcd0676c6c" name="ae5e015bd98b848045e51f2dcd0676c6c"></a>
@@ -248,6 +267,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Width and height in pixels. </p>
 
 </div>
 </div>

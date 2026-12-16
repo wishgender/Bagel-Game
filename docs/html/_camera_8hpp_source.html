@@ -130,74 +130,74 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_camera_8hpp_s
 <div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html">   22</a></span><span class="keyword">class </span><a class="code hl_function" href="classengine_1_1_camera.html#a321f7fcb3c2b8bff2a8c0fd66d0f2d51">Camera</a> {</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a321f7fcb3c2b8bff2a8c0fd66d0f2d51">   25</a></span>    <a class="code hl_function" href="classengine_1_1_camera.html#a321f7fcb3c2b8bff2a8c0fd66d0f2d51">Camera</a>(<span class="keywordtype">float</span> viewW, <span class="keywordtype">float</span> viewH) : m_viewW(viewW), m_viewH(viewH) {}</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
-<div class="foldopen" id="foldopen00034" data-start="{" data-end="}">
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#ad425fe1af8b29f89cc7e1b047b032535">   34</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_camera.html#ad425fe1af8b29f89cc7e1b047b032535">SetBounds</a>(SDL_FRect bounds) {</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        m_bounds = bounds; </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        m_hasBounds = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        Clamp();</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        m_prev = m_pos;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    }</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a321f7fcb3c2b8bff2a8c0fd66d0f2d51">   31</a></span>    <a class="code hl_function" href="classengine_1_1_camera.html#a321f7fcb3c2b8bff2a8c0fd66d0f2d51">Camera</a>(<span class="keywordtype">float</span> viewW, <span class="keywordtype">float</span> viewH) : m_viewW(viewW), m_viewH(viewH) {}</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="}">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#ad425fe1af8b29f89cc7e1b047b032535">   42</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_camera.html#ad425fe1af8b29f89cc7e1b047b032535">SetBounds</a>(SDL_FRect bounds) {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        m_bounds = bounds; </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        m_hasBounds = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        Clamp();</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        m_prev = m_pos;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    }</div>
 </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
-<div class="foldopen" id="foldopen00048" data-start="{" data-end="}">
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a1aed7139838f8d953f1e509aaeec27a9">   48</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_camera.html#a1aed7139838f8d953f1e509aaeec27a9">SnapTo</a>(<span class="keywordtype">float</span> tx, <span class="keywordtype">float</span> ty) {</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        m_pos = {tx - m_viewW * 0.5f, ty - m_viewH * 0.5f};</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        Clamp();</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        m_prev = m_pos;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    }</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a1aed7139838f8d953f1e509aaeec27a9">   57</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_camera.html#a1aed7139838f8d953f1e509aaeec27a9">SnapTo</a>(<span class="keywordtype">float</span> tx, <span class="keywordtype">float</span> ty) {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        m_pos = {tx - m_viewW * 0.5f, ty - m_viewH * 0.5f};</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        Clamp();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        m_prev = m_pos;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
 </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
-<div class="foldopen" id="foldopen00062" data-start="{" data-end="}">
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a95e8a258dbe33c533e29d143438f5f11">   62</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_camera.html#a95e8a258dbe33c533e29d143438f5f11">Follow</a>(<span class="keywordtype">float</span> tx, <span class="keywordtype">float</span> ty, <span class="keywordtype">double</span> dt, <span class="keywordtype">float</span> speed = 8.0f) {</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        m_prev = m_pos;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> k = 1.0f - std::exp(-speed * <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(dt));</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        m_pos.x += (tx - m_viewW * 0.5f - m_pos.x) * k;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        m_pos.y += (ty - m_viewH * 0.5f - m_pos.y) * k;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        Clamp();</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="foldopen" id="foldopen00074" data-start="{" data-end="}">
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a95e8a258dbe33c533e29d143438f5f11">   74</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_camera.html#a95e8a258dbe33c533e29d143438f5f11">Follow</a>(<span class="keywordtype">float</span> tx, <span class="keywordtype">float</span> ty, <span class="keywordtype">double</span> dt, <span class="keywordtype">float</span> speed = 8.0f) {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        m_prev = m_pos;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> k = 1.0f - std::exp(-speed * <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(dt));</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        m_pos.x += (tx - m_viewW * 0.5f - m_pos.x) * k;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        m_pos.y += (ty - m_viewH * 0.5f - m_pos.y) * k;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        Clamp();</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    }</div>
 </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
-<div class="foldopen" id="foldopen00077" data-start="{" data-end="}">
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434">   77</a></span>    SDL_FPoint <a class="code hl_function" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434">Interpolated</a>(<span class="keywordtype">double</span> alpha)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> a = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(alpha);</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keywordflow">return</span> {m_prev.x + (m_pos.x - m_prev.x) * a,</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                m_prev.y + (m_pos.y - m_prev.y) * a};</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
+<div class="foldopen" id="foldopen00091" data-start="{" data-end="}">
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434">   91</a></span>    SDL_FPoint <a class="code hl_function" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434">Interpolated</a>(<span class="keywordtype">double</span> alpha)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> a = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(alpha);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">return</span> {m_prev.x + (m_pos.x - m_prev.x) * a,</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                m_prev.y + (m_pos.y - m_prev.y) * a};</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
 </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a9d751d464df7e1aa28f6b8fed1923f47">   84</a></span>    <span class="keywordtype">float</span> <a class="code hl_function" href="classengine_1_1_camera.html#a9d751d464df7e1aa28f6b8fed1923f47">ViewW</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_viewW; }</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    </div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a33b1cf1169ece90528ce25d5580a133e">   87</a></span>    <span class="keywordtype">float</span> <a class="code hl_function" href="classengine_1_1_camera.html#a33b1cf1169ece90528ce25d5580a133e">ViewH</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_viewH; }</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordtype">void</span> Clamp() {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">if</span> (!m_hasBounds) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keyword">auto</span> axis = [](<span class="keywordtype">float</span>&amp; p, <span class="keywordtype">float</span> lo, <span class="keywordtype">float</span> size, <span class="keywordtype">float</span> view) {</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> hi = lo + size - view;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            p = (hi &lt; lo) ? lo + (size - view) * 0.5f <span class="comment">//= room smaller than view: center</span></div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                          : std::clamp(p, lo, hi);</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        };</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        axis(m_pos.x, m_bounds.x, m_bounds.w, m_viewW);</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        axis(m_pos.y, m_bounds.y, m_bounds.h, m_viewH);</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    }</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordtype">float</span> m_viewW, m_viewH;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    SDL_FPoint m_pos{0, 0}, m_prev{0, 0};</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    SDL_FRect  m_bounds{};</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordtype">bool</span> m_hasBounds = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>};</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a9d751d464df7e1aa28f6b8fed1923f47">   98</a></span>    <span class="keywordtype">float</span> <a class="code hl_function" href="classengine_1_1_camera.html#a9d751d464df7e1aa28f6b8fed1923f47">ViewW</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_viewW; }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classengine_1_1_camera.html#a33b1cf1169ece90528ce25d5580a133e">  101</a></span>    <span class="keywordtype">float</span> <a class="code hl_function" href="classengine_1_1_camera.html#a33b1cf1169ece90528ce25d5580a133e">ViewH</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_viewH; }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordtype">void</span> Clamp() {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keywordflow">if</span> (!m_hasBounds) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keyword">auto</span> axis = [](<span class="keywordtype">float</span>&amp; p, <span class="keywordtype">float</span> lo, <span class="keywordtype">float</span> size, <span class="keywordtype">float</span> view) {</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> hi = lo + size - view;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            p = (hi &lt; lo) ? lo + (size - view) * 0.5f <span class="comment">//= room smaller than view: center</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>                          : std::clamp(p, lo, hi);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        };</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        axis(m_pos.x, m_bounds.x, m_bounds.w, m_viewW);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        axis(m_pos.y, m_bounds.y, m_bounds.h, m_viewH);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    }</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordtype">float</span> m_viewW, m_viewH;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    SDL_FPoint m_pos{0, 0}, m_prev{0, 0};</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    SDL_FRect  m_bounds{};</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keywordtype">bool</span> m_hasBounds = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>};</div>
 </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>} <span class="comment">//= namespace engine</span></div>
-<div class="ttc" id="aclassengine_1_1_camera_html_a1aed7139838f8d953f1e509aaeec27a9"><div class="ttname"><a href="classengine_1_1_camera.html#a1aed7139838f8d953f1e509aaeec27a9">engine::Camera::SnapTo</a></div><div class="ttdeci">void SnapTo(float tx, float ty)</div><div class="ttdoc">Centers on a target instantly (room entry, spawn). @requires tx, ty finite. @ensures View centered on...</div><div class="ttdef"><b>Definition</b> Camera.hpp:48</div></div>
-<div class="ttc" id="aclassengine_1_1_camera_html_a321f7fcb3c2b8bff2a8c0fd66d0f2d51"><div class="ttname"><a href="classengine_1_1_camera.html#a321f7fcb3c2b8bff2a8c0fd66d0f2d51">engine::Camera::Camera</a></div><div class="ttdeci">Camera(float viewW, float viewH)</div><div class="ttdoc">Creates a camera with no bounds at (0,0). @requires viewW &gt; 0, viewH &gt; 0. @ensures view size stored; ...</div><div class="ttdef"><b>Definition</b> Camera.hpp:25</div></div>
-<div class="ttc" id="aclassengine_1_1_camera_html_a33b1cf1169ece90528ce25d5580a133e"><div class="ttname"><a href="classengine_1_1_camera.html#a33b1cf1169ece90528ce25d5580a133e">engine::Camera::ViewH</a></div><div class="ttdeci">float ViewH() const</div><div class="ttdoc">View height. @requires none. @ensures &gt; 0, constant.</div><div class="ttdef"><b>Definition</b> Camera.hpp:87</div></div>
-<div class="ttc" id="aclassengine_1_1_camera_html_a8fcc87a91af1e0c863a5fc508da86434"><div class="ttname"><a href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434">engine::Camera::Interpolated</a></div><div class="ttdeci">SDL_FPoint Interpolated(double alpha) const</div><div class="ttdoc">Render-time camera top-left, blended between ticks. Deliberately not rounded: Atlas::Draw rounds (wor...</div><div class="ttdef"><b>Definition</b> Camera.hpp:77</div></div>
-<div class="ttc" id="aclassengine_1_1_camera_html_a95e8a258dbe33c533e29d143438f5f11"><div class="ttname"><a href="classengine_1_1_camera.html#a95e8a258dbe33c533e29d143438f5f11">engine::Camera::Follow</a></div><div class="ttdeci">void Follow(float tx, float ty, double dt, float speed=8.0f)</div><div class="ttdoc">Eases toward a target; call once per fixed tick. @requires tx, ty finite; dt &gt;= 0; speed &gt;= 0....</div><div class="ttdef"><b>Definition</b> Camera.hpp:62</div></div>
-<div class="ttc" id="aclassengine_1_1_camera_html_a9d751d464df7e1aa28f6b8fed1923f47"><div class="ttname"><a href="classengine_1_1_camera.html#a9d751d464df7e1aa28f6b8fed1923f47">engine::Camera::ViewW</a></div><div class="ttdeci">float ViewW() const</div><div class="ttdoc">View width. @requires none. @ensures &gt; 0, constant.</div><div class="ttdef"><b>Definition</b> Camera.hpp:84</div></div>
-<div class="ttc" id="aclassengine_1_1_camera_html_ad425fe1af8b29f89cc7e1b047b032535"><div class="ttname"><a href="classengine_1_1_camera.html#ad425fe1af8b29f89cc7e1b047b032535">engine::Camera::SetBounds</a></div><div class="ttdeci">void SetBounds(SDL_FRect bounds)</div><div class="ttdoc">Confines the camera to a room. @requires bounds.w &gt; 0 and bounds.h &gt; 0. @ensures Bounds stored; the c...</div><div class="ttdef"><b>Definition</b> Camera.hpp:34</div></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>} <span class="comment">//= namespace engine</span></div>
+<div class="ttc" id="aclassengine_1_1_camera_html_a1aed7139838f8d953f1e509aaeec27a9"><div class="ttname"><a href="classengine_1_1_camera.html#a1aed7139838f8d953f1e509aaeec27a9">engine::Camera::SnapTo</a></div><div class="ttdeci">void SnapTo(float tx, float ty)</div><div class="ttdoc">Centers on a target instantly (room entry, spawn).</div><div class="ttdef"><b>Definition</b> Camera.hpp:57</div></div>
+<div class="ttc" id="aclassengine_1_1_camera_html_a321f7fcb3c2b8bff2a8c0fd66d0f2d51"><div class="ttname"><a href="classengine_1_1_camera.html#a321f7fcb3c2b8bff2a8c0fd66d0f2d51">engine::Camera::Camera</a></div><div class="ttdeci">Camera(float viewW, float viewH)</div><div class="ttdoc">Creates a camera with no bounds at (0,0).</div><div class="ttdef"><b>Definition</b> Camera.hpp:31</div></div>
+<div class="ttc" id="aclassengine_1_1_camera_html_a33b1cf1169ece90528ce25d5580a133e"><div class="ttname"><a href="classengine_1_1_camera.html#a33b1cf1169ece90528ce25d5580a133e">engine::Camera::ViewH</a></div><div class="ttdeci">float ViewH() const</div><div class="ttdoc">View height.</div><div class="ttdef"><b>Definition</b> Camera.hpp:101</div></div>
+<div class="ttc" id="aclassengine_1_1_camera_html_a8fcc87a91af1e0c863a5fc508da86434"><div class="ttname"><a href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434">engine::Camera::Interpolated</a></div><div class="ttdeci">SDL_FPoint Interpolated(double alpha) const</div><div class="ttdoc">Render-time camera top-left, blended between ticks.</div><div class="ttdef"><b>Definition</b> Camera.hpp:91</div></div>
+<div class="ttc" id="aclassengine_1_1_camera_html_a95e8a258dbe33c533e29d143438f5f11"><div class="ttname"><a href="classengine_1_1_camera.html#a95e8a258dbe33c533e29d143438f5f11">engine::Camera::Follow</a></div><div class="ttdeci">void Follow(float tx, float ty, double dt, float speed=8.0f)</div><div class="ttdoc">Eases toward a target; call once per fixed tick.</div><div class="ttdef"><b>Definition</b> Camera.hpp:74</div></div>
+<div class="ttc" id="aclassengine_1_1_camera_html_a9d751d464df7e1aa28f6b8fed1923f47"><div class="ttname"><a href="classengine_1_1_camera.html#a9d751d464df7e1aa28f6b8fed1923f47">engine::Camera::ViewW</a></div><div class="ttdeci">float ViewW() const</div><div class="ttdoc">View width.</div><div class="ttdef"><b>Definition</b> Camera.hpp:98</div></div>
+<div class="ttc" id="aclassengine_1_1_camera_html_ad425fe1af8b29f89cc7e1b047b032535"><div class="ttname"><a href="classengine_1_1_camera.html#ad425fe1af8b29f89cc7e1b047b032535">engine::Camera::SetBounds</a></div><div class="ttdeci">void SetBounds(SDL_FRect bounds)</div><div class="ttdoc">Confines the camera to a room.</div><div class="ttdef"><b>Definition</b> Camera.hpp:42</div></div>
 <div class="ttc" id="anamespaceengine_html"><div class="ttname"><a href="namespaceengine.html">engine</a></div><div class="ttdef"><b>Definition</b> Animator.hpp:11</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

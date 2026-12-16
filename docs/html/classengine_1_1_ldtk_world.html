@@ -123,15 +123,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classengine_1_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:adf34e7933b5b0b5f59617dcd837f185d" id="r_adf34e7933b5b0b5f59617dcd837f185d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adf34e7933b5b0b5f59617dcd837f185d">Load</a> (const std::string &amp;ldtkPath, const <a class="el" href="structengine_1_1_ldtk_options.html">LdtkOptions</a> &amp;opt={})</td></tr>
-<tr class="memdesc:adf34e7933b5b0b5f59617dcd837f185d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a .ldtk project, including projects that save levels to separate files. @requires ldtkPath names a readable LDtk project; external level files (if any) sit at their relative paths from the project's folder; no pointers into the old levels in use. @ensures Returns true &lt;=&gt; at least one level with a usable collision layer was loaded. On true, <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels. @requires none. @ensures reference valid until I3 invalidation; empty if nothing l...">Levels()</a> holds exactly those levels in file order (others are skipped with a log). On false, <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels. @requires none. @ensures reference valid until I3 invalidation; empty if nothing l...">Levels()</a> is empty. Never throws. Each level's tileLayers lists its visible layers that have a known tileset and at least one tile, bottom-most first.  <br /></td></tr>
+<tr class="memdesc:adf34e7933b5b0b5f59617dcd837f185d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a .ldtk project, including projects that save levels to separate files.  <br /></td></tr>
 <tr class="memitem:a610d4a6eb2b1b68445e43b0916b63661" id="r_a610d4a6eb2b1b68445e43b0916b63661"><td class="memItemLeft">const <a class="el" href="structengine_1_1_ldtk_level.html">LdtkLevel</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a610d4a6eb2b1b68445e43b0916b63661">Find</a> (const std::string &amp;id) const</td></tr>
-<tr class="memdesc:a610d4a6eb2b1b68445e43b0916b63661"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds a level by identifier. @requires none. @ensures pointer to the first level with that id, or nullptr; valid until I3 invalidation.  <br /></td></tr>
+<tr class="memdesc:a610d4a6eb2b1b68445e43b0916b63661"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds a level by identifier.  <br /></td></tr>
 <tr class="memitem:ab622d305178a30e069d338d0dd3419fa" id="r_ab622d305178a30e069d338d0dd3419fa"><td class="memItemLeft">const std::vector&lt; <a class="el" href="structengine_1_1_ldtk_level.html">LdtkLevel</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab622d305178a30e069d338d0dd3419fa">Levels</a> () const</td></tr>
-<tr class="memdesc:ab622d305178a30e069d338d0dd3419fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">All loaded levels. @requires none. @ensures reference valid until I3 invalidation; empty if nothing loaded.  <br /></td></tr>
+<tr class="memdesc:ab622d305178a30e069d338d0dd3419fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">All loaded levels.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The levels of a loaded LDtk project. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels. @requires none. @ensures reference valid until I3 invalidation; empty if nothing l...">Levels()</a> holds only fully parsed levels (see <a class="el" href="structengine_1_1_ldtk_level.html" title="One level of an LDtk world.">LdtkLevel</a>'s invariant). (I2) Empty after construction and after any failed Load. (I3) Pointers from <a class="el" href="#a610d4a6eb2b1b68445e43b0916b63661" title="Finds a level by identifier. @requires none. @ensures pointer to the first level with that id,...">Find()</a>/Levels() are invalidated by Load and destruction. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>(I1) <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels.">Levels()</a> holds only fully parsed levels (see <a class="el" href="structengine_1_1_ldtk_level.html" title="One level of an LDtk world.">LdtkLevel</a>'s invariant). (I2) Empty after construction and after any failed Load. (I3) Pointers from <a class="el" href="#a610d4a6eb2b1b68445e43b0916b63661" title="Finds a level by identifier.">Find()</a>/Levels() are invalidated by Load and destruction. </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a610d4a6eb2b1b68445e43b0916b63661" name="a610d4a6eb2b1b68445e43b0916b63661"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a610d4a6eb2b1b68445e43b0916b63661">&#9670;&#160;</a></span>Find()</h2>
@@ -148,8 +148,17 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Finds a level by identifier. @requires none. @ensures pointer to the first level with that id, or nullptr; valid until I3 invalidation. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
+<p>Finds a level by identifier. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">id</td><td>Level identifier (case-sensitive). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the first level with that id, or nullptr. Valid until the next Load or destruction. @requires none. @ensures see </dd>
+<dd>
+. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). @complexity O(levels). </dd></dl>
 
 </div>
 </div>
@@ -176,7 +185,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>All loaded levels. @requires none. @ensures reference valid until I3 invalidation; empty if nothing loaded. </p>
+<p>All loaded levels. </p>
+<dl class="section return"><dt>Returns</dt><dd>reference valid until the next Load or destruction; empty if nothing loaded. @requires none. @ensures see </dd>
+<dd>
+. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -200,8 +212,16 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Loads a .ldtk project, including projects that save levels to separate files. @requires ldtkPath names a readable LDtk project; external level files (if any) sit at their relative paths from the project's folder; no pointers into the old levels in use. @ensures Returns true &lt;=&gt; at least one level with a usable collision layer was loaded. On true, <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels. @requires none. @ensures reference valid until I3 invalidation; empty if nothing l...">Levels()</a> holds exactly those levels in file order (others are skipped with a log). On false, <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels. @requires none. @ensures reference valid until I3 invalidation; empty if nothing l...">Levels()</a> is empty. Never throws. Each level's tileLayers lists its visible layers that have a known tileset and at least one tile, bottom-most first. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I2. </dd></dl>
+<p>Loads a .ldtk project, including projects that save levels to separate files. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">ldtkPath</td><td>Path to the project file, absolute or relative to the current directory. External level files are found relative to its folder. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">opt</td><td>Collision layer name and tile values. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if at least one level with a usable collision layer loaded. On false the world is empty and the cause is logged. @requires ldtkPath names a readable LDtk project; no pointers into the old levels are in use. @ensures on true, <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels.">Levels()</a> holds exactly the loaded levels in file order (others are skipped with a log) and each level's tileLayers lists its visible, tileset-backed layers with at least one tile, bottom-most first. On false, <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels.">Levels()</a> is empty. Never throws. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I2. @complexity O(total tiles + entities). </dd></dl>
 
 </div>
 </div>

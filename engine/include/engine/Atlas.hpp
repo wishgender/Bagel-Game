@@ -17,8 +17,10 @@ namespace engine {
  * @invariant 0 <= frame < FrameCount() of the owning Atlas; duration > 0 (seconds).
  */
 struct AnimFrame {
-    int frame; //= index into the atlas
-    float duration; //= seconds
+    /// Index into the owning Atlas, 0 <= frame < FrameCount().
+    int frame;
+    /// How long this frame shows, in seconds; > 0 (the loader floors Aseprite durations at 1 ms).
+    float duration;
 };
 
 /**
@@ -27,7 +29,9 @@ struct AnimFrame {
  *            and totalDuration == sum of durations > 0.
  */
 struct Animation {
-    std::vector<AnimFrame> frames; //= already expanding for direction/pingpong
+    /// Frames in play order (reverse/ping-pong already unrolled).
+    std::vector<AnimFrame> frames;
+    /// Sum of all frame durations in seconds; > 0 when produced by Atlas::Load.
     float totalDuration = 0.0f;
 };
 
@@ -36,10 +40,14 @@ struct Animation {
  * @invariant bounds are in untrimmed sprite space (the space Atlas::Draw's x,y refers to).
  */
 struct SliceKey {
-    int frame = 0; //= key applies from this frame until the next key
+    /// First timeline frame this key applies to.
+    int frame = 0;
+    /// Rectangle in untrimmed sprite space (origin = the x,y passed to Atlas::Draw), in pixels.
     SDL_FRect bounds{};
+    /// True if the slice defines a pivot.
     bool hasPivot = false;
-    SDL_FPoint pivot{}; //= relative to bounds' top-left
+    /// Pivot relative to bounds' top-left, in pixels. Meaningful only if hasPivot.
+    SDL_FPoint pivot{};
 };
 
 /**
@@ -51,10 +59,13 @@ struct Slice {
 
     /**
      * @brief Finds the key in effect at `frame`.
+     * @param[in] frame Timeline frame index. Not clamped; frames before the first key yield nullptr.
+     * @return the key with the greatest key.frame <= frame, or nullptr if there is none. The pointer stays
+     *         valid until this Slice is modified or destroyed.
      * @requires keys are sorted ascending by frame.
-     * @ensures  Returns the key with the greatest key.frame <= frame, or nullptr if there is none.
-     *           The pointer is valid until this Slice is modified or destroyed.
+     * @ensures  see @return.
      * @invariant preserved (const).
+     * @complexity O(keys.size()).
      */
     const SliceKey* ForFrame(int frame) const {
         const SliceKey* best = nullptr;
@@ -81,56 +92,109 @@ struct Slice {
  */
 class Atlas {
 public:
-/**
+    /**
      * @brief Loads an Aseprite JSON export (array or hash) and its PNG, which must sit beside the JSON.
-     * @requires r is a live renderer; jsonPath is a readable Aseprite export (tags exported to get
-     *           animations); frame rects lie inside the image (not validated); no Animator or other
-     *           pointer into the old contents is still in use (I6).
-     * @ensures  Returns true <=> the JSON parsed, the texture loaded, and >= 1 frame exists. Then:
-     *           frames are in export order, tags become animations (bad tags are skipped with a log),
-     *           slices are loaded and sorted. On false the atlas is empty. Never throws.
+     * @param[in] r        Live renderer; must outlive the atlas's texture.
+     * @param[in] jsonPath Path to the Aseprite JSON, absolute or relative to the current directory. Only the
+     *                     file name from the JSON's "image" field is used; the PNG is looked up in the
+     *                     JSON's folder.
+     * @return true if the JSON parsed, the texture loaded, and at least one frame exists. On false the
+     *         atlas is empty and the cause is logged.
+     * @requires r is live; jsonPath is a readable Aseprite export (export tags to get animations); frame
+     *           rects lie inside the image (not validated); no Animator or other pointer into the old
+     *           contents is still in use.
+     * @ensures  frames are in export order; tags become animations (bad tags are skipped with a log); slices
+     *           are loaded and sorted by frame. Never throws.
      * @invariant establishes I1-I4.
+     * @note     Do not reorder or merge frames in the export: tags index into the frame list.
+     * @complexity O(frames + tags + slices) plus the PNG decode.
      */
     bool Load(SDL_Renderer* r, const std::string& jsonPath);
 
     /**
      * @brief Slices an image into a uniform grid (tilesets).
-     * @requires r is a live renderer; cellW > 0 and cellH > 0; no pointers into old contents in use.
-     * @ensures  Returns true <=> the image loaded and holds at least one whole cell. Then frames are
-     *           floor(W/cellW) * floor(H/cellH) cells in row-major order (partial edge cells dropped),
-     *           with no animations or slices. On false the atlas is empty.
+     * @param[in] r         Live renderer.
+     * @param[in] imagePath Image file path (see Texture::Load for path rules).
+     * @param[in] cellW,cellH Cell size in pixels. Must be > 0.
+     * @return true if the image loaded and holds at least one whole cell; false leaves the atlas empty.
+     * @requires r is live; cellW > 0 and cellH > 0; no pointers into old contents in use.
+     * @ensures  frames are floor(W/cellW) * floor(H/cellH) cells in row-major order (partial edge cells
+     *           dropped), with no animations or slices.
      * @invariant establishes I1-I4.
      */
     bool LoadGrid(SDL_Renderer* r, const std::string& imagePath, int cellW, int cellH);
     
-    /** @brief Empties the atlas. @requires the creating renderer is alive if a texture is held. @ensures empty; idempotent; invalidates I6 pointers. @invariant establishes I1. */
+    /**
+     * @brief Empties the atlas.
+     * @requires the creating renderer is alive if a texture is held.
+     * @ensures  empty; idempotent; invalidates pointers from FindAnimation/FindSlice.
+     * @invariant establishes I1.
+     */
     void Reset();
 
-    /** @brief Number of frames. @requires none. @ensures 0 <=> the atlas is empty. @invariant preserved (const). */
+    /** @brief Number of frames. @return frame count; 0 iff the atlas is empty. @requires none. @ensures see @return. @invariant preserved (const). */
     int FrameCount() const { return static_cast<int>(m_frames.size()); }
 
-    /** @brief Untrimmed size of a frame in pixels. @requires 0 <= frame < FrameCount(). @ensures returns that frame's source size (width, height). @invariant preserved (const). */
+    /**
+     * @brief Untrimmed size of a frame.
+     * @param[in] frame Frame index; must satisfy 0 <= frame < FrameCount().
+     * @return the frame's source size in pixels (width, height).
+     * @requires 0 <= frame < FrameCount().
+     * @ensures  see @return.
+     * @invariant preserved (const).
+     */
     SDL_FPoint FrameSize(int frame) const { return m_frames[frame].sourceSize; }
 
-    /** @brief Looks up an animation by Aseprite tag name. @requires none. @ensures pointer to it, or nullptr; valid until I6 invalidation. @invariant preserved (const). */
+    /**
+     * @brief Looks up an animation by Aseprite tag name.
+     * @param[in] tag Tag name exactly as in Aseprite (case-sensitive).
+     * @return the animation, or nullptr if there is no such tag. Owned by the atlas; valid until
+     *         Load/LoadGrid/Reset/destruction.
+     * @requires none.
+     * @ensures  a non-null result satisfies Animation's invariant.
+     * @invariant preserved (const).
+     * @complexity O(1) average.
+     */
     const Animation* FindAnimation(const std::string& tag) const; //= nullptr if missing
     
-    /** @brief Looks up a slice by name. @requires none. @ensures pointer to it, or nullptr; valid until I6 invalidation. @invariant preserved (const). */
+    /**
+     * @brief Looks up a slice by name.
+     * @param[in] name Slice name exactly as in Aseprite (case-sensitive).
+     * @return the slice, or nullptr if absent. Same lifetime rules as FindAnimation.
+     * @requires none.
+     * @ensures  keys of a non-null result are sorted by frame.
+     * @invariant preserved (const).
+     * @complexity O(1) average.
+     */
     const Slice* FindSlice(const std::string& name) const; //= nullptr if missing
     
     /**
      * @brief Draws one frame.
-     * @requires `r` is the renderer passed to Load/LoadGrid.
-     * @ensures  If frame is out of range (or the atlas is empty) nothing is drawn. Otherwise the
-     *           frame's trimmed rect is drawn so the top-left of its UNTRIMMED source rect lands at
-     *           (round(x), round(y)); flipX mirrors within the untrimmed width. No state other than
-     *           the framebuffer changes.
+     * @param[in] r     The renderer passed to Load/LoadGrid.
+     * @param[in] frame Frame index. Out-of-range values (including -1) draw nothing.
+     * @param[in] x,y   Render-target pixel position where the top-left of the frame's UNTRIMMED source
+     *                  rect should land. Rounded to whole pixels.
+     * @param[in] flipX Mirror horizontally within the untrimmed width, so art centered in its frame
+     *                  stays put.
+     * @requires r is the loading renderer.
+     * @ensures  if frame is out of range (or the atlas is empty) nothing is drawn; otherwise the trimmed
+     *           rect is drawn at the offset that keeps the untrimmed top-left at (round(x), round(y)).
+     *           No state other than the framebuffer changes.
      * @invariant preserved (const).
      */
     void Draw(SDL_Renderer* r, int id, float x, float y, bool flipX = false) const;
 
 private:
-    /** @brief The throwing implementation behind Load. @requires as Load. @ensures true <=> fully loaded; may throw nlohmann::json::exception; on false/throw the caller must Reset(). @invariant may break I1 until Load restores it. */
+    /**
+     * @brief The throwing implementation behind Load.
+     * @param[in] r        As Load.
+     * @param[in] jsonPath As Load.
+     * @return true if fully loaded.
+     * @throws nlohmann::json::exception if a present field has the wrong JSON type.
+     * @requires as Load.
+     * @ensures  on false or exception the caller must Reset().
+     * @invariant may break I1 until Load restores it.
+     */
     bool LoadImpl(SDL_Renderer* r, const std::string& jsonPath);
 
     /** Frame data. Invariant (Aseprite output): offset + src size <= sourceSize. */

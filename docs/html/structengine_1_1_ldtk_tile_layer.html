@@ -123,11 +123,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:ae1a6e349309ca165be1018c104790885" id="r_ae1a6e349309ca165be1018c104790885"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ae1a6e349309ca165be1018c104790885">tilesetPath</a></td></tr>
+<tr class="memdesc:ae1a6e349309ca165be1018c104790885"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normalized path to the tileset image; a valid <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> key.  <br /></td></tr>
 <tr class="memitem:a22717615f49196b7ea11aad3c43eb3a1" id="r_a22717615f49196b7ea11aad3c43eb3a1"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a22717615f49196b7ea11aad3c43eb3a1">id</a></td></tr>
+<tr class="memdesc:a22717615f49196b7ea11aad3c43eb3a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layer name from LDtk (for logs and debug).  <br /></td></tr>
 <tr class="memitem:ab29c6d0acffcc91987a0272a69d52375" id="r_ab29c6d0acffcc91987a0272a69d52375"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab29c6d0acffcc91987a0272a69d52375">tileSize</a> = 0</td></tr>
+<tr class="memdesc:ab29c6d0acffcc91987a0272a69d52375"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> edge in pixels, from the tileset definition (not the layer grid).  <br /></td></tr>
 <tr class="memitem:ab486e2f8a10c31d40cf40257fb2e714e" id="r_ab486e2f8a10c31d40cf40257fb2e714e"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ab486e2f8a10c31d40cf40257fb2e714e">opacity</a> = 1.0f</td></tr>
+<tr class="memdesc:ab486e2f8a10c31d40cf40257fb2e714e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layer opacity, 0 (invisible) to 1.  <br /></td></tr>
 <tr class="memitem:af6223924635d42cecc5453bdcdfdf807" id="r_af6223924635d42cecc5453bdcdfdf807"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af6223924635d42cecc5453bdcdfdf807">foreground</a> = false</td></tr>
+<tr class="memdesc:af6223924635d42cecc5453bdcdfdf807"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if the layer sits above the level's Entities layer, so it draws over sprites.  <br /></td></tr>
 <tr class="memitem:a9cedb106fc43d64270ff58436706efdc" id="r_a9cedb106fc43d64270ff58436706efdc"><td class="memItemLeft">std::vector&lt; <a class="el" href="structengine_1_1_ldtk_tile.html">LdtkTile</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9cedb106fc43d64270ff58436706efdc">tiles</a></td></tr>
+<tr class="memdesc:a9cedb106fc43d64270ff58436706efdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiles in stacking order (later draws over earlier).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A visible LDtk layer that draws tiles (Tiles layers and tileset-backed auto-layers). </p>
@@ -145,6 +151,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>True if the layer sits above the level's Entities layer, so it draws over sprites. </p>
+
 </div>
 </div>
 <a id="a22717615f49196b7ea11aad3c43eb3a1" name="a22717615f49196b7ea11aad3c43eb3a1"></a>
@@ -158,6 +166,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Layer name from LDtk (for logs and debug). </p>
 
 </div>
 </div>
@@ -173,6 +183,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Layer opacity, 0 (invisible) to 1. </p>
+
 </div>
 </div>
 <a id="a9cedb106fc43d64270ff58436706efdc" name="a9cedb106fc43d64270ff58436706efdc"></a>
@@ -186,6 +198,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Tiles in stacking order (later draws over earlier). </p>
 
 </div>
 </div>
@@ -201,6 +215,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Normalized path to the tileset image; a valid <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> key. </p>
+
 </div>
 </div>
 <a id="ab29c6d0acffcc91987a0272a69d52375" name="ab29c6d0acffcc91987a0272a69d52375"></a>
@@ -214,6 +230,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> edge in pixels, from the tileset definition (not the layer grid). </p>
 
 </div>
 </div>

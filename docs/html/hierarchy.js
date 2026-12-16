@@ -12,6 +12,7 @@ var hierarchy =
     [ "engine::Dead", "structengine_1_1_dead.html", null ],
     [ "engine::DebugState", "structengine_1_1_debug_state.html", null ],
     [ "engine::DebugUI", "classengine_1_1_debug_u_i.html", null ],
+    [ "engine::EntityInspector", "classengine_1_1_entity_inspector.html", null ],
     [ "engine::EntityWorld", "classengine_1_1_entity_world.html", null ],
     [ "engine::Game", "classengine_1_1_game.html", [
       [ "TestGame", "class_test_game.html", null ]
@@ -29,6 +30,7 @@ var hierarchy =
     [ "engine::Slice", "structengine_1_1_slice.html", null ],
     [ "engine::SliceKey", "structengine_1_1_slice_key.html", null ],
     [ "engine::Sprite", "structengine_1_1_sprite.html", null ],
+    [ "engine::SpriteOptions", "structengine_1_1_sprite_options.html", null ],
     [ "engine::SpriteRenderer", "classengine_1_1_sprite_renderer.html", null ],
     [ "engine::AssetManager::Stats", "structengine_1_1_asset_manager_1_1_stats.html", null ],
     [ "engine::Texture", "classengine_1_1_texture.html", null ],

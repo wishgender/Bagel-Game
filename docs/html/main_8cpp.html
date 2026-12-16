@@ -116,12 +116,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 <div class="contents">
 <div class="textblock"><code>#include &lt;SDL3/SDL_main.h&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;imgui.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="_app_8hpp_source.html">engine/App.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_asset_manager_8hpp_source.html">engine/AssetManager.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_camera_8hpp_source.html">engine/Camera.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_entity_world_8hpp_source.html">engine/EntityWorld.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_level_renderer_8hpp_source.html">engine/LevelRenderer.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_systems_8hpp_source.html">engine/Systems.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_entity_inspector_8hpp_source.html">engine/EntityInspector.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_sprite_attach_8hpp_source.html">engine/SpriteAttach.hpp</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -131,7 +134,7 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a2c3f6775325c30275d11c6abee2db6a0" id="r_a2c3f6775325c30275d11c6abee2db6a0"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a2c3f6775325c30275d11c6abee2db6a0">main</a> (int, char **)</td></tr>
-<tr class="memdesc:a2c3f6775325c30275d11c6abee2db6a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Program entry. @requires none. @ensures returns App::Run's result (0 on clean quit, 1 on startup failure).  <br /></td></tr>
+<tr class="memdesc:a2c3f6775325c30275d11c6abee2db6a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Program entry.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a2c3f6775325c30275d11c6abee2db6a0" name="a2c3f6775325c30275d11c6abee2db6a0"></a>
@@ -153,7 +156,8 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Program entry. @requires none. @ensures returns App::Run's result (0 on clean quit, 1 on startup failure). </p>
+<p>Program entry. </p>
+<dl class="section return"><dt>Returns</dt><dd>App::Run's result: 0 on a clean quit, 1 on startup failure. @requires none. @ensures the window and SDL are fully shut down before returning. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>none. </dd></dl>
 
 </div>

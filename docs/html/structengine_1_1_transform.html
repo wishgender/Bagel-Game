@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 </div><!--header-->
 <div class="contents">
 
-<p>Where an entity is, plus last tick's position for render interpolation. <span class="tt"><a class="el" href="#aa19757cd89932d96a99414ffaba0c75e">pos</a></span> is the entity's ANCHOR in level-local pixels: bottom-center ("feet"). Colliders and sprites are placed relative to it.  
+<p>Where an entity is, plus last tick's position for render interpolation. <span class="tt"><a class="el" href="#aa19757cd89932d96a99414ffaba0c75e" title="Anchor (feet) in level pixels. Finite, magnitude &lt; 4096.">pos</a></span> is the entity's ANCHOR in level-local pixels: bottom-center ("feet"). Colliders and sprites are placed relative to it.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="_components_8hpp_source.html">Components.hpp</a>&gt;</code></p>
@@ -123,17 +123,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a776a18ef38c3670ae1dae84fa06a237a" id="r_a776a18ef38c3670ae1dae84fa06a237a"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#a776a18ef38c3670ae1dae84fa06a237a">Interpolated</a> (float alpha) const</td></tr>
-<tr class="memdesc:a776a18ef38c3670ae1dae84fa06a237a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render-time position blended between ticks. @requires 0 &lt;= alpha &lt;= 1. @ensures returns prev + (pos - prev) * alpha.  <br /></td></tr>
+<tr class="memdesc:a776a18ef38c3670ae1dae84fa06a237a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render-time position blended between ticks.  <br /></td></tr>
 <tr class="memitem:a6efe0fed8fbd6d4b61abc302cedce281" id="r_a6efe0fed8fbd6d4b61abc302cedce281"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6efe0fed8fbd6d4b61abc302cedce281">Teleport</a> (SDL_FPoint p)</td></tr>
-<tr class="memdesc:a6efe0fed8fbd6d4b61abc302cedce281"><td class="mdescLeft">&#160;</td><td class="mdescRight">Jumps to p without interpolating across the move (spawns, room entry, respawn). @requires p finite, magnitude &lt; 4096. @ensures pos == prev == p.  <br /></td></tr>
+<tr class="memdesc:a6efe0fed8fbd6d4b61abc302cedce281"><td class="mdescLeft">&#160;</td><td class="mdescRight">Jumps to p without interpolating across the move (spawns, room entry, respawn).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:aa19757cd89932d96a99414ffaba0c75e" id="r_aa19757cd89932d96a99414ffaba0c75e"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#aa19757cd89932d96a99414ffaba0c75e">pos</a> {}</td></tr>
+<tr class="memdesc:aa19757cd89932d96a99414ffaba0c75e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Anchor (feet) in level pixels. Finite, magnitude &lt; 4096.  <br /></td></tr>
 <tr class="memitem:a0f6c748ffc03cb90641e2b72a65de252" id="r_a0f6c748ffc03cb90641e2b72a65de252"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#a0f6c748ffc03cb90641e2b72a65de252">prev</a> {}</td></tr>
+<tr class="memdesc:a0f6c748ffc03cb90641e2b72a65de252"><td class="mdescLeft">&#160;</td><td class="mdescRight">pos at the start of the current tick, for interpolation (see SnapshotTransforms).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Where an entity is, plus last tick's position for render interpolation. <span class="tt"><a class="el" href="#aa19757cd89932d96a99414ffaba0c75e">pos</a></span> is the entity's ANCHOR in level-local pixels: bottom-center ("feet"). Colliders and sprites are placed relative to it. </p>
+<div class="textblock"><p>Where an entity is, plus last tick's position for render interpolation. <span class="tt"><a class="el" href="#aa19757cd89932d96a99414ffaba0c75e" title="Anchor (feet) in level pixels. Finite, magnitude &lt; 4096.">pos</a></span> is the entity's ANCHOR in level-local pixels: bottom-center ("feet"). Colliders and sprites are placed relative to it. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>(I1) pos and prev are finite with magnitude &lt; 4096 px. Above that, float spacing approaches the collision tolerance (1e-3 px); keep entities in level-local coordinates and re-base on room transitions rather than using world coordinates. (I2) prev is the value pos had at the start of the current tick (SnapshotTransforms), or equals pos for a fresh or teleported entity. </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a776a18ef38c3670ae1dae84fa06a237a" name="a776a18ef38c3670ae1dae84fa06a237a"></a>
@@ -159,7 +161,16 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Render-time position blended between ticks. @requires 0 &lt;= alpha &lt;= 1. @ensures returns prev + (pos - prev) * alpha. </p>
+<p>Render-time position blended between ticks. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">alpha</td><td>Fraction of a tick elapsed, in [0, 1]. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>prev + (pos - prev) * alpha, in level pixels. @requires 0 &lt;= alpha &lt;= 1. @ensures see </dd>
+<dd>
+. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -187,7 +198,13 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Jumps to p without interpolating across the move (spawns, room entry, respawn). @requires p finite, magnitude &lt; 4096. @ensures pos == prev == p. </p>
+<p>Jumps to p without interpolating across the move (spawns, room entry, respawn). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>New anchor position in level pixels; finite, magnitude &lt; 4096. @requires p finite, magnitude &lt; 4096. @ensures pos == prev == p. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I2. </dd></dl>
 
 </div>
@@ -205,6 +222,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Anchor (feet) in level pixels. Finite, magnitude &lt; 4096. </p>
+
 </div>
 </div>
 <a id="a0f6c748ffc03cb90641e2b72a65de252" name="a0f6c748ffc03cb90641e2b72a65de252"></a>
@@ -218,6 +237,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>pos at the start of the current tick, for interpolation (see SnapshotTransforms). </p>
 
 </div>
 </div>

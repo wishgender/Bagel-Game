@@ -26,10 +26,14 @@ constexpr int   kMaxPendingSteps = 8;
  *            visible is true only while the owning DebugUI is Available().
  */
 struct DebugState {
-    bool  visible      = false; //= overlay shown (F1)
-    bool  paused       = false; //= simulation halted (F2)
-    int   pendingSteps = 0;     //= ticks to run while paused (F3)
-    float timeScale    = 1.0f;  //= real-time multiplier fed to the tick accumulator
+    /// Overlay shown (F1).
+    bool  visible      = false;
+    /// Simulation halted (F2).
+    bool  paused       = false;
+    /// Ticks to run while paused (F3), 0..kMaxPendingSteps.
+    int   pendingSteps = 0;
+    /// Real-time multiplier fed to the tick accumulator, kMinTimeScale..kMaxTimeScale (1 = normal).
+    float timeScale    = 1.0f;
 };
 
 /**
@@ -59,10 +63,12 @@ public:
 
     /**
      * @brief Creates the ImGui context and SDL3 + SDL_Renderer backends.
-     * @requires window and renderer are live and outlive this object; the renderer belongs to the window;
-     *           not called inside a frame.
-     * @ensures  Returns true <=> ready (then Available()); on false nothing is left initialized and the
-     *           hotkeys for pause/step/time scale still work. Writes no imgui.ini. Idempotent once Available().
+     * @param[in] window   Live window; outlives this object.
+     * @param[in] renderer Renderer belonging to `window`; outlives this object.
+     * @return true if ready (then Available()); false leaves nothing initialized, and the pause/step/time-scale
+     *         hotkeys still work.
+     * @requires not called inside a frame.
+     * @ensures  writes no imgui.ini; idempotent once Available().
      * @invariant establishes I1 and I3.
      */
     bool Init(SDL_Window* window, SDL_Renderer* renderer);
@@ -76,46 +82,52 @@ public:
     void Shutdown();
 
     /**
-     * @brief Is the overlay usable?
-     * @requires none.
-     * @ensures true <=> ImGui is initialized (I1).
-     * @invariant preserved (const).
+     * @brief Is the overlay usable? 
+     * @return true iff ImGui is initialized. 
+     * @requires none. 
+     * @ensures see @return. 
+     * @invariant preserved (const). 
      */
     bool Available() const { return m_available; }
 
     /**
-     * @brief Simulation controls
+     * @brief Simulation controls. 
+     * @return reference valid for this object's lifetime. 
      * @requires none.
-     * @ensures reference valid for this object's lifetime; callers must keep DebugState's invariant.
-     * @invariant preserved.
+     * @ensures see @return. 
+     * @invariant callers must keep DebugState's invariant. 
      */
     DebugState& State() { return m_state; }
 
     /**
      * @brief Handles hotkeys and forwards the event to ImGui.
-     * @requires none (any event).
-     * @ensures  F1 toggles visibility (only if Available(); ignores key repeat); F2 toggles pause and
-     *           clears pending steps (ignores repeat); F3 while paused adds one step, capped at
-     *           kMaxPendingSteps (repeat allowed). The event reaches ImGui only while visible.
+     * @param[in] e Any SDL event.
+     * @requires none.
+     * @ensures  F1 toggles visibility (only if Available(); key repeat ignored); F2 toggles pause and clears
+     *           pending steps (repeat ignored); F3 while paused adds one step, capped at kMaxPendingSteps
+     *           (repeat allowed). The event reaches ImGui only while visible.
      * @invariant establishes I3.
      */
     void ProcessEvent(const SDL_Event& e);
 
     /**
      * @brief Should the game and Input NOT see this event?
+     * @param[in] e Any SDL event.
+     * @return true only while the overlay is visible and ImGui wants the device: key-down and text events when
+     *         it wants the keyboard; mouse motion, buttons, and wheel when it wants the mouse. Key-up and all
+     *         other events return false so keys cannot stick.
      * @requires none.
-     * @ensures  True only while the overlay is visible and ImGui wants the device: key-down and text
-     *           events when it wants the keyboard; mouse motion, buttons, and wheel when it wants the
-     *           mouse. Key-up and every other event always pass (false), so keys cannot stick.
+     * @ensures  see @return.
      * @invariant preserved (const).
      */
     bool ShouldBlock(const SDL_Event& e) const;
 
     /**
      * @brief Logs one rendered frame for the stats panel.
-     * @requires frameMs >= 0 (real, unscaled, unclamped wall time); ticks >= 0.
-     * @ensures  the sample is appended to the history (the oldest is dropped when full); ticks is
-     *           remembered as "last frame"
+     * @param[in] frameMs Real, unscaled, unclamped wall time of the frame in milliseconds; >= 0.
+     * @param[in] ticks   Fixed ticks run this frame; >= 0.
+     * @requires frameMs >= 0; ticks >= 0.
+     * @ensures  the sample is appended (the oldest dropped when full); ticks is remembered as "last frame".
      * @invariant preserves I4.
      */
     void RecordFrame(double frameMs, int ticks);
@@ -130,6 +142,7 @@ public:
 
     /**
      * @brief Draws the built-in "Engine" window (time controls, frame stats, asset counts).
+     * @param[in] assets Asset cache whose counts are shown; not modified.
      * @requires inside a frame (after BeginFrame); `assets` is live.
      * @ensures  widgets may modify State().paused, pendingSteps, and timeScale within their invariants.
      * @invariant preserves I3.
@@ -138,9 +151,9 @@ public:
 
     /**
      * @brief Renders and closes the frame.
-     * @requires a frame is open; `renderer` is the one given to Init and is currently drawing to the
-     *           window (no render target set), with no logical presentation active.
-     * @ensures  ImGui's draw data is drawn on top of the current contents; no frame is open afterwards.
+     * @param[in] renderer The renderer given to Init, currently drawing to the window.
+     * @requires a frame is open; no render target and no logical presentation active.
+     * @ensures  ImGui's draw data is drawn over the current contents; no frame is open afterwards.
      * @invariant establishes the closed-frame half of I2.
      */
     void EndFrame(SDL_Renderer* renderer);

@@ -88,12 +88,57 @@ bool DebugUI::ShouldBlock(const SDL_Event& e) const {
     }
 }
 
-//= DebugUI::RecordFrame
+void DebugUI::RecordFrame(double frameMs, int ticks) {
+    m_frameMs[m_head] = static_cast<float>(frameMs);
+    m_head = (m_head + 1) % kHistory;
+    m_samples = std::min(m_samples + 1, kHistory);
+    m_lastTicks = ticks;
+}
 
-//= DebugUI::BeginFrame
+void DebugUI::BeginFrame() {
+    ImGui_ImplSDLRenderer3_NewFrame();
+    ImGui_ImplSDL3_NewFrame();
+    ImGui::NewFrame();
+}
 
-//= DebugUI::DrawPanels
+void DebugUI::DrawPanels(const AssetManager& assets) {
+    ImGui::SetNextWindowPos(ImVec2(8.0f, 8.0f), ImGuiCond_FirstUseEver);
+    if (ImGui::Begin("Engine")) {
+        ImGui::SeparatorText("Time");
+        ImGui::Checkbox("Paused (F2)", &m_state.paused);
+        ImGui::SameLine();
+        ImGui::BeginDisabled(!m_state.paused);
+        if (ImGui::Button("Step (F3)")) {
+            m_state.pendingSteps = std::min(m_state.pendingSteps + 1, kMaxPendingSteps);
+        }
+        ImGui::EndDisabled();
+        ImGui::SliderFloat("Time scale", &m_state.timeScale, kMinTimeScale, kMaxTimeScale,
+                           "%.2fx", ImGuiSliderFlags_Logarithmic);
+        ImGui::SameLine();
+        if (ImGui::Button("1x")) m_state.timeScale = 1.0f;
 
-//= DebugUI::EndFrame
+        ImGui::SeparatorText("Frame");
+        float sum = 0.0f, worst = 0.0f;
+        for (int i = 0; i < m_samples; ++i) {
+            sum += m_frameMs[i];
+            worst = std::max(worst, m_frameMs[i]);
+        }
+        const float avg = m_samples > 0 ? sum / static_cast<float>(m_samples) : 0.0f;
+        ImGui::Text("%.0f FPS   %.2f ms avg   %.2f ms max", avg > 0.0f ? 1000.0f / avg : 0.0f, avg, worst);
+        ImGui::Text("Ticks last frame: %d", m_lastTicks);
+        ImGui::PlotLines("##frametime", m_frameMs.data(), m_samples,
+                         m_samples == kHistory ? m_head : 0, nullptr, 0.0f, 33.3f, ImVec2(0.0f, 48.0f));
+        
+        ImGui::SeparatorText("Assets");
+        const AssetManager::Stats s = assets.GetStats();
+        ImGui::Text("Textures %zu   Atlases %zu   Worlds %zu", s.textures, s.atlases, s.worlds);
+    }
+    ImGui::End();
+}
+
+void DebugUI::EndFrame(SDL_Renderer* renderer) {
+    ImGui::Render();
+    ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), renderer);
+}
 
 } //= namespace engine

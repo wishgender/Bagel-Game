@@ -11,12 +11,18 @@
 
 namespace engine {
 
-/** Logical actions the game reads instead of raw keys. `Count` is a sentinel, not a real action. */
+/**
+ * @brief Logical actions the game reads instead of raw keys and buttons.
+ * @note  The four directions also fold in the gamepad's left stick. `Count` is a sizing sentinel:
+ *        passing it to any Input function is a bug.
+ */
 enum class Action : int {
     Left, Right, Up, Down, 
     Jump, Attack, Dash, 
     Pause, Count
 };
+
+/** @brief Number of real actions (excludes the Count sentinel); use it to size per-action arrays. */
 constexpr int kActionCount = static_cast<int>(Action::Count);
 
 /**
@@ -37,13 +43,14 @@ constexpr int kActionCount = static_cast<int>(Action::Count);
  */
 class Input {
 public:
-    /**
+/**
      * @brief Installs the default bindings.
      * @requires none (SDL need not be initialized yet).
-     * @ensures  all queries false/0; keys A/D/W/S + arrows, Space/K jump, J/X attack,
-     *           L/LShift dash, Esc pause, plus matching gamepad buttons; no gamepad is held until
-     *           the first SDL_EVENT_GAMEPAD_ADDED reaches OnEvent.
+     * @ensures  all queries false/0; keys A/D/W/S + arrows, Space/K jump, J/X attack, L/LShift dash, Esc
+     *           pause, plus matching gamepad buttons; no gamepad is held until the first
+     *           SDL_EVENT_GAMEPAD_ADDED reaches OnEvent.
      * @invariant establishes I1-I6.
+     * @note     Gamepad buttons are positional: SOUTH is A on Xbox and Cross on PlayStation.
      */
     Input();
 
@@ -61,28 +68,33 @@ public:
 
     /**
      * @brief Feeds one SDL event into the raw state.
-     * @requires none (any event is accepted; unrelated events are ignored).
-     * @ensures  raw key state updated; presses of bound keys/buttons latched; gamepad hot-plug and
-     *           window-focus-loss handled (focus loss releases all keys). Snapshot queries do NOT
-     *           change until the next BeginTick.
+     * @param[in] e Event from SDL_PollEvent. Not retained. Handled: key down/up, gamepad button down,
+     *              gamepad added/removed, window focus lost. Anything else is ignored.
+     * @requires none (any event is accepted).
+     * @ensures  raw key state updated; presses of bound keys/buttons latched (key repeats ignored);
+     *           hot-plug handled; focus loss releases all keys. Snapshot queries do NOT change until
+     *           the next BeginTick.
      * @invariant preserves I1-I6.
+     * @note     Safe to call many times per frame, before the ticks that will observe the result.
      */
     void OnEvent(const SDL_Event& e);
 
     /**
      * @brief Computes this tick's snapshot from the latest raw state.
      * @requires not already inside a tick (the previous BeginTick was matched by EndTick).
-     * @ensures  Down/Pressed/Released/Value reflect keys, pad buttons, left stick, and latched
+     * @ensures  Down/Pressed/Released/Value reflect keys, pad buttons, the left stick, and latched
      *           presses; a press sets the action's age to 0.
      * @invariant establishes I1-I4 for the new snapshot.
+     * @note     Call once per fixed tick, never per rendered frame.
+     * @see      EndTick
      */
     void BeginTick();
 
     /**
      * @brief Closes the tick.
      * @requires matched with the preceding BeginTick.
-     * @ensures  latched presses cleared; previous-down state saved for edge detection;
-     *           every press age increased by one (saturating).
+     * @ensures  latched presses cleared; previous-down saved for edge detection; every press age
+     *           increased by one (saturating).
      * @invariant preserves I1-I6.
      */
     void EndTick();
@@ -97,51 +109,105 @@ public:
 
     //===== Game-facing (valid during Update) =====//
     
-    /** @brief Is the action held this tick. @requires a != Action::Count. @ensures true <=> held or latched (see I4). @invariant preserved (const). */
+    /**
+     * @brief Is the action held this tick?
+     * @param[in] a Action to query; must not be Action::Count.
+     * @return true if held, or if a press was latched this tick (so sub-tick taps still read as down).
+     * @requires a != Action::Count.
+     * @ensures  see @return.
+     * @invariant preserved (const).
+     */
     bool Down(Action a) const { return m_down[Idx(a)]; }
     
-    /** @brief Went down this tick. @requires a != Action::Count. @ensures true for exactly one tick per press, even for sub-tick taps. @invariant preserved (const). */
+    /**
+     * @brief Did the action go down this tick?
+     * @param[in] a Action to query; must not be Action::Count.
+     * @return true for exactly one tick per press, even for taps shorter than a tick.
+     * @requires a != Action::Count.
+     * @ensures  never true together with Released(a) in the same tick.
+     * @invariant preserved (const).
+     */
     bool Pressed(Action a) const { return m_pressed[Idx(a)]; }
     
-    /** @brief Went up this tick. @requires a != Action::Count. @ensures true for exactly one tick per release. @invariant preserved (const). */
+
+    /**
+     * @brief Did the action go up this tick?
+     * @param[in] a Action to query; must not be Action::Count.
+     * @return true for exactly one tick per release.
+     * @requires a != Action::Count.
+     * @ensures  never true together with Pressed(a) in the same tick.
+     * @invariant preserved (const).
+     */
     bool Released(Action a) const { return m_released[Idx(a)]; }
     
-    /** @brief Analog strength. @requires a != Action::Count. @ensures result in [0, 1]; digital sources give 0 or 1; stick deadzone is rescaled. @invariant preserved (const). */
+    /**
+     * @brief Analog strength of the action.
+     * @param[in] a Action to query; must not be Action::Count.
+     * @return a value in [0, 1]: 0 or 1 for keys and buttons, the deadzone-rescaled stick deflection
+     *         for the four directions.
+     * @requires a != Action::Count.
+     * @ensures  0 <= result <= 1.
+     * @invariant preserved (const).
+     * @note     A press shorter than one tick reads Down/Pressed but may leave Value at 0.
+     */
     float Value(Action a) const { return m_value[Idx(a)]; } //= 0..1, analog-aware
     
     /**
-     * @brief Signed axis from two opposing actions.
-     * @requires neg, pos != Action::Count.
-     * @ensures  returns clamp(Value(pos) - Value(neg), -1, 1); both held gives 0.
+     * @brief Signed axis built from two opposing actions.
+     * @param[in] neg Action that pushes the result toward -1 (e.g. Left).
+     * @param[in] pos Action that pushes the result toward +1 (e.g. Right).
+     * @return clamp(Value(pos) - Value(neg), -1, 1); both held gives 0.
+     * @requires neg and pos are not Action::Count.
+     * @ensures  -1 <= result <= 1.
      * @invariant preserved (const).
      */
     float Axis(Action neg, Action pos) const; //= -1..1
     
+
     /**
      * @brief Jump-buffer helper: spends a recent press.
+     * @param[in] a           Action to test; must not be Action::Count.
+     * @param[in] bufferTicks Window length in TICKS (not seconds); 12 ticks is 100 ms at 120 Hz.
+     *                        0 means "pressed this very tick".
+     * @return true if `a` was pressed within the last bufferTicks ticks and that press has not been
+     *         consumed; the press is then consumed. false otherwise (nothing changes).
      * @requires a != Action::Count; bufferTicks >= 0; called during a tick.
-     * @ensures  Returns true <=> `a` was pressed within the last bufferTicks ticks (this tick counts
-     *           as age 0) and that press has not been consumed. On true the press is consumed, so
-     *           repeat calls return false until the next press. On false nothing changes.
+     * @ensures  a second call returns false until the next press.
      * @invariant preserves I1-I6; only the press age of `a` is modified.
+     * @note     The window is in ticks, so changing tickRate changes its real-time length.
      */
     bool ConsumePress(Action a, int bufferTicks);
 
     //===== Rebinding =====//
 
-    /** @brief Removes all key and button bindings for an action. @requires a != Action::Count. @ensures the action can no longer be triggered until rebound. @invariant preserves I5. */
+    /**
+     * @brief Removes all key and button bindings for an action.
+     * @param[in] a Action to clear; must not be Action::Count.
+     * @requires a != Action::Count.
+     * @ensures  the action can no longer be triggered until rebound.
+     * @invariant preserves I5.
+     */
     void ClearBindings(Action a);
 
     /**
      * @brief Adds a keyboard binding.
+     * @param[in] a   Action to bind; must not be Action::Count.
+     * @param[in] key Physical-key scancode (layout independent). Out-of-range values are ignored.
      * @requires a != Action::Count.
-     * @ensures  key appended (duplicates allowed) <=> 0 < key < SDL_SCANCODE_COUNT; otherwise ignored.
-     *           Takes effect on the next OnEvent / BeginTick.
+     * @ensures  key appended (duplicates allowed) iff 0 < key < SDL_SCANCODE_COUNT; takes effect on the
+     *           next OnEvent / BeginTick.
      * @invariant preserves I5.
      */
     void BindKey(Action a, SDL_Scancode key);
 
-    /** @brief Adds a gamepad-button binding. @requires a != Action::Count. @ensures button appended (duplicates allowed). @invariant preserved. */
+    /**
+     * @brief Adds a gamepad-button binding.
+     * @param[in] a      Action to bind; must not be Action::Count.
+     * @param[in] button Positional button id (SOUTH, WEST, ...).
+     * @requires a != Action::Count.
+     * @ensures  button appended (duplicates allowed).
+     * @invariant preserved.
+     */
     void BindButton(Action a, SDL_GamepadButton button);
 
 private:
@@ -152,7 +218,12 @@ private:
         std::vector<SDL_GamepadButton> buttons;
     };
 
-    /** @brief Opens the first connected gamepad if none is held. @requires SDL gamepad subsystem initialized. @ensures m_pad is non-null <=> one was available. @invariant preserves I6. */
+    /**
+     * @brief Opens the first connected gamepad if none is held.
+     * @requires the SDL gamepad subsystem is initialized.
+     * @ensures  m_pad is non-null iff a pad was available.
+     * @invariant preserves I6.
+     */
     void OpenFirstGamepad();
 
     std::array<Binding, kActionCount> m_bindings;

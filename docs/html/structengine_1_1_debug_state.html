@@ -123,9 +123,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:ae3ed839043ff78da910c1668291d3b0a" id="r_ae3ed839043ff78da910c1668291d3b0a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae3ed839043ff78da910c1668291d3b0a">visible</a> = false</td></tr>
+<tr class="memdesc:ae3ed839043ff78da910c1668291d3b0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overlay shown (F1).  <br /></td></tr>
 <tr class="memitem:a6ccfd1f120c88991e12c9ff9a51022a9" id="r_a6ccfd1f120c88991e12c9ff9a51022a9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6ccfd1f120c88991e12c9ff9a51022a9">paused</a> = false</td></tr>
+<tr class="memdesc:a6ccfd1f120c88991e12c9ff9a51022a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulation halted (F2).  <br /></td></tr>
 <tr class="memitem:ad4642faa3871edc6c0de93a19eaa41ce" id="r_ad4642faa3871edc6c0de93a19eaa41ce"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad4642faa3871edc6c0de93a19eaa41ce">pendingSteps</a> = 0</td></tr>
+<tr class="memdesc:ad4642faa3871edc6c0de93a19eaa41ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ticks to run while paused (F3), 0..kMaxPendingSteps.  <br /></td></tr>
 <tr class="memitem:ac4938234a192a5181363d27046bca642" id="r_ac4938234a192a5181363d27046bca642"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ac4938234a192a5181363d27046bca642">timeScale</a> = 1.0f</td></tr>
+<tr class="memdesc:ac4938234a192a5181363d27046bca642"><td class="mdescLeft">&#160;</td><td class="mdescRight">Real-time multiplier fed to the tick accumulator, kMinTimeScale..kMaxTimeScale (1 = normal).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Simulation controls shared between the debug UI and <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a>'s main loop. </p>
@@ -143,6 +147,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Simulation halted (F2). </p>
+
 </div>
 </div>
 <a id="ad4642faa3871edc6c0de93a19eaa41ce" name="ad4642faa3871edc6c0de93a19eaa41ce"></a>
@@ -156,6 +162,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Ticks to run while paused (F3), 0..kMaxPendingSteps. </p>
 
 </div>
 </div>
@@ -171,6 +179,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Real-time multiplier fed to the tick accumulator, kMinTimeScale..kMaxTimeScale (1 = normal). </p>
+
 </div>
 </div>
 <a id="ae3ed839043ff78da910c1668291d3b0a" name="ae3ed839043ff78da910c1668291d3b0a"></a>
@@ -184,6 +194,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Overlay shown (F1). </p>
 
 </div>
 </div>

@@ -16,7 +16,15 @@ namespace {
 
 using json = nlohmann::json;
 
-/** @brief Reads and parses a JSON file. @requires none. @ensures true <=> opened and parsed, with `out` holding the document; on false it logs and `out` is unspecified. Never throws (parse exceptions disabled). @invariant no shared state. */
+/**
+ * @brief Reads and parses a JSON file.
+ * @param[in]  path File to read.
+ * @param[out] out  Receives the document on success; unspecified on failure.
+ * @return true if the file opened and parsed; false logs the cause.
+ * @requires none.
+ * @ensures  never throws (parse exceptions are disabled).
+ * @invariant no shared state.
+ */
 bool ReadJson(const std::filesystem::path& path, json& out) {
     std::ifstream file(path);
     if (!file) {SDL_Log("Can't open '%s'", path.string().c_str()); return false; }
@@ -27,9 +35,13 @@ bool ReadJson(const std::filesystem::path& path, json& out) {
 
 /**
  * @brief Reads a 2-element numeric array stored under `key`.
+ * @param[in] obj      JSON object to look in.
+ * @param[in] key      Member name.
+ * @param[in] fallback Returned when the member is missing, not an array, or shorter than 2.
+ * @return the pair, or fallback.
+ * @throws nlohmann::json::type_error if the first two elements are not numbers (caught by Load).
  * @requires none.
- * @ensures  Returns the pair when present as an array of >= 2 elements, else `fallback`.
- *           Throws nlohmann::json::type_error if those elements are not numbers (caught by Load).
+ * @ensures  see @return.
  * @invariant pure.
  */
 SDL_FPoint ReadPair(const json& obj, const char* key, SDL_FPoint fallback = {}) {
@@ -45,13 +57,16 @@ struct TilesetDef {
 };
 using TilesetDefs = std::unordered_map<int, TilesetDef>; //= keyed by tileset uid
 
+
 /**
  * @brief Reads defs.tilesets into a uid -> definition map.
- * @requires `project` is an LDtk project document; baseDir is the .ldtk file's folder.
- * @ensures  Contains one entry per tileset that has an image path (embedded tilesets are omitted)
- *           and tileGridSize > 0; paths are baseDir-relative and lexically normalized. Missing defs
- *           give an empty map. May throw nlohmann::json::exception on schema violations
- *           (caught by LdtkWorld::Load).
+ * @param[in] project LDtk project document.
+ * @param[in] baseDir Folder of the .ldtk file; tileset paths are made relative to it.
+ * @return one entry per tileset that has an image path and tileGridSize > 0 (embedded tilesets are
+ *         omitted); paths are lexically normalized with forward slashes. Empty if defs are missing.
+ * @throws nlohmann::json::exception on schema violations (caught by LdtkWorld::Load).
+ * @requires `project` is an LDtk project document.
+ * @ensures  see @return.
  * @invariant pure.
  */
 TilesetDefs ReadTilesetDefs(const json& project, const std::filesystem::path& baseDir) {
@@ -73,14 +88,18 @@ TilesetDefs ReadTilesetDefs(const json& project, const std::filesystem::path& ba
 }
 
 /**
- * @brief Appends the level's drawable tile layers to out.tileLayers, bottom-most first.
- * @requires `layers` is the JSON array of a level's layer instances (LDtk lists top-most first).
- * @ensures  One LdtkTileLayer is appended per layer that is visible, has a known tileset, and has
- *           at least one tile ("Tiles" layers use gridTiles; "IntGrid"/"AutoLayer" use
- *           autoLayerTiles). Others are skipped; a layer naming an unknown tileset is logged.
- *           `foreground` follows LdtkTileLayer's invariant. Per-tile alpha is ignored. May throw
- *           nlohmann::json::exception on schema violations (caught by LdtkWorld::Load).
- * @invariant `layers` and `tilesets` unchanged; out's other members untouched.
+ * @brief Appends a level's drawable tile layers to out.tileLayers, bottom-most first.
+ * @param[in]  layers   JSON array of the level's layer instances (LDtk lists top-most first).
+ * @param[in]  tilesets Tileset definitions by uid.
+ * @param[out] out      Level whose tileLayers receives the result; other members untouched.
+ * @throws nlohmann::json::exception on schema violations (caught by LdtkWorld::Load).
+ * @requires `layers` is a level's layerInstances array.
+ * @ensures  one LdtkTileLayer per layer that is visible, has a known tileset, and has at least one tile
+ *           ("Tiles" uses gridTiles; "IntGrid"/"AutoLayer" use autoLayerTiles). Others are skipped; a
+ *           layer naming an unknown tileset is logged. `foreground` follows LdtkTileLayer's rule. Per-tile
+ *           alpha is ignored.
+ * @invariant `layers` and `tilesets` unchanged.
+ * @complexity O(total tiles).
  */
 void ParseTileLayers(const json& layers, const TilesetDefs& tilesets, LdtkLevel& out) {
     const std::size_t count = layers.size();
@@ -135,11 +154,15 @@ void ParseTileLayers(const json& layers, const TilesetDefs& tilesets, LdtkLevel&
 
 /**
  * @brief Parses one LDtk level object (inline or from an external level file).
- * @requires lvl is a JSON object shaped like an LDtk level; opt per LdtkOptions' invariant; tilesets per TilesetDefs' invariant
- * @ensures  Returns true <=> a collision IntGrid layer with consistent dimensions and tile size > 0
- *           was found; then `out` is fully populated (collision grid, entities from every Entities
- *           layer in file order). On false, `out` is unspecified. May throw nlohmann::json::exception
- *           on schema violations (caught by LdtkWorld::Load).
+ * @param[in]  lvl      Level JSON object.
+ * @param[in]  opt      Interpretation options.
+ * @param[in]  tilesets Tileset definitions by uid.
+ * @param[out] out      Receives the level; unspecified on failure.
+ * @return true if a collision IntGrid layer with consistent dimensions and tile size > 0 was found.
+ * @throws nlohmann::json::exception on schema violations (caught by LdtkWorld::Load).
+ * @requires lvl is shaped like an LDtk level; opt satisfies LdtkOptions' invariant.
+ * @ensures  on true `out` is fully populated (collision, entities from every Entities layer in file
+ *           order, tile layers).
  * @invariant no shared state; `lvl` unchanged.
  */
 bool ParseLevel(const json& lvl, const LdtkOptions& opt, const TilesetDefs& tilesets, LdtkLevel& out) {

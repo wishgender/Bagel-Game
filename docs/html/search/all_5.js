@@ -6,7 +6,7 @@ var searchData=
   ['findslice_3',['FindSlice',['../classengine_1_1_atlas.html#a99560adb4dbc15482b700537b3193306',1,'engine::Atlas']]],
   ['finished_4',['Finished',['../classengine_1_1_animator.html#afe6d955b3d2810d893839f0ff47d519c',1,'engine::Animator']]],
   ['flip_5',['flip',['../structengine_1_1_ldtk_tile.html#ab2ef1b9958479c10358cc3e6e622d72a',1,'engine::LdtkTile']]],
-  ['flipx_6',['flipX',['../structengine_1_1_sprite.html#a1ebcc1ea7dc3864911e2036d967eede2',1,'engine::Sprite']]],
+  ['flipx_6',['flipX',['../structengine_1_1_sprite.html#a1ebcc1ea7dc3864911e2036d967eede2',1,'engine::Sprite::flipX'],['../structengine_1_1_sprite_options.html#a26cccf5d4d25b0a81986a9d047bd7894',1,'engine::SpriteOptions::flipX']]],
   ['follow_7',['Follow',['../classengine_1_1_camera.html#a95e8a258dbe33c533e29d143438f5f11',1,'engine::Camera']]],
   ['for_20baseline_20functionality_8',['Goals for baseline functionality',['../index.html#autotoc_md3',1,'']]],
   ['foreground_9',['Foreground',['../namespaceengine.html#adf5ad16ee66f6a04e3f041be597c50fea45bd1d5b32931106efbf1a82fe6a732f',1,'engine']]],

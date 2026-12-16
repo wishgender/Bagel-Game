@@ -8,6 +8,7 @@ var searchData=
   ['begintick_5',['BeginTick',['../classengine_1_1_input.html#a38d2f2bb87778d605f1b9f61cc7f91d5',1,'engine::Input']]],
   ['bindbutton_6',['BindButton',['../classengine_1_1_input.html#a1448da1b93f1167a7fd9ef9cd28b47a3',1,'engine::Input']]],
   ['bindkey_7',['BindKey',['../classengine_1_1_input.html#a3e9eb11b2a09e13804e4c75008db5e7e',1,'engine::Input']]],
-  ['bounds_8',['Bounds',['../structengine_1_1_ldtk_entity.html#a1416b68487461bab3e7d680cd195cafa',1,'engine::LdtkEntity']]],
-  ['bounds_9',['bounds',['../structengine_1_1_slice_key.html#afcb5527928feaac9a13af4f493545247',1,'engine::SliceKey']]]
+  ['bottomcenter_8',['BottomCenter',['../namespaceengine.html#af81c0ac0197ba451579e43e81f1bb90fabf7d9c8ad2f89a37cf5378b5fec0b420',1,'engine']]],
+  ['bounds_9',['Bounds',['../structengine_1_1_ldtk_entity.html#a1416b68487461bab3e7d680cd195cafa',1,'engine::LdtkEntity']]],
+  ['bounds_10',['bounds',['../structengine_1_1_slice_key.html#afcb5527928feaac9a13af4f493545247',1,'engine::SliceKey']]]
 ];

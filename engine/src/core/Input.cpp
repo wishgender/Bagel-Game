@@ -16,9 +16,10 @@ namespace engine {
 
         /**
          * @brief Converts a raw stick axis to [-1, 1] with a rescaled deadzone.
-         * @requires none (any Sint16).
-         * @ensures  0 when |value| < kDeadzone; otherwise sign-preserving and continuous at the deadzone
-         *           edge (rescaled to start from 0); result in [-1, 1].
+         * @param[in] raw Raw axis value from SDL (-32768..32767).
+         * @return 0 when |value| < 0.2; otherwise sign-preserving, continuous at the deadzone edge, in [-1, 1].
+         * @requires none.
+         * @ensures  -1 <= result <= 1.
          * @invariant pure.
          */
         float NormalizeAxis(Sint16 raw) {
@@ -30,11 +31,14 @@ namespace engine {
         }
 
         /**
-         * @brief Reads {x, y, w, h} from a JSON object.
-         * @requires none (any JSON value).
-         * @ensures  non-object -> all zeros; missing keys -> 0. Throws nlohmann::json::type_error if a
-         *           present key is not a number (caught by Atlas::Load).
+         * @brief Membership test.
+         * @param[in] v Container to search.
+         * @param[in] x Value to find.
+         * @return true iff x is in v.
+         * @requires T is equality-comparable.
+         * @ensures  v unchanged.
          * @invariant pure.
+         * @complexity O(v.size()).
          */
         template <typename T>
         bool Has(const std::vector<T>& v, T x) {

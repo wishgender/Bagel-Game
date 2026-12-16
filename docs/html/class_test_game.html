@@ -130,23 +130,55 @@ Inheritance diagram for TestGame:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9f35b66422e481a84a1abfdbaafd89f1" id="r_a9f35b66422e481a84a1abfdbaafd89f1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9f35b66422e481a84a1abfdbaafd89f1">OnInit</a> (SDL_Renderer *, <a class="el" href="classengine_1_1_asset_manager.html">engine::AssetManager</a> &amp;assets) override</td></tr>
-<tr class="memdesc:a9f35b66422e481a84a1abfdbaafd89f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the world, registers spawners, spawns the level. @requires Game::OnInit's. @ensures true &lt;=&gt; world.ldtk loaded and Level_0 exists; nothing to release on failure.  <br /></td></tr>
+<tr class="memdesc:a9f35b66422e481a84a1abfdbaafd89f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the world, registers spawners, spawns the level.  <br /></td></tr>
 <tr class="memitem:a6373c0515fb67fd34ce454d5feeb7d02" id="r_a6373c0515fb67fd34ce454d5feeb7d02"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6373c0515fb67fd34ce454d5feeb7d02">Update</a> (double dt, <a class="el" href="classengine_1_1_input.html">engine::Input</a> &amp;in) override</td></tr>
-<tr class="memdesc:a6373c0515fb67fd34ce454d5feeb7d02"><td class="mdescLeft">&#160;</td><td class="mdescRight">One fixed tick: snapshot, move the player with tile collision, animate, reap. Esc toggles the overlay @requires Game::Update. @ensures entity state advanced by dt; camera eased toward the player.  <br /></td></tr>
+<tr class="memdesc:a6373c0515fb67fd34ce454d5feeb7d02"><td class="mdescLeft">&#160;</td><td class="mdescRight">One fixed tick: snapshot, move the player with tile collision, animate, reap.  <br /></td></tr>
 <tr class="memitem:a0802fff37228169f385b7d8ffd26af9d" id="r_a0802fff37228169f385b7d8ffd26af9d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0802fff37228169f385b7d8ffd26af9d">Render</a> (SDL_Renderer *r, double alpha) override</td></tr>
-<tr class="memdesc:a0802fff37228169f385b7d8ffd26af9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws background tiles, sprites, foreground tiles, then debug overlays. @requires Game::Render. @ensures presents exactly once.  <br /></td></tr>
+<tr class="memdesc:a0802fff37228169f385b7d8ffd26af9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws background tiles, sprites, foreground tiles, then debug overlays.  <br /></td></tr>
+<tr class="memitem:a1031e9ed4998efa1bc57ed17ca72d7c5" id="r_a1031e9ed4998efa1bc57ed17ca72d7c5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1031e9ed4998efa1bc57ed17ca72d7c5">OnDebugUI</a> () override</td></tr>
+<tr class="memdesc:a1031e9ed4998efa1bc57ed17ca72d7c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Game panel (overlay toggles) plus the entity inspector. @requires Game::OnDebugUI's. @ensures only ImGui calls and m_showCollision are touched.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classengine_1_1_game"><td colspan="2">Public Member Functions inherited from <a class="el" href="classengine_1_1_game.html">engine::Game</a></td></tr>
 <tr class="memitem:a208e0cbba42932ee2da594b4efc620c6 pub_methods_classengine_1_1_game" id="r_a208e0cbba42932ee2da594b4efc620c6"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_game.html#a208e0cbba42932ee2da594b4efc620c6">~Game</a> ()=default</td></tr>
-<tr class="memdesc:a208e0cbba42932ee2da594b4efc620c6 pub_methods_classengine_1_1_game"><td class="mdescLeft">&#160;</td><td class="mdescRight">Virtual destructor. @requires none. @ensures derived part destroyed.  <br /></td></tr>
+<tr class="memdesc:a208e0cbba42932ee2da594b4efc620c6 pub_methods_classengine_1_1_game"><td class="mdescLeft">&#160;</td><td class="mdescRight">Virtual destructor. @requires none. @ensures the derived part is destroyed.  <br /></td></tr>
 <tr class="memitem:a72bf2a33183af4d3a0a22999bc47b1f9 pub_methods_classengine_1_1_game" id="r_a72bf2a33183af4d3a0a22999bc47b1f9"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_game.html#a72bf2a33183af4d3a0a22999bc47b1f9">OnEvent</a> (const SDL_Event &amp;)</td></tr>
-<tr class="memdesc:a72bf2a33183af4d3a0a22999bc47b1f9 pub_methods_classengine_1_1_game"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives every SDL event, after <a class="el" href="classengine_1_1_input.html#ae2d98bcf0f1123780fb74bc475c2c004" title="Feeds one SDL event into the raw state. @requires none (any event is accepted; unrelated events are i...">Input::OnEvent</a> has seen it. @requires called only between OnInit and OnShutdown. @ensures (implementer) retains no pointer into the event beyond the call.  <br /></td></tr>
+<tr class="memdesc:a72bf2a33183af4d3a0a22999bc47b1f9 pub_methods_classengine_1_1_game"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives every SDL event, after <a class="el" href="classengine_1_1_input.html#ae2d98bcf0f1123780fb74bc475c2c004" title="Feeds one SDL event into the raw state.">Input::OnEvent</a> has seen it.  <br /></td></tr>
 <tr class="memitem:acbe37826eed26ec9bd2fdf1253040484 pub_methods_classengine_1_1_game" id="r_acbe37826eed26ec9bd2fdf1253040484"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classengine_1_1_game.html#acbe37826eed26ec9bd2fdf1253040484">OnShutdown</a> ()</td></tr>
-<tr class="memdesc:acbe37826eed26ec9bd2fdf1253040484 pub_methods_classengine_1_1_game"><td class="mdescLeft">&#160;</td><td class="mdescRight">Teardown while the renderer is still alive. @requires called exactly once, &lt;=&gt; OnInit returned true, before the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> and renderer are destroyed. @ensures (implementer) every raw renderer-bound resource the game created itself is released. Assets from the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> need no cleanup here; <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> frees them afterwards.  <br /></td></tr>
+<tr class="memdesc:acbe37826eed26ec9bd2fdf1253040484 pub_methods_classengine_1_1_game"><td class="mdescLeft">&#160;</td><td class="mdescRight">Teardown while the renderer is still alive. @requires called exactly once, iff OnInit returned true, before the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> and renderer die. @ensures (implementer) every raw renderer-bound resource the game created itself is released. Assets from the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> need no cleanup; <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> frees them afterwards.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Manual test harness: a free-moving player entity in an LDtk level. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>After a successful OnInit, m_world and m_level are non-null and point into the AssetManager's storage (valid until App destroys it after OnShutdown); m_levelRenderer has been Prepared for that level; the level's entities have been spawned into m_entities. </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a1031e9ed4998efa1bc57ed17ca72d7c5" name="a1031e9ed4998efa1bc57ed17ca72d7c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1031e9ed4998efa1bc57ed17ca72d7c5">&#9670;&#160;</a></span>OnDebugUI()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TestGame::OnDebugUI </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Game panel (overlay toggles) plus the entity inspector. @requires Game::OnDebugUI's. @ensures only ImGui calls and m_showCollision are touched. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>simulation state unchanged except through the inspector's deliberate edits. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classengine_1_1_game.html#a6a8c09d3788e4de7f187e7c403db0d8b">engine::Game</a>.</p>
+
+</div>
+</div>
 <a id="a9f35b66422e481a84a1abfdbaafd89f1" name="a9f35b66422e481a84a1abfdbaafd89f1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9f35b66422e481a84a1abfdbaafd89f1">&#9670;&#160;</a></span>OnInit()</h2>
 
@@ -174,8 +206,26 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Loads the world, registers spawners, spawns the level. @requires Game::OnInit's. @ensures true &lt;=&gt; world.ldtk loaded and Level_0 exists; nothing to release on failure. </p>
+<p>Loads the world, registers spawners, spawns the level. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">renderer</td><td>Unused (rendering goes through the asset manager and entity systems). </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">assets</td><td>Asset cache; "world.ldtk" is loaded from it. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if world.ldtk loaded and Level_0 exists; false aborts startup (nothing to release). @requires Game::OnInit's. @ensures on true, m_world/m_level are set, entities spawned, tilesets prepared, camera snapped to the player. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes the class invariant. </dd></dl>
+<p>Spawner for "PlayerStart": a collider, a Player tag, and a feet-anchored idle sprite. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">w</td><td>World to create the entity in. </td></tr>
+    <tr><td class="paramname">pos</td><td>Anchor (feet) in level pixels. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the new entity, never entt::null. @requires <span class="tt">assets</span> outlives every SpawnLevel call. @ensures collider + Player always; Sprite + Animator only if player.json loads (otherwise the entity stays collider-only and the overlay still shows it). </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>modifies only the world.</dd></dl>
+<p>Spawner for "Dummy": a static box over its LDtk bounds. Add a <span class="tt">sprite</span> String field to the entity in LDtk (and optionally <span class="tt">animation</span>, <span class="tt">layer</span>, <span class="tt">flipX</span>, <span class="tt">anchor</span>) to draw it. @requires/@ensures/</p><dl class="section invariant"><dt>Invariant</dt><dd>as above; the sprite is optional per instance.</dd></dl>
 
 <p>Reimplemented from <a class="el" href="classengine_1_1_game.html#a723f26a4854c61e65bb163089afa54cc">engine::Game</a>.</p>
 
@@ -208,7 +258,14 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Draws background tiles, sprites, foreground tiles, then debug overlays. @requires Game::Render. @ensures presents exactly once. </p>
+<p>Draws background tiles, sprites, foreground tiles, then debug overlays. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">r</td><td>Renderer targeting App's logical-resolution texture. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">alpha</td><td>Fraction of a tick elapsed, in [0, 1]. @requires Game::Render's. @ensures the whole logical frame is drawn; nothing is presented (App presents). </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>game state unchanged. </dd></dl>
 
 <p>Implements <a class="el" href="classengine_1_1_game.html#aff795048206daf3b1249b6471853be4a">engine::Game</a>.</p>
@@ -242,7 +299,14 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>One fixed tick: snapshot, move the player with tile collision, animate, reap. Esc toggles the overlay @requires Game::Update. @ensures entity state advanced by dt; camera eased toward the player. </p>
+<p>One fixed tick: snapshot, move the player with tile collision, animate, reap. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td>Tick length in seconds (1 / tickRate). </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">in</td><td>Input snapshot for this tick. @requires Game::Update's. @ensures entity state advanced by dt; camera eased toward the player. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>m_level unchanged. </dd></dl>
 
 <p>Implements <a class="el" href="classengine_1_1_game.html#ad534e917ba5410f845c82d6a02837f03">engine::Game</a>.</p>

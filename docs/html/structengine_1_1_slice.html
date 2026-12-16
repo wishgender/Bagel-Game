@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:abe41523865a96d1edcf2b4630e98e088" id="r_abe41523865a96d1edcf2b4630e98e088"><td class="memItemLeft">const <a class="el" href="structengine_1_1_slice_key.html">SliceKey</a> *&#160;</td><td class="memItemRight"><a class="el" href="#abe41523865a96d1edcf2b4630e98e088">ForFrame</a> (int frame) const</td></tr>
-<tr class="memdesc:abe41523865a96d1edcf2b4630e98e088"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the key in effect at <span class="tt">frame</span>. @requires keys are sorted ascending by frame. @ensures Returns the key with the greatest key.frame &lt;= frame, or nullptr if there is none. The pointer is valid until this <a class="el" href="structengine_1_1_slice.html" title="A named region over time (hitbox, hurtbox, ...).">Slice</a> is modified or destroyed.  <br /></td></tr>
+<tr class="memdesc:abe41523865a96d1edcf2b4630e98e088"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the key in effect at <span class="tt">frame</span>.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -131,7 +131,7 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A named region over time (hitbox, hurtbox, ...). </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>keys are sorted ascending by <span class="tt">frame</span> (established by <a class="el" href="classengine_1_1_atlas.html#a7677b3855deab21c863553b1b4eece1f" title="Loads an Aseprite JSON export (array or hash) and its PNG, which must sit beside the JSON....">Atlas::Load</a>). </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>keys are sorted ascending by <span class="tt">frame</span> (established by <a class="el" href="classengine_1_1_atlas.html#a7677b3855deab21c863553b1b4eece1f" title="Loads an Aseprite JSON export (array or hash) and its PNG, which must sit beside the JSON.">Atlas::Load</a>). </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="abe41523865a96d1edcf2b4630e98e088" name="abe41523865a96d1edcf2b4630e98e088"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abe41523865a96d1edcf2b4630e98e088">&#9670;&#160;</a></span>ForFrame()</h2>
@@ -156,8 +156,17 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Finds the key in effect at <span class="tt">frame</span>. @requires keys are sorted ascending by frame. @ensures Returns the key with the greatest key.frame &lt;= frame, or nullptr if there is none. The pointer is valid until this <a class="el" href="structengine_1_1_slice.html" title="A named region over time (hitbox, hurtbox, ...).">Slice</a> is modified or destroyed. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
+<p>Finds the key in effect at <span class="tt">frame</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">frame</td><td>Timeline frame index. Not clamped; frames before the first key yield nullptr. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the key with the greatest key.frame &lt;= frame, or nullptr if there is none. The pointer stays valid until this <a class="el" href="structengine_1_1_slice.html" title="A named region over time (hitbox, hurtbox, ...).">Slice</a> is modified or destroyed. @requires keys are sorted ascending by frame. @ensures see </dd>
+<dd>
+. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). @complexity O(keys.size()). </dd></dl>
 
 </div>
 </div>

@@ -123,25 +123,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classengine_1_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a13652265b08df2ee7a2904086938a775" id="r_a13652265b08df2ee7a2904086938a775"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a13652265b08df2ee7a2904086938a775">Resize</a> (int cols, int rows, int tileSize)</td></tr>
-<tr class="memdesc:a13652265b08df2ee7a2904086938a775"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-dimensions the grid and clears it. @requires cols &gt;= 0, rows &gt;= 0, tileSize &gt; 0. @ensures dimensions updated; every cell is Empty; the outside tile is unchanged.  <br /></td></tr>
+<tr class="memdesc:a13652265b08df2ee7a2904086938a775"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-dimensions the grid and clears it.  <br /></td></tr>
 <tr class="memitem:afe31cfe9c708c31b581042c92efad49f" id="r_afe31cfe9c708c31b581042c92efad49f"><td class="memItemLeft"><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a>&#160;</td><td class="memItemRight"><a class="el" href="#afe31cfe9c708c31b581042c92efad49f">Get</a> (int col, int row) const</td></tr>
-<tr class="memdesc:afe31cfe9c708c31b581042c92efad49f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a cell. @requires none (any coordinates). @ensures the stored tile if in range, else the outside tile; never fails.  <br /></td></tr>
+<tr class="memdesc:afe31cfe9c708c31b581042c92efad49f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a cell.  <br /></td></tr>
 <tr class="memitem:abe668a61982785095e22e202c4fe9762" id="r_abe668a61982785095e22e202c4fe9762"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abe668a61982785095e22e202c4fe9762">Set</a> (int col, int row, <a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> t)</td></tr>
-<tr class="memdesc:abe668a61982785095e22e202c4fe9762"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a cell. @requires none. @ensures in range: the cell holds t; out of range: no effect.  <br /></td></tr>
+<tr class="memdesc:abe668a61982785095e22e202c4fe9762"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a cell.  <br /></td></tr>
 <tr class="memitem:a2d573bb3f86da918a387a1c1cc899ad6" id="r_a2d573bb3f86da918a387a1c1cc899ad6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2d573bb3f86da918a387a1c1cc899ad6">SetOutside</a> (<a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> t)</td></tr>
-<tr class="memdesc:a2d573bb3f86da918a387a1c1cc899ad6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets what lies beyond the edges. @requires none. @ensures later out-of-range reads return t.  <br /></td></tr>
+<tr class="memdesc:a2d573bb3f86da918a387a1c1cc899ad6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets what lies beyond the edges.  <br /></td></tr>
 <tr class="memitem:aa063cda20bba0ed651c3db0745129987" id="r_aa063cda20bba0ed651c3db0745129987"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aa063cda20bba0ed651c3db0745129987">Cols</a> () const</td></tr>
-<tr class="memdesc:aa063cda20bba0ed651c3db0745129987"><td class="mdescLeft">&#160;</td><td class="mdescRight">Column count. @requires none. @ensures &gt;= 0.  <br /></td></tr>
+<tr class="memdesc:aa063cda20bba0ed651c3db0745129987"><td class="mdescLeft">&#160;</td><td class="mdescRight">Column count.  <br /></td></tr>
 <tr class="memitem:a572e3c0430d8967d042fa2d7657f3f39" id="r_a572e3c0430d8967d042fa2d7657f3f39"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a572e3c0430d8967d042fa2d7657f3f39">Rows</a> () const</td></tr>
-<tr class="memdesc:a572e3c0430d8967d042fa2d7657f3f39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Row count. @requires none. @ensures &gt;= 0.  <br /></td></tr>
+<tr class="memdesc:a572e3c0430d8967d042fa2d7657f3f39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Row count.  <br /></td></tr>
 <tr class="memitem:a25f222708f1e857c80b20d1e311fbf74" id="r_a25f222708f1e857c80b20d1e311fbf74"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a25f222708f1e857c80b20d1e311fbf74">TileSize</a> () const</td></tr>
-<tr class="memdesc:a25f222708f1e857c80b20d1e311fbf74"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> edge in pixels. @requires none. @ensures &gt; 0 (I1).  <br /></td></tr>
+<tr class="memdesc:a25f222708f1e857c80b20d1e311fbf74"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> edge.  <br /></td></tr>
 <tr class="memitem:a4b476662d8aab56764e813b5da18e2df" id="r_a4b476662d8aab56764e813b5da18e2df"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a4b476662d8aab56764e813b5da18e2df">WidthPx</a> () const</td></tr>
-<tr class="memdesc:a4b476662d8aab56764e813b5da18e2df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map width. @requires none. @ensures == <a class="el" href="#aa063cda20bba0ed651c3db0745129987" title="Column count. @requires none. @ensures &gt;= 0.">Cols()</a> * <a class="el" href="#a25f222708f1e857c80b20d1e311fbf74" title="Tile edge in pixels. @requires none. @ensures &gt; 0 (I1).">TileSize()</a>.  <br /></td></tr>
+<tr class="memdesc:a4b476662d8aab56764e813b5da18e2df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map width.  <br /></td></tr>
 <tr class="memitem:a863daa5b8208a367f4127456467b40f1" id="r_a863daa5b8208a367f4127456467b40f1"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a863daa5b8208a367f4127456467b40f1">HeightPx</a> () const</td></tr>
-<tr class="memdesc:a863daa5b8208a367f4127456467b40f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map height. @requires none. @ensures == <a class="el" href="#a572e3c0430d8967d042fa2d7657f3f39" title="Row count. @requires none. @ensures &gt;= 0.">Rows()</a> * <a class="el" href="#a25f222708f1e857c80b20d1e311fbf74" title="Tile edge in pixels. @requires none. @ensures &gt; 0 (I1).">TileSize()</a>.  <br /></td></tr>
+<tr class="memdesc:a863daa5b8208a367f4127456467b40f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map height.  <br /></td></tr>
 <tr class="memitem:aaeff9a961f479d98f7b94e9452465790" id="r_aaeff9a961f479d98f7b94e9452465790"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aaeff9a961f479d98f7b94e9452465790">DebugDraw</a> (SDL_Renderer *renderer, SDL_FPoint camera, float viewW, float viewH) const</td></tr>
-<tr class="memdesc:aaeff9a961f479d98f7b94e9452465790"><td class="mdescLeft">&#160;</td><td class="mdescRight">Debug view: translucent fill for solid tiles, a top line for one-way tiles. @requires renderer is live; camera is the view's top-left in world pixels; viewW, viewH &gt;= 0. @ensures draws only cells overlapping the view; leaves the blend mode as NONE (not restored to its previous value) and the draw color unspecified.  <br /></td></tr>
+<tr class="memdesc:aaeff9a961f479d98f7b94e9452465790"><td class="mdescLeft">&#160;</td><td class="mdescRight">Debug view: translucent fill for solid tiles, a top line for one-way tiles.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A dense grid of collision tiles in world space (cell (c, r) covers pixels [c*ts, (c+1)*ts) x [r*ts, (r+1)*ts)). </p>
@@ -170,7 +170,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Column count. @requires none. @ensures &gt;= 0. </p>
+<p>Column count. </p>
+<dl class="section return"><dt>Returns</dt><dd>&gt;= 0. @requires none. @ensures see </dd>
+<dd>
+. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -204,8 +207,16 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Debug view: translucent fill for solid tiles, a top line for one-way tiles. @requires renderer is live; camera is the view's top-left in world pixels; viewW, viewH &gt;= 0. @ensures draws only cells overlapping the view; leaves the blend mode as NONE (not restored to its previous value) and the draw color unspecified. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>map unchanged (const). </dd></dl>
+<p>Debug view: translucent fill for solid tiles, a top line for one-way tiles. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">renderer</td><td>Live renderer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">camera</td><td>View top-left in level pixels (typically <a class="el" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks.">Camera::Interpolated</a>). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">viewW,viewH</td><td>View size in pixels; &gt;= 0. @requires renderer is live; viewW, viewH &gt;= 0. @ensures draws only cells overlapping the view; leaves the blend mode as NONE (not restored to its previous value) and the draw color unspecified. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>map unchanged (const). @complexity O(visible cells). </dd></dl>
 
 </div>
 </div>
@@ -228,7 +239,16 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Reads a cell. @requires none (any coordinates). @ensures the stored tile if in range, else the outside tile; never fails. </p>
+<p>Reads a cell. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">col,row</td><td>Cell coordinates; any value is accepted. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the stored tile if in range, otherwise the outside tile. Never fails. @requires none. @ensures see </dd>
+<dd>
+. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -256,7 +276,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Map height. @requires none. @ensures == <a class="el" href="#a572e3c0430d8967d042fa2d7657f3f39" title="Row count. @requires none. @ensures &gt;= 0.">Rows()</a> * <a class="el" href="#a25f222708f1e857c80b20d1e311fbf74" title="Tile edge in pixels. @requires none. @ensures &gt; 0 (I1).">TileSize()</a>. </p>
+<p>Map height. </p>
+<dl class="section return"><dt>Returns</dt><dd>pixels; == <a class="el" href="#a572e3c0430d8967d042fa2d7657f3f39" title="Row count.">Rows()</a> * <a class="el" href="#a25f222708f1e857c80b20d1e311fbf74" title="Tile edge.">TileSize()</a>. @requires none. @ensures see </dd>
+<dd>
+. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -285,8 +308,15 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Re-dimensions the grid and clears it. @requires cols &gt;= 0, rows &gt;= 0, tileSize &gt; 0. @ensures dimensions updated; every cell is Empty; the outside tile is unchanged. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I3. </dd></dl>
+<p>Re-dimensions the grid and clears it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">cols,rows</td><td>Grid size in tiles; &gt;= 0. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tileSize</td><td><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> edge in pixels; &gt; 0. @requires cols &gt;= 0, rows &gt;= 0, tileSize &gt; 0. @ensures dimensions updated; every cell is Empty; the outside tile is unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I3. @complexity O(cols * rows). </dd></dl>
 
 </div>
 </div>
@@ -313,7 +343,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Row count. @requires none. @ensures &gt;= 0. </p>
+<p>Row count. </p>
+<dl class="section return"><dt>Returns</dt><dd>&gt;= 0. @requires none. @ensures see </dd>
+<dd>
+. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -342,7 +375,14 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Writes a cell. @requires none. @ensures in range: the cell holds t; out of range: no effect. </p>
+<p>Writes a cell. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">col,row</td><td>Cell coordinates; out-of-range writes are ignored. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>New tile value. @requires none. @ensures in range: the cell holds t; out of range: no effect. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
 
 </div>
@@ -370,7 +410,13 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets what lies beyond the edges. @requires none. @ensures later out-of-range reads return t. </p>
+<p>Sets what lies beyond the edges. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> returned for every out-of-range read (Solid by default). @requires none. @ensures later out-of-range reads return t. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
 
 </div>
@@ -398,7 +444,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> edge in pixels. @requires none. @ensures &gt; 0 (I1). </p>
+<p><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> edge. </p>
+<dl class="section return"><dt>Returns</dt><dd>pixels, &gt; 0. @requires none. @ensures see </dd>
+<dd>
+. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -426,7 +475,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Map width. @requires none. @ensures == <a class="el" href="#aa063cda20bba0ed651c3db0745129987" title="Column count. @requires none. @ensures &gt;= 0.">Cols()</a> * <a class="el" href="#a25f222708f1e857c80b20d1e311fbf74" title="Tile edge in pixels. @requires none. @ensures &gt; 0 (I1).">TileSize()</a>. </p>
+<p>Map width. </p>
+<dl class="section return"><dt>Returns</dt><dd>pixels; == <a class="el" href="#aa063cda20bba0ed651c3db0745129987" title="Column count.">Cols()</a> * <a class="el" href="#a25f222708f1e857c80b20d1e311fbf74" title="Tile edge.">TileSize()</a>. @requires none. @ensures see </dd>
+<dd>
+. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>

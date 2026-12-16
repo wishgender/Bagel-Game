@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a802d941633c6d22caa7948632eafaf82" id="r_a802d941633c6d22caa7948632eafaf82"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a802d941633c6d22caa7948632eafaf82">Any</a> () const</td></tr>
-<tr class="memdesc:a802d941633c6d22caa7948632eafaf82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any side hit? @requires none. @ensures true &lt;=&gt; any flag is set.  <br /></td></tr>
+<tr class="memdesc:a802d941633c6d22caa7948632eafaf82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any side hit?  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -159,7 +159,10 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Any side hit? @requires none. @ensures true &lt;=&gt; any flag is set. </p>
+<p>Any side hit? </p>
+<dl class="section return"><dt>Returns</dt><dd>true &lt;=&gt; any flag is set. @requires none. @ensures see </dd>
+<dd>
+. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -190,6 +193,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Stopped while moving left / right / up / down. True even when the box was already flush with the obstacle (zero displacement), so "hitDown every tick" means "standing on something". </p>
 
 </div>
 </div>

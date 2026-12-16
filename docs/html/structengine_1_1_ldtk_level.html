@@ -123,15 +123,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structengine_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:abf33f3e6cf58aad645443f518789fbe4" id="r_abf33f3e6cf58aad645443f518789fbe4"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#abf33f3e6cf58aad645443f518789fbe4">id</a></td></tr>
+<tr class="memdesc:abf33f3e6cf58aad645443f518789fbe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Level identifier from LDtk (e.g. "Level_0").  <br /></td></tr>
 <tr class="memitem:aa761bbd84790ac77af41e1ea9ea76379" id="r_aa761bbd84790ac77af41e1ea9ea76379"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#aa761bbd84790ac77af41e1ea9ea76379">world</a> {}</td></tr>
+<tr class="memdesc:aa761bbd84790ac77af41e1ea9ea76379"><td class="mdescLeft">&#160;</td><td class="mdescRight">Top-left in world space, in pixels (for neighbor placement; gameplay uses level-local coordinates).  <br /></td></tr>
 <tr class="memitem:a0c165a92cb32901ee3500f314a14a2ed" id="r_a0c165a92cb32901ee3500f314a14a2ed"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#a0c165a92cb32901ee3500f314a14a2ed">size</a> {}</td></tr>
+<tr class="memdesc:a0c165a92cb32901ee3500f314a14a2ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Level size in pixels.  <br /></td></tr>
 <tr class="memitem:a32c21b827cf4c1bb810e0ba3398f7674" id="r_a32c21b827cf4c1bb810e0ba3398f7674"><td class="memItemLeft"><a class="el" href="classengine_1_1_tilemap.html">Tilemap</a>&#160;</td><td class="memItemRight"><a class="el" href="#a32c21b827cf4c1bb810e0ba3398f7674">collision</a></td></tr>
+<tr class="memdesc:a32c21b827cf4c1bb810e0ba3398f7674"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collision grid from the IntGrid layer named in <a class="el" href="structengine_1_1_ldtk_options.html" title="How to interpret the project.">LdtkOptions</a>.  <br /></td></tr>
 <tr class="memitem:a37346d4d78022ac92df532e3adec0079" id="r_a37346d4d78022ac92df532e3adec0079"><td class="memItemLeft">std::vector&lt; <a class="el" href="structengine_1_1_ldtk_entity.html">LdtkEntity</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a37346d4d78022ac92df532e3adec0079">entities</a></td></tr>
+<tr class="memdesc:a37346d4d78022ac92df532e3adec0079"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entities from every Entities layer, in file order.  <br /></td></tr>
 <tr class="memitem:a38aca2654f03d2171fba56f08fdbc354" id="r_a38aca2654f03d2171fba56f08fdbc354"><td class="memItemLeft">std::vector&lt; <a class="el" href="structengine_1_1_ldtk_tile_layer.html">LdtkTileLayer</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a38aca2654f03d2171fba56f08fdbc354">tileLayers</a></td></tr>
+<tr class="memdesc:a38aca2654f03d2171fba56f08fdbc354"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drawable tile layers, bottom-most first.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One level of an LDtk world. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>When produced by <a class="el" href="classengine_1_1_ldtk_world.html#adf34e7933b5b0b5f59617dcd837f185d" title="Loads a .ldtk project, including projects that save levels to separate files. @requires ldtkPath name...">LdtkWorld::Load</a>: collision has Cols() * Rows() &gt; 0 and TileSize() &gt; 0; <span class="tt"><a class="el" href="#a0c165a92cb32901ee3500f314a14a2ed">size</a></span> is the level's pixel size from the file (normally equal to the collision map's pixel size, not enforced); entities are in file order across all Entities layers; tileLayers are ordered bottom-most first, each satisfying <a class="el" href="structengine_1_1_ldtk_tile_layer.html" title="A visible LDtk layer that draws tiles (Tiles layers and tileset-backed auto-layers).">LdtkTileLayer</a>'s invariant. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>When produced by <a class="el" href="classengine_1_1_ldtk_world.html#adf34e7933b5b0b5f59617dcd837f185d" title="Loads a .ldtk project, including projects that save levels to separate files.">LdtkWorld::Load</a>: collision has Cols() * Rows() &gt; 0 and TileSize() &gt; 0; <span class="tt"><a class="el" href="#a0c165a92cb32901ee3500f314a14a2ed" title="Level size in pixels.">size</a></span> is the level's pixel size from the file (normally equal to the collision map's pixel size, not enforced); entities are in file order across all Entities layers; tileLayers are ordered bottom-most first, each satisfying <a class="el" href="structengine_1_1_ldtk_tile_layer.html" title="A visible LDtk layer that draws tiles (Tiles layers and tileset-backed auto-layers).">LdtkTileLayer</a>'s invariant. </dd></dl>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a32c21b827cf4c1bb810e0ba3398f7674" name="a32c21b827cf4c1bb810e0ba3398f7674"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a32c21b827cf4c1bb810e0ba3398f7674">&#9670;&#160;</a></span>collision</h2>
@@ -144,6 +150,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Collision grid from the IntGrid layer named in <a class="el" href="structengine_1_1_ldtk_options.html" title="How to interpret the project.">LdtkOptions</a>. </p>
 
 </div>
 </div>
@@ -159,6 +167,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Entities from every Entities layer, in file order. </p>
+
 </div>
 </div>
 <a id="abf33f3e6cf58aad645443f518789fbe4" name="abf33f3e6cf58aad645443f518789fbe4"></a>
@@ -172,6 +182,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Level identifier from LDtk (e.g. "Level_0"). </p>
 
 </div>
 </div>
@@ -187,6 +199,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Level size in pixels. </p>
+
 </div>
 </div>
 <a id="a38aca2654f03d2171fba56f08fdbc354" name="a38aca2654f03d2171fba56f08fdbc354"></a>
@@ -201,6 +215,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Drawable tile layers, bottom-most first. </p>
+
 </div>
 </div>
 <a id="aa761bbd84790ac77af41e1ea9ea76379" name="aa761bbd84790ac77af41e1ea9ea76379"></a>
@@ -214,6 +230,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Top-left in world space, in pixels (for neighbor placement; gameplay uses level-local coordinates). </p>
 
 </div>
 </div>

@@ -24,15 +24,33 @@ public:
     /** @brief Empty texture. @requires none. @ensures !Valid(). @invariant establishes I1-I3. */
     Texture() = default;
 
-    /** @brief Releases the texture. @requires if Valid(), the creating renderer is still alive (I4). @ensures texture destroyed. @invariant n/a (object ceases to exist). */
+    /**
+     * @brief Releases the texture. 
+     * @requires if Valid(), the creating renderer is still alive (I4). 
+     * @ensures texture destroyed. 
+     * @invariant n/a (object ceases to exist). 
+     */
     ~Texture() { Reset(); }
     Texture(const Texture&) = delete;
     Texture& operator=(const Texture&) = delete;
 
-    /** @brief Takes ownership from `o`. @requires none. @ensures this holds o's former state; !o.Valid(). @invariant preserves I1-I3 on both objects. */
+    /**
+     * @brief Takes ownership from `o`.
+     * @param[in,out] o Source; left empty.
+     * @requires none.
+     * @ensures  this holds o's former state; !o.Valid().
+     * @invariant preserves I1-I3 on both objects.
+     */
     Texture(Texture&& o) noexcept { *this = std::move(o); }
     
-    /** @brief Move-assigns. @requires if this is Valid(), its renderer is alive (it is released). @ensures this holds o's former state, o is empty; self-move is a no-op. @invariant preserves I1-I3 on both objects. */
+    /**
+     * @brief Move-assigns.
+     * @param[in,out] o Source; left empty. Self-move is a no-op.
+     * @return *this.
+     * @requires if this is Valid(), its renderer is alive (the old texture is released).
+     * @ensures  this holds o's former state.
+     * @invariant preserves I1-I3 on both objects.
+     */
     Texture& operator=(Texture&& rhs) noexcept {
         if (this != &rhs) {
             Reset();
@@ -43,27 +61,44 @@ public:
     }
 
     /**
-     * @brief Loads an image file into a static RGBA texture with nearest-neighbor scaling and alpha blending.
-     * @requires r is a live renderer; path names a readable image stb_image can decode.
-     * @ensures  Any previous texture is released first. Returns true <=> the texture was created;
-     *           then Valid() and Width()/Height() equal the image size. On false, !Valid().
+     * @brief Loads an image file into a static RGBA texture (nearest-neighbor scaling, alpha blending).
+     * @param[in] r    Live renderer that will own the texture.
+     * @param[in] path Image file path, absolute or relative to the CURRENT directory. NOT asset-root
+     *                 relative; go through AssetManager for that. stb_image formats (PNG, JPEG, BMP, TGA, ...).
+     * @return true if the texture was created; false on any failure (the cause is logged).
+     * @requires r is a live renderer; path is non-empty.
+     * @ensures  any previous texture is released first. On true: Valid() and Width()/Height() equal the
+     *           image size. On false: !Valid().
      * @invariant preserves I1-I3.
+     * @note     The full image is decoded into CPU memory temporarily, then uploaded.
+     * @complexity O(width * height).
      */
     bool Load(SDL_Renderer* r, const std::string& path);
     
-    /** @brief Destroys the texture if any. @requires if Valid(), the creating renderer is alive. @ensures !Valid(); idempotent. @invariant preserves I1-I3. */
+    /**
+     * @brief Destroys the texture if any.
+     * @requires if Valid(), the creating renderer is alive.
+     * @ensures  !Valid(); idempotent.
+     * @invariant preserves I1-I3.
+     */
     void Reset();
 
-    /** @brief Raw handle (non-owning). @requires none. @ensures non-null <=> Valid(); do not destroy it. @invariant preserved (const). */
+    /**
+     * @brief Raw handle (non-owning).
+     * @return the SDL_Texture, or nullptr if !Valid(). Do not destroy it; it dies with this object.
+     * @requires none.
+     * @ensures  non-null <=> Valid().
+     * @invariant preserved (const).
+     */
     SDL_Texture* Get() const { return m_tex; }
     
-    /** @brief Pixel width. @requires none. @ensures > 0 <=> Valid(), else 0. @invariant preserved (const). */
+    /** @brief Pixel width. @return > 0 <=> Valid(), else 0. @requires none. @ensures see @return. @invariant preserved (const). */
     int Width() const { return m_w; }
 
-    /** @brief Pixel height. @requires none. @ensures > 0 <=> Valid(), else 0. @invariant preserved (const). */
+    /** @brief Pixel height. @return > 0 <=> Valid(), else 0. @requires none. @ensures see @return. @invariant preserved (const). */
     int Height() const { return m_h; }
 
-    /** @brief Holds a texture? @requires none. @ensures true <=> a texture is owned. @invariant preserved (const). */
+    /** @brief Holds a texture? @return true <=> a texture is owned. @requires none. @ensures see @return. @invariant preserved (const). */
     bool Valid() const { return m_tex != nullptr; }
 
     private:

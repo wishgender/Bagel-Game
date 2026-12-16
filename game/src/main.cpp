@@ -6,12 +6,15 @@
 //= Dependencies =//
 #include <SDL3/SDL_main.h>
 #include <cmath>
+#include <imgui.h>
 #include "engine/App.hpp"
 #include "engine/AssetManager.hpp"
 #include "engine/Camera.hpp"
 #include "engine/EntityWorld.hpp"
 #include "engine/LevelRenderer.hpp"
 #include "engine/Systems.hpp"
+#include "engine/EntityInspector.hpp"
+#include "engine/SpriteAttach.hpp"
 
 namespace {
 
@@ -28,8 +31,16 @@ struct Player{};
  */
 class TestGame : public engine::Game {
 public:
-    /** @brief Loads the world, registers spawners, spawns the level. @requires Game::OnInit's. @ensures true <=> world.ldtk loaded and Level_0 exists; nothing to release on failure. @invariant establishes the class invariant. */
-    bool OnInit(SDL_Renderer*, engine::AssetManager& assets) override {
+    /**
+     * @brief Loads the world, registers spawners, spawns the level.
+     * @param[in]     renderer Unused (rendering goes through the asset manager and entity systems).
+     * @param[in,out] assets   Asset cache; "world.ldtk" is loaded from it.
+     * @return true if world.ldtk loaded and Level_0 exists; false aborts startup (nothing to release).
+     * @requires Game::OnInit's.
+     * @ensures  on true, m_world/m_level are set, entities spawned, tilesets prepared, camera snapped to the player.
+     * @invariant establishes the class invariant.
+     */
+    bool OnInit([[maybe_unused]]SDL_Renderer*, engine::AssetManager& assets) override {
         using namespace engine;
 
         m_world = assets.GetWorld("bagel-game.ldtk");
@@ -37,19 +48,38 @@ public:
         m_level = m_world->Find("Level_0"); //= level's name in LDtk
         if (!m_level) return false;
 
-        m_entities.Register("PlayerStart", [](EntityWorld& w, const LdtkEntity&, SDL_FPoint pos) {
+        /**
+         * Spawner for "PlayerStart": a collider, a Player tag, and a feet-anchored idle sprite.
+         * @param w World to create the entity in.
+         * @param pos Anchor (feet) in level pixels.
+         * @return the new entity, never entt::null.
+         * @requires `assets` outlives every SpawnLevel call.
+         * @ensures  collider + Player always; Sprite + Animator only if player.json loads
+         *           (otherwise the entity stays collider-only and the overlay still shows it).
+         * @invariant modifies only the world.
+         */
+        m_entities.Register("PlayerStart", [&assets](EntityWorld& w, const LdtkEntity&, SDL_FPoint pos) {
             const entt::entity e = w.Create(pos);
-            w.Registry().emplace<Collider>(e, Collider{{-6.0f, -14.0f, 12.0f, 14.0f}});
-            w.Registry().emplace<Player>(e);
+            auto& reg = w.Registry();
+            reg.emplace<Collider>(e, Collider{{0.0f, 0.0f, 64.0f, 64.0f}});
+            reg.emplace<Player>(e);
+
+            AttachSprite(reg, e, assets.GetAtlas("player/bagel.json"),
+                        {.anchor = SpriteAnchor::TopLeft, .animation = "idle", .layer = 10});
             return e;
         });
 
-        //= Any LDtk entity named "Dummy" becomes a static box covering its LDtk bounds.
-        m_entities.Register("Dummy", [](EntityWorld& w, const LdtkEntity& ent, SDL_FPoint pos) {
+        /**
+         * Spawner for "Dummy": a static box over its LDtk bounds. Add a `sprite` String field to the 
+         *   entity in LDtk (and optionally `animation`, `layer`, `flipX`, `anchor`) to draw it.
+         * @requires/@ensures/@invariant as above; the sprite is optional per instance.
+         */
+        m_entities.Register("Dummy", [&assets](EntityWorld& w, const LdtkEntity& ent, SDL_FPoint pos) {
             const entt::entity e = w.Create(pos);
             w.Registry().emplace<Collider>(
                 e, Collider{{-ent.pivot.x * ent.size.x, -ent.pivot.y * ent.size.y,
                              ent.size.x, ent.size.y}});
+            AttachSpriteFromFields(w.Registry(), e, assets, ent);
             return e;
         });
 
@@ -65,7 +95,14 @@ public:
         return true;
     }
 
-    /** @brief One fixed tick: snapshot, move the player with tile collision, animate, reap. Esc toggles the overlay @requires Game::Update. @ensures entity state advanced by dt; camera eased toward the player. @invariant m_level unchanged. */
+    /**
+     * @brief One fixed tick: snapshot, move the player with tile collision, animate, reap.
+     * @param[in]     dt Tick length in seconds (1 / tickRate).
+     * @param[in,out] in Input snapshot for this tick.
+     * @requires Game::Update's.
+     * @ensures  entity state advanced by dt; camera eased toward the player.
+     * @invariant m_level unchanged.
+     */
     void Update(double dt, engine::Input& in) override {
         using namespace engine;
 
@@ -85,11 +122,16 @@ public:
 
         UpdateAnimators(reg, dt);
         ReapDead(reg);
-
-        if (in.Pressed(Action::Pause)) m_showCollision = !m_showCollision;
     }
 
-    /** @brief Draws background tiles, sprites, foreground tiles, then debug overlays. @requires Game::Render. @ensures presents exactly once. @invariant game state unchanged. */
+    /**
+     * @brief Draws background tiles, sprites, foreground tiles, then debug overlays.
+     * @param[in] r     Renderer targeting App's logical-resolution texture.
+     * @param[in] alpha Fraction of a tick elapsed, in [0, 1].
+     * @requires Game::Render's.
+     * @ensures  the whole logical frame is drawn; nothing is presented (App presents).
+     * @invariant game state unchanged.
+     */
     void Render(SDL_Renderer* r, double alpha) override {
         using namespace engine;
         const entt::registry& reg = m_entities.Registry();
@@ -111,6 +153,21 @@ public:
         }
     }
 
+    /**
+     * @brief Game panel (overlay toggles) plus the entity inspector.
+     * @requires Game::OnDebugUI's.
+     * @ensures  only ImGui calls and m_showCollision are touched.
+     * @invariant simulation state unchanged except through the inspector's deliberate edits.
+     */
+    void OnDebugUI() override {
+        ImGui::SetNextWindowPos(ImVec2(8.0f, 170.0f), ImGuiCond_FirstUseEver);
+        if (ImGui::Begin("Bagel Game")) {
+            ImGui::Checkbox("Show collision overlay", &m_showCollision);
+        }
+        ImGui::End();
+        m_inspector.Draw(m_entities);
+    }
+
 private:
     const engine::LdtkWorld* m_world = nullptr;
     const engine::LdtkLevel* m_level = nullptr;
@@ -118,10 +175,17 @@ private:
     engine::SpriteRenderer   m_sprites;
     engine::LevelRenderer    m_levelRenderer;
     engine::Camera m_camera{480, 270}; //= matches the logical resolution
+    engine::EntityInspector m_inspector;
     bool m_showCollision = true;
 };
 
-/** @brief Program entry. @requires none. @ensures returns App::Run's result (0 on clean quit, 1 on startup failure). @invariant none. */
+/**
+ * @brief Program entry.
+ * @return App::Run's result: 0 on a clean quit, 1 on startup failure.
+ * @requires none.
+ * @ensures  the window and SDL are fully shut down before returning.
+ * @invariant none.
+ */
 int main(int, char**) {
     engine::App app({.title = "Bagel Game"});
     TestGame game;

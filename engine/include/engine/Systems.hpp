@@ -20,42 +20,51 @@ namespace engine {
      */
 
     /**
-     * @brief Moves an entity by `delta` with tile collision
-     * @requires map satisfies Tilemap's invariant; c satisfies Collider's invariant; delta finite;
-     *           t.pos has magnitude < 4096 (so the position round trip stays far below the 1e-3 px
-     *           collision tolerance); the entity does not start embedded in solid tiles.
-     * @ensures  t.pos is updated so the world box equals MoveAndCollide's result for that delta; t.prev
-     *           is NOT touched (call SnapshotTransforms once per tick before moving). Returns which
-     *           sides were hit, exactly as MoveAndCollide defines them.
-     * @invariant map unchanged; c unchanged.
+     * @brief Moves an entity by `delta` with tile collision.
+     * @param[in]     map         Collision grid.
+     * @param[in,out] t           Entity transform; only pos changes.
+     * @param[in]     c           Entity collider (relative to the anchor).
+     * @param[in]     delta       Pixels to move this call (x then y). Finite.
+     * @param[in]     dropThrough Ignore one-way tiles.
+     * @return which sides were hit, exactly as MoveAndCollide defines them.
+     * @requires map valid; c satisfies its invariant; delta finite; |t.pos| < 4096 (so the position round trip
+     *           stays far below the 1e-3 px tolerance); the entity does not start embedded in solid tiles.
+     * @ensures  t.pos is updated so the world box equals MoveAndCollide's result; t.prev is NOT touched.
+     * @invariant map and c unchanged.
+     * @see      SnapshotTransforms
      */
     MoveResult MoveEntity(const Tilemap& map, Transform& t, const Collider& c, SDL_FPoint delta,
                           bool dropThrough = false);
     
     /**
      * @brief Records each entity's current position for interpolation.
+     * @param[in,out] reg Registry to update.
      * @requires called exactly once per fixed tick, before anything moves entities this tick.
      * @ensures  every Transform has prev == pos.
      * @invariant only Transform::prev is written.
+     * @complexity O(entities with Transform).
      */
     void SnapshotTransforms(entt::registry& reg);
 
     /**
      * @brief Advances animators and pushes their current frame into the entity's Sprite.
-     * @requires dt >= 0 and finite; each Animator satisfies its invariant (its Animation is still alive).
-     * @ensures  for every entity with both Animator and Sprite: the animator advanced by dt and
-     *           sprite.frame == animator.Frame() (-1 if nothing is playing). Entities with only one of
-     *           the two are untouched.
+     * @param[in,out] reg Registry to update.
+     * @param[in]     dt  Tick length in seconds; >= 0 and finite.
+     * @requires dt >= 0 and finite; each Animator's Animation is still alive.
+     * @ensures  entities with both Animator and Sprite: animator advanced by dt and sprite.frame ==
+     *           animator.Frame() (-1 if nothing is playing). Entities with only one are untouched.
      * @invariant only Animator state and Sprite::frame are written.
+     * @complexity O(animated entities).
      */
     void UpdateAnimators(entt::registry& reg, double dt);
 
     /**
      * @brief Destroys every entity tagged Dead.
+     * @param[in,out] reg Registry to update.
      * @requires not called while iterating a view over `reg`.
-     * @ensures  no entity carries Dead afterwards; entities without the tag are untouched; handles to
-     *           destroyed entities are invalid.
-     * @invariant none beyond the above.
+     * @ensures  no entity carries Dead afterwards; handles to destroyed entities are invalid.
+     * @invariant untagged entities are untouched.
+     * @complexity O(entities tagged Dead).
      */
     void ReapDead(entt::registry& reg);
 
@@ -69,16 +78,18 @@ namespace engine {
     class SpriteRenderer {
     public:
         /**
-         * @brief Draws every visible, in-view sprite.
-         * @requires renderer is the one the sprites' atlases were loaded with; camera is the view's
-         *           top-left in level pixels (typically Camera::Interpolated); viewW, viewH >= 0;
-         *           0 <= alpha <= 1; every Sprite satisfies its invariant; `reg` is not modified
-         *           during the call.
-         * @ensures  Sprites with a null atlas, frame -1, an out-of-range frame, or visible == false are
-         *           skipped, as are sprites wholly outside the view. The rest are drawn in order of
-         *           (layer, interpolated anchor y, entity id), each at its interpolated anchor + origin.
-         *           No component is modified.
+         * @brief Draws all visible, in-view Sprites in layer order with interpolation.
+         * @param[in] reg      Registry to read; not modified.
+         * @param[in] renderer Renderer the sprites' atlases were loaded with.
+         * @param[in] camera   View top-left in level pixels (typically Camera::Interpolated).
+         * @param[in] viewW,viewH View size in pixels; >= 0.
+         * @param[in] alpha    Fraction of a tick elapsed, in [0, 1].
+         * @requires every Sprite satisfies its invariant; `reg` is not modified during the call.
+         * @ensures  sprites with a null atlas, frame -1, an out-of-range frame, or visible == false are skipped, as
+         *           are sprites wholly outside the view; the rest are drawn in order of (layer, interpolated anchor
+         *           y, entity id) at their interpolated anchor + origin. No component is modified.
          * @invariant `reg` unchanged (const).
+         * @complexity O(n log n) in the number of visible sprites.
          */
         void Draw(const entt::registry& reg, SDL_Renderer* renderer, SDL_FPoint camera,
                   float viewW, float viewH, double alpha);
@@ -97,11 +108,15 @@ namespace engine {
 
     /**
      * @brief Debug overlay: draws every Collider as a translucent box with an outline.
-     * @requires renderer is live; camera is the view's top-left in level pixels; 0 <= alpha <= 1.
-     * @ensures  every entity with Transform and Collider is drawn at its interpolated position; the
-     *           blend mode is left as NONE (not restored to its previous value) and the draw color is
-     *           unspecified. No component is modified.
+     * @param[in] reg      Registry to read.
+     * @param[in] renderer Live renderer.
+     * @param[in] camera   View top-left in level pixels.
+     * @param[in] alpha    Fraction of a tick elapsed, in [0, 1].
+     * @requires renderer is live.
+     * @ensures  every entity with Transform and Collider is drawn at its interpolated position; the blend mode
+     *           is left as NONE (not restored) and the draw color is unspecified.
      * @invariant `reg` unchanged (const).
+     * @complexity O(colliders).
      */
     void DrawColliders(const entt::registry& reg, SDL_Renderer* renderer, SDL_FPoint camera, double alpha);
 } //= namespace engine
