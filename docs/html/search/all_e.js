@@ -1,15 +1,14 @@
 var searchData=
 [
-  ['pause_0',['Pause',['../namespaceengine.html#a392720619febef8c7ed8124121cab076a105b296a83f9c105355403f3332af50f',1,'engine']]],
-  ['paused_1',['paused',['../structengine_1_1_debug_state.html#a6ccfd1f120c88991e12c9ff9a51022a9',1,'engine::DebugState']]],
-  ['pendingsteps_2',['pendingSteps',['../structengine_1_1_debug_state.html#ad4642faa3871edc6c0de93a19eaa41ce',1,'engine::DebugState']]],
-  ['pivot_3',['pivot',['../structengine_1_1_slice_key.html#a6f212b76c3c386a213929c2f074d09e8',1,'engine::SliceKey::pivot'],['../structengine_1_1_ldtk_entity.html#a1184319c2e573c1f2c8bdcdcbd2ae1b0',1,'engine::LdtkEntity::pivot']]],
-  ['platformer_20about_20bagel_4',['a platformer about bagel.',['../index.html#autotoc_md1',1,'']]],
-  ['play_5',['Play',['../classengine_1_1_animator.html#a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a',1,'engine::Animator']]],
-  ['playanimation_6',['PlayAnimation',['../namespaceengine.html#a73edcff36cb9e5780dc960051f5c643a',1,'engine']]],
-  ['pos_7',['pos',['../structengine_1_1_transform.html#aa19757cd89932d96a99414ffaba0c75e',1,'engine::Transform::pos'],['../structengine_1_1_ldtk_entity.html#ac9bf9ea294d3984a150f83a62d793b71',1,'engine::LdtkEntity::pos'],['../structengine_1_1_ldtk_tile.html#a5bd76419d78fbfbc4f2d750d7287bdd3',1,'engine::LdtkTile::pos']]],
-  ['prepare_8',['Prepare',['../classengine_1_1_level_renderer.html#a4e46614aa0aaa573630c156e59688496',1,'engine::LevelRenderer']]],
-  ['pressed_9',['Pressed',['../classengine_1_1_input.html#a8e7883f68f25d08d16930e53cc74804f',1,'engine::Input']]],
-  ['prev_10',['prev',['../structengine_1_1_transform.html#a0f6c748ffc03cb90641e2b72a65de252',1,'engine::Transform']]],
-  ['processevent_11',['ProcessEvent',['../classengine_1_1_debug_u_i.html#a1db55108c4065bf126f18844f34f3ae7',1,'engine::DebugUI']]]
+  ['ondebugui_0',['OnDebugUI',['../classengine_1_1_game.html#a6a8c09d3788e4de7f187e7c403db0d8b',1,'engine::Game::OnDebugUI()'],['../class_test_game.html#a1031e9ed4998efa1bc57ed17ca72d7c5',1,'TestGame::OnDebugUI()']]],
+  ['onevent_1',['OnEvent',['../classengine_1_1_game.html#a72bf2a33183af4d3a0a22999bc47b1f9',1,'engine::Game::OnEvent()'],['../classengine_1_1_input.html#ae2d98bcf0f1123780fb74bc475c2c004',1,'engine::Input::OnEvent()']]],
+  ['oneway_2',['OneWay',['../namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62a8d892b915adb5e7c957f4425253ee1d6',1,'engine']]],
+  ['onewayvalue_3',['oneWayValue',['../structengine_1_1_ldtk_options.html#a59e93df67d84be722770bb74b209e755',1,'engine::LdtkOptions']]],
+  ['oninit_4',['OnInit',['../classengine_1_1_game.html#a723f26a4854c61e65bb163089afa54cc',1,'engine::Game::OnInit()'],['../class_test_game.html#a9f35b66422e481a84a1abfdbaafd89f1',1,'TestGame::OnInit()']]],
+  ['onshutdown_5',['OnShutdown',['../classengine_1_1_game.html#acbe37826eed26ec9bd2fdf1253040484',1,'engine::Game']]],
+  ['opacity_6',['opacity',['../structengine_1_1_ldtk_tile_layer.html#ab486e2f8a10c31d40cf40257fb2e714e',1,'engine::LdtkTileLayer']]],
+  ['operator_3d_7',['operator=',['../classengine_1_1_asset_manager.html#a0cce4079acc4904b47e63693ebe4f9a1',1,'engine::AssetManager::operator=()'],['../classengine_1_1_debug_u_i.html#a376cfda078d980113082a07bae2d3a7b',1,'engine::DebugUI::operator=()'],['../classengine_1_1_entity_world.html#afd88e0a188c30836c05b8e3488e1ba86',1,'engine::EntityWorld::operator=()'],['../classengine_1_1_input.html#a879fcbc85fb36efdc2468fbefda6ef77',1,'engine::Input::operator=()'],['../classengine_1_1_texture.html#a1e6a61facc2adce6ce2c454e8122c2e9',1,'engine::Texture::operator=(const Texture &amp;)=delete'],['../classengine_1_1_texture.html#a4c7cd6ef725a813982760c4bef396090',1,'engine::Texture::operator=(Texture &amp;&amp;rhs) noexcept']]],
+  ['origin_8',['origin',['../structengine_1_1_sprite.html#a83814ed44cefbc9dac1423e1c4aa58af',1,'engine::Sprite']]],
+  ['overlapssolid_9',['OverlapsSolid',['../namespaceengine.html#ac1c3d53b202e23ced92117e7662a4a11',1,'engine']]],
+  ['overview_10',['Bagel Game Overview',['../index.html',1,'']]]
 ];

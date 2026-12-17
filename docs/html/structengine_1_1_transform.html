@@ -168,9 +168,10 @@ Public Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>prev + (pos - prev) * alpha, in level pixels. @requires 0 &lt;= alpha &lt;= 1. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>prev + (pos - prev) * alpha, in level pixels. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>0 &lt;= alpha &lt;= 1. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -201,10 +202,12 @@ Public Attributes</h2></td></tr>
 <p>Jumps to p without interpolating across the move (spawns, room entry, respawn). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>New anchor position in level pixels; finite, magnitude &lt; 4096. @requires p finite, magnitude &lt; 4096. @ensures pos == prev == p. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>New anchor position in level pixels; finite, magnitude &lt; 4096. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>p finite, magnitude &lt; 4096. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>pos == prev == p. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I2. </dd></dl>
 
 </div>

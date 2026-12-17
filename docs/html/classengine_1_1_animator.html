@@ -159,9 +159,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Has a one-shot finished? </p>
-<dl class="section return"><dt>Returns</dt><dd>true iff an animation is selected, is non-looping, and its full duration has elapsed; always false for looping animations or when nothing is playing. @requires I2. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true iff an animation is selected, is non-looping, and its full duration has elapsed; always false for looping animations or when nothing is playing. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>I2. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -190,8 +191,11 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Current atlas frame index. </p>
-<dl class="section return"><dt>Returns</dt><dd>-1 if nothing is playing. Looping: the frame at (time mod totalDuration). Non-looping: the frame at time, holding the last frame once time &gt;= totalDuration. @requires I2. @ensures the result is -1 or a valid frame of the animation's atlas. </dd></dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). @complexity O(frames in the animation). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>-1 if nothing is playing. Looping: the frame at (time mod totalDuration). Non-looping: the frame at time, holding the last frame once time &gt;= totalDuration. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>I2. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>the result is -1 or a valid frame of the animation's atlas. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
+<dl class="section user"><dt>Complexity: O(frames in the animation).</dt><dd></dd></dl>
 
 </div>
 </div>
@@ -232,10 +236,12 @@ Public Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">anim</td><td><a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a> to play, or nullptr to stop. Borrowed: not owned, must satisfy the class's pointer-lifetime invariant. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">loop</td><td>Wrap around at the end (true) or hold the last frame (false). Applied only when a new animation starts. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">restart</td><td>Force a restart even if <span class="tt">anim</span> is already current. @requires anim is null or satisfies I2. @ensures if anim differs from the current one or restart is true: it becomes current, <span class="tt">loop</span> is stored, and time resets to 0; otherwise nothing changes (including <span class="tt">loop</span>), so it is safe to call every tick. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">restart</td><td>Force a restart even if <span class="tt">anim</span> is already current. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>anim is null or satisfies I2. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>if anim differs from the current one or restart is true: it becomes current, <span class="tt">loop</span> is stored, and time resets to 0; otherwise nothing changes (including <span class="tt">loop</span>), so it is safe to call every tick. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
 
 </div>
@@ -266,10 +272,12 @@ Public Member Functions</h2></td></tr>
 <p>Advances time. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td>Seconds to advance; &gt;= 0 and finite (a tick length). @requires dt &gt;= 0 and finite. @ensures elapsed time grows by dt; the selected animation is unchanged. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td>Seconds to advance; &gt;= 0 and finite (a tick length). </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>dt &gt;= 0 and finite. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>elapsed time grows by dt; the selected animation is unchanged. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
 
 </div>

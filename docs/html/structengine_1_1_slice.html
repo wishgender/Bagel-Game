@@ -163,10 +163,12 @@ Public Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the key with the greatest key.frame &lt;= frame, or nullptr if there is none. The pointer stays valid until this <a class="el" href="structengine_1_1_slice.html" title="A named region over time (hitbox, hurtbox, ...).">Slice</a> is modified or destroyed. @requires keys are sorted ascending by frame. @ensures see </dd>
-<dd>
-. </dd></dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). @complexity O(keys.size()). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the key with the greatest key.frame &lt;= frame, or nullptr if there is none. The pointer stays valid until this <a class="el" href="structengine_1_1_slice.html" title="A named region over time (hitbox, hurtbox, ...).">Slice</a> is modified or destroyed. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>keys are sorted ascending by frame. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
+<dl class="section user"><dt>Complexity: O(keys.size()).</dt><dd></dd></dl>
 
 </div>
 </div>

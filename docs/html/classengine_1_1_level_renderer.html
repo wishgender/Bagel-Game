@@ -127,11 +127,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac4b7d9a6b325875744e6a92fd6a1542f" id="r_ac4b7d9a6b325875744e6a92fd6a1542f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac4b7d9a6b325875744e6a92fd6a1542f">Draw</a> (SDL_Renderer *renderer, const <a class="el" href="structengine_1_1_ldtk_level.html">LdtkLevel</a> &amp;level, SDL_FPoint camera, float viewW, float viewH, <a class="el" href="namespaceengine.html#adf5ad16ee66f6a04e3f041be597c50fe">LayerPass</a> pass=<a class="el" href="namespaceengine.html#adf5ad16ee66f6a04e3f041be597c50feab1c94ca2fbc3e78fc30069c8d0f01680">LayerPass::All</a>) const</td></tr>
 <tr class="memdesc:ac4b7d9a6b325875744e6a92fd6a1542f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws a level's tile layers, bottom to top.  <br /></td></tr>
 <tr class="memitem:ad3d9e4540d1395097f662bf10725ac80" id="r_ad3d9e4540d1395097f662bf10725ac80"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad3d9e4540d1395097f662bf10725ac80">Reset</a> ()</td></tr>
-<tr class="memdesc:ad3d9e4540d1395097f662bf10725ac80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forgets all borrowed textures (does not destroy them). @requires none. @ensures no pointers held; idempotent.  <br /></td></tr>
+<tr class="memdesc:ad3d9e4540d1395097f662bf10725ac80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forgets all borrowed textures (does not destroy them).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Draws the tile layers of LdtkLevels using tileset textures borrowed from an <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a>. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) Every stored <a class="el" href="classengine_1_1_texture.html" title="Move-only RAII owner of one SDL_Texture.">Texture</a> pointer is non-null, was obtained from an <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> via Prepare, and is keyed by the tileset path of the layer that needs it. (I2) The pointers stay valid only while the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> keeps those textures: call <a class="el" href="#ad3d9e4540d1395097f662bf10725ac80" title="Forgets all borrowed textures (does not destroy them). @requires none. @ensures no pointers held; ide...">Reset()</a> before UnloadTexture/Clear touches them. (I3) Draw never loads and never fails: layers whose tileset was not prepared are skipped. Main thread only. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>(I1) Every stored <a class="el" href="classengine_1_1_texture.html" title="Move-only RAII owner of one SDL_Texture.">Texture</a> pointer is non-null, was obtained from an <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> via Prepare, and is keyed by the tileset path of the layer that needs it. (I2) The pointers stay valid only while the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> keeps those textures: call <a class="el" href="#ad3d9e4540d1395097f662bf10725ac80" title="Forgets all borrowed textures (does not destroy them).">Reset()</a> before UnloadTexture/Clear touches them. (I3) Draw never loads and never fails: layers whose tileset was not prepared are skipped. Main thread only. </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="ac4b7d9a6b325875744e6a92fd6a1542f" name="ac4b7d9a6b325875744e6a92fd6a1542f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac4b7d9a6b325875744e6a92fd6a1542f">&#9670;&#160;</a></span>Draw()</h2>
@@ -179,11 +179,14 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">level</td><td>Level to draw. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">camera</td><td>View top-left in level pixels (typically <a class="el" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks.">Camera::Interpolated</a>). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">viewW,viewH</td><td>View size in pixels; &gt;= 0. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">pass</td><td>Which layers to draw: Background (below entities), Foreground (above), or All. @requires renderer is the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a>'s; I2 holds. @ensures every tile of each selected layer whose pixel-rounded rect intersects the view is drawn, in layer order then stacking order, with the layer's opacity; positions are rounded so tiles never gap or overlap; each touched tileset's alpha modulation is restored to 255. Never loads, never fails. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pass</td><td>Which layers to draw: Background (below entities), Foreground (above), or All. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>held pointers unchanged (const). @complexity O(tiles in the selected layers). </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>renderer is the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a>'s; I2 holds. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>every tile of each selected layer whose pixel-rounded rect intersects the view is drawn, in layer order then stacking order, with the layer's opacity; positions are rounded so tiles never gap or overlap; each touched tileset's alpha modulation is restored to 255. Never loads, never fails. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>held pointers unchanged (const). </dd></dl>
+<dl class="section user"><dt>Complexity: O(tiles in the selected layers).</dt><dd></dd></dl>
 
 </div>
 </div>
@@ -214,7 +217,9 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if every tile layer's tileset is held on return; false if any failed (logged), in which case Draw skips those layers. @requires <span class="tt">assets</span> is live; level's tileset paths name readable images. @ensures already-held paths are not fetched again; entries from earlier levels are kept. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if every tile layer's tileset is held on return; false if any failed (logged), in which case Draw skips those layers. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">assets</span> is live; level's tileset paths name readable images. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>already-held paths are not fetched again; entries from earlier levels are kept. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>May block on disk I/O the first time a tileset is seen; call during loading. </dd></dl>
 
@@ -243,7 +248,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Forgets all borrowed textures (does not destroy them). @requires none. @ensures no pointers held; idempotent. </p>
+<p>Forgets all borrowed textures (does not destroy them). </p>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>no pointers held; idempotent. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I1 trivially. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Call before <a class="el" href="classengine_1_1_asset_manager.html#ab1f130db04d27585a9de26240c6e51b5" title="Destroys one texture.">AssetManager::UnloadTexture</a> or Clear touches those textures. </dd></dl>
 

@@ -127,7 +127,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9035f89e0630294425f89957fc252583" id="r_a9035f89e0630294425f89957fc252583"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9035f89e0630294425f89957fc252583">LoadGrid</a> (SDL_Renderer *r, const std::string &amp;imagePath, int cellW, int cellH)</td></tr>
 <tr class="memdesc:a9035f89e0630294425f89957fc252583"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slices an image into a uniform grid (tilesets).  <br /></td></tr>
 <tr class="memitem:a6036fb7dd2c7f49252f82a7c79219926" id="r_a6036fb7dd2c7f49252f82a7c79219926"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6036fb7dd2c7f49252f82a7c79219926">Reset</a> ()</td></tr>
-<tr class="memdesc:a6036fb7dd2c7f49252f82a7c79219926"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empties the atlas. @requires the creating renderer is alive if a texture is held. @ensures empty; idempotent; invalidates pointers from FindAnimation/FindSlice.  <br /></td></tr>
+<tr class="memdesc:a6036fb7dd2c7f49252f82a7c79219926"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empties the atlas.  <br /></td></tr>
 <tr class="memitem:a740a43c120ae2fb3383aa113f5db3a49" id="r_a740a43c120ae2fb3383aa113f5db3a49"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49">FrameCount</a> () const</td></tr>
 <tr class="memdesc:a740a43c120ae2fb3383aa113f5db3a49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of frames.  <br /></td></tr>
 <tr class="memitem:add5feab4ebebbd3ff25d4f4de12baf28" id="r_add5feab4ebebbd3ff25d4f4de12baf28"><td class="memItemLeft">SDL_FPoint&#160;</td><td class="memItemRight"><a class="el" href="#add5feab4ebebbd3ff25d4f4de12baf28">FrameSize</a> (int frame) const</td></tr>
@@ -141,7 +141,7 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid). Move-only (owns a <a class="el" href="classengine_1_1_texture.html" title="Move-only RAII owner of one SDL_Texture.">Texture</a>). </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) Empty (no texture, frames, animations, or slices) or fully loaded; a failed Load/LoadGrid leaves it empty. (I2) <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames.">FrameCount()</a> equals the number of frames; frame ids are 0..<a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames.">FrameCount()</a>-1. (I3) Every <a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a> has &gt;= 1 frame, valid indices, and totalDuration &gt; 0. (I4) <a class="el" href="structengine_1_1_slice.html" title="A named region over time (hitbox, hurtbox, ...).">Slice</a> keys are sorted by frame. (I5) The creating renderer outlives the atlas's texture; call <a class="el" href="#a6036fb7dd2c7f49252f82a7c79219926" title="Empties the atlas. @requires the creating renderer is alive if a texture is held. @ensures empty; ide...">Reset()</a> first. (I6) Pointers from FindAnimation/FindSlice are invalidated by Load, LoadGrid, Reset, and destruction. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>(I1) Empty (no texture, frames, animations, or slices) or fully loaded; a failed Load/LoadGrid leaves it empty. (I2) <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames.">FrameCount()</a> equals the number of frames; frame ids are 0..<a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames.">FrameCount()</a>-1. (I3) Every <a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a> has &gt;= 1 frame, valid indices, and totalDuration &gt; 0. (I4) <a class="el" href="structengine_1_1_slice.html" title="A named region over time (hitbox, hurtbox, ...).">Slice</a> keys are sorted by frame. (I5) The creating renderer outlives the atlas's texture; call <a class="el" href="#a6036fb7dd2c7f49252f82a7c79219926" title="Empties the atlas.">Reset()</a> first. (I6) Pointers from FindAnimation/FindSlice are invalidated by Load, LoadGrid, Reset, and destruction. </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a8f0a812056ec20b1bba1c83b92615aca" name="a8f0a812056ec20b1bba1c83b92615aca"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8f0a812056ec20b1bba1c83b92615aca">&#9670;&#160;</a></span>Draw()</h2>
@@ -183,10 +183,12 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">r</td><td>The renderer passed to Load/LoadGrid. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">frame</td><td>Frame index. Out-of-range values (including -1) draw nothing. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">x,y</td><td>Render-target pixel position where the top-left of the frame's UNTRIMMED source rect should land. Rounded to whole pixels. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">flipX</td><td>Mirror horizontally within the untrimmed width, so art centered in its frame stays put. @requires r is the loading renderer. @ensures if frame is out of range (or the atlas is empty) nothing is drawn; otherwise the trimmed rect is drawn at the offset that keeps the untrimmed top-left at (round(x), round(y)). No state other than the framebuffer changes. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">flipX</td><td>Mirror horizontally within the untrimmed width, so art centered in its frame stays put. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>r is the loading renderer. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>if frame is out of range (or the atlas is empty) nothing is drawn; otherwise the trimmed rect is drawn at the offset that keeps the untrimmed top-left at (round(x), round(y)). No state other than the framebuffer changes. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -213,8 +215,11 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the animation, or nullptr if there is no such tag. Owned by the atlas; valid until Load/LoadGrid/Reset/destruction. @requires none. @ensures a non-null result satisfies <a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a>'s invariant. </dd></dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). @complexity O(1) average. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the animation, or nullptr if there is no such tag. Owned by the atlas; valid until Load/LoadGrid/Reset/destruction. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>a non-null result satisfies <a class="el" href="structengine_1_1_animation.html" title="A playable frame sequence (an Aseprite tag, direction already expanded).">Animation</a>'s invariant. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
+<dl class="section user"><dt>Complexity: O(1) average.</dt><dd></dd></dl>
 
 </div>
 </div>
@@ -240,8 +245,11 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the slice, or nullptr if absent. Same lifetime rules as FindAnimation. @requires none. @ensures keys of a non-null result are sorted by frame. </dd></dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). @complexity O(1) average. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the slice, or nullptr if absent. Same lifetime rules as FindAnimation. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>keys of a non-null result are sorted by frame. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
+<dl class="section user"><dt>Complexity: O(1) average.</dt><dd></dd></dl>
 
 </div>
 </div>
@@ -269,9 +277,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Number of frames. </p>
-<dl class="section return"><dt>Returns</dt><dd>frame count; 0 iff the atlas is empty. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>frame count; 0 iff the atlas is empty. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -306,9 +315,10 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the frame's source size in pixels (width, height). @requires 0 &lt;= frame &lt; <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames.">FrameCount()</a>. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the frame's source size in pixels (width, height). </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>0 &lt;= frame &lt; <a class="el" href="#a740a43c120ae2fb3383aa113f5db3a49" title="Number of frames.">FrameCount()</a>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -340,9 +350,12 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the JSON parsed, the texture loaded, and at least one frame exists. On false the atlas is empty and the cause is logged. @requires r is live; jsonPath is a readable Aseprite export (export tags to get animations); frame rects lie inside the image (not validated); no <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> or other pointer into the old contents is still in use. @ensures frames are in export order; tags become animations (bad tags are skipped with a log); slices are loaded and sorted by frame. Never throws. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the JSON parsed, the texture loaded, and at least one frame exists. On false the atlas is empty and the cause is logged. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>r is live; jsonPath is a readable Aseprite export (export tags to get animations); frame rects lie inside the image (not validated); no <a class="el" href="classengine_1_1_animator.html" title="Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.">Animator</a> or other pointer into the old contents is still in use. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>frames are in export order; tags become animations (bad tags are skipped with a log); slices are loaded and sorted by frame. Never throws. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I4. </dd></dl>
-<dl class="section note"><dt>Note</dt><dd>Do not reorder or merge frames in the export: tags index into the frame list. @complexity O(frames + tags + slices) plus the PNG decode. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Do not reorder or merge frames in the export: tags index into the frame list. </dd></dl>
+<dl class="section user"><dt>Complexity: O(frames + tags + slices) plus the PNG decode.</dt><dd></dd></dl>
 
 </div>
 </div>
@@ -384,7 +397,9 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the image loaded and holds at least one whole cell; false leaves the atlas empty. @requires r is live; cellW &gt; 0 and cellH &gt; 0; no pointers into old contents in use. @ensures frames are floor(W/cellW) * floor(H/cellH) cells in row-major order (partial edge cells dropped), with no animations or slices. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the image loaded and holds at least one whole cell; false leaves the atlas empty. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>r is live; cellW &gt; 0 and cellH &gt; 0; no pointers into old contents in use. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>frames are floor(W/cellW) * floor(H/cellH) cells in row-major order (partial edge cells dropped), with no animations or slices. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I4. </dd></dl>
 
 </div>
@@ -404,7 +419,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Empties the atlas. @requires the creating renderer is alive if a texture is held. @ensures empty; idempotent; invalidates pointers from FindAnimation/FindSlice. </p>
+<p>Empties the atlas. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>the creating renderer is alive if a texture is held. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>empty; idempotent; invalidates pointers from FindAnimation/FindSlice. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I1. </dd></dl>
 
 </div>

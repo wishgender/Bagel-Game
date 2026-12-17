@@ -171,10 +171,12 @@ Public Member Functions</h2></td></tr>
 <p>Creates a camera with no bounds at (0,0). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">viewW,viewH</td><td>View size in pixels; match <a class="el" href="structengine_1_1_app_config.html#a7c7fab47cfdc84d12afc6a2b9a875810">AppConfig::logicalWidth</a>/Height. Must be &gt; 0. @requires viewW &gt; 0, viewH &gt; 0. @ensures view size stored; position (0,0); no bounds. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">viewW,viewH</td><td>View size in pixels; match <a class="el" href="structengine_1_1_app_config.html#a7c7fab47cfdc84d12afc6a2b9a875810">AppConfig::logicalWidth</a>/Height. Must be &gt; 0. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>viewW &gt; 0, viewH &gt; 0. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>view size stored; position (0,0); no bounds. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I3. </dd></dl>
 
 </div>
@@ -222,10 +224,12 @@ Public Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">tx,ty</td><td>World point to center on, in level pixels. Finite. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td>Tick length in seconds; &gt;= 0. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">speed</td><td>Responsiveness in 1/seconds; &gt;= 0. Each tick closes a fraction 1 - exp(-speed * dt) of the remaining distance (8 reaches ~90% in about 0.29 s). 0 freezes the camera. @requires tx, ty finite; dt &gt;= 0; speed &gt;= 0. @ensures previous := old current; each axis eases toward the centered target (frame-rate independent), then is clamped. dt == 0 or speed == 0 leaves the position unchanged. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">speed</td><td>Responsiveness in 1/seconds; &gt;= 0. Each tick closes a fraction 1 - exp(-speed * dt) of the remaining distance (8 reaches ~90% in about 0.29 s). 0 freezes the camera. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>tx, ty finite; dt &gt;= 0; speed &gt;= 0. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>previous := old current; each axis eases toward the centered target (frame-rate independent), then is clamped. dt == 0 or speed == 0 leaves the position unchanged. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I2. </dd></dl>
 
 </div>
@@ -260,7 +264,9 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>camera top-left in level pixels. Deliberately NOT rounded: <a class="el" href="classengine_1_1_atlas.html#a8f0a812056ec20b1bba1c83b92615aca" title="Draws one frame.">Atlas::Draw</a> rounds (world - camera), which keeps sprites and tiles locked together. @requires 0 &lt;= alpha &lt;= 1. @ensures returns previous + (current - previous) * alpha. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>camera top-left in level pixels. Deliberately NOT rounded: <a class="el" href="classengine_1_1_atlas.html#a8f0a812056ec20b1bba1c83b92615aca" title="Draws one frame.">Atlas::Draw</a> rounds (world - camera), which keeps sprites and tiles locked together. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>0 &lt;= alpha &lt;= 1. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>returns previous + (current - previous) * alpha. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -291,10 +297,12 @@ Public Member Functions</h2></td></tr>
 <p>Confines the camera to a room. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">bounds</td><td>Room rectangle in level pixels. Both dimensions must be &gt; 0. Axes where the room is smaller than the view are centered on the room. @requires bounds.w &gt; 0 and bounds.h &gt; 0. @ensures bounds stored; current position clamped into them; previous position set equal to it, so no interpolation blends across the change. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bounds</td><td>Room rectangle in level pixels. Both dimensions must be &gt; 0. Axes where the room is smaller than the view are centered on the room. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>bounds.w &gt; 0 and bounds.h &gt; 0. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>bounds stored; current position clamped into them; previous position set equal to it, so no interpolation blends across the change. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I2. </dd></dl>
 
 </div>
@@ -329,10 +337,12 @@ Public Member Functions</h2></td></tr>
 <p>Centers on a target instantly (room entry, spawn). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">tx,ty</td><td>World point to center on, in level pixels. Finite. @requires tx, ty finite. @ensures view centered on (tx, ty), clamped to bounds if set; previous == current, so <a class="el" href="#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks.">Interpolated()</a> returns the position for every alpha. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tx,ty</td><td>World point to center on, in level pixels. Finite. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>tx, ty finite. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>view centered on (tx, ty), clamped to bounds if set; previous == current, so <a class="el" href="#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks.">Interpolated()</a> returns the position for every alpha. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I2. </dd></dl>
 
 </div>
@@ -361,9 +371,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>View height. </p>
-<dl class="section return"><dt>Returns</dt><dd>the height in pixels; &gt; 0 and constant. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the height in pixels; &gt; 0 and constant. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -392,9 +403,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>View width. </p>
-<dl class="section return"><dt>Returns</dt><dd>the width in pixels; &gt; 0 and constant. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the width in pixels; &gt; 0 and constant. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>

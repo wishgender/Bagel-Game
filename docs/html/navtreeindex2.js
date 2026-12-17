@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"structengine_1_1_ldtk_tile_layer.html#a9cedb106fc43d64270ff58436706efdc":[1,0,0,21,3],
+"structengine_1_1_ldtk_tile_layer.html#a9cedb106fc43d64270ff58436706efdc":[2,0,0,21,3],
 "structengine_1_1_ldtk_tile_layer.html#ab29c6d0acffcc91987a0272a69d52375":[1,0,0,21,5],
 "structengine_1_1_ldtk_tile_layer.html#ab29c6d0acffcc91987a0272a69d52375":[2,0,0,21,5],
 "structengine_1_1_ldtk_tile_layer.html#ab486e2f8a10c31d40cf40257fb2e714e":[1,0,0,21,2],
@@ -73,5 +75,11 @@ var NAVTREEINDEX2 =
 "structengine_1_1_transform.html#a776a18ef38c3670ae1dae84fa06a237a":[1,0,0,32,0],
 "structengine_1_1_transform.html#a776a18ef38c3670ae1dae84fa06a237a":[2,0,0,32,0],
 "structengine_1_1_transform.html#aa19757cd89932d96a99414ffaba0c75e":[1,0,0,32,2],
-"structengine_1_1_transform.html#aa19757cd89932d96a99414ffaba0c75e":[2,0,0,32,2]
+"structengine_1_1_transform.html#aa19757cd89932d96a99414ffaba0c75e":[2,0,0,32,2],
+"structengine_1_1_transition.html":[1,0,0,33],
+"structengine_1_1_transition.html":[2,0,0,33],
+"structengine_1_1_transition.html#ac032be53d5fc362a5b3b989a961402b8":[1,0,0,33,1],
+"structengine_1_1_transition.html#ac032be53d5fc362a5b3b989a961402b8":[2,0,0,33,1],
+"structengine_1_1_transition.html#ac9697ebd9dbef735bd00e2d8b7a63054":[1,0,0,33,0],
+"structengine_1_1_transition.html#ac9697ebd9dbef735bd00e2d8b7a63054":[2,0,0,33,0]
 };

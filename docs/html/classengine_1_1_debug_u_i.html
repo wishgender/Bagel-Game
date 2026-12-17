@@ -124,13 +124,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classengine_1_
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a5fc343fb12656189d3c89be5368de805" id="r_a5fc343fb12656189d3c89be5368de805"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5fc343fb12656189d3c89be5368de805">DebugUI</a> ()=default</td></tr>
 <tr class="memitem:a3f973822f796f1d20cb14b56b8a4432a" id="r_a3f973822f796f1d20cb14b56b8a4432a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3f973822f796f1d20cb14b56b8a4432a">~DebugUI</a> ()</td></tr>
-<tr class="memdesc:a3f973822f796f1d20cb14b56b8a4432a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases ImGui. @requires the renderer given to Init is still alive (I5). @ensures !Available().  <br /></td></tr>
+<tr class="memdesc:a3f973822f796f1d20cb14b56b8a4432a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases ImGui.  <br /></td></tr>
 <tr class="memitem:a6d5353e3cda10258fb277d33e49673c3" id="r_a6d5353e3cda10258fb277d33e49673c3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6d5353e3cda10258fb277d33e49673c3">DebugUI</a> (const DebugUI &amp;)=delete</td></tr>
 <tr class="memitem:a376cfda078d980113082a07bae2d3a7b" id="r_a376cfda078d980113082a07bae2d3a7b"><td class="memItemLeft"><a class="el" href="#a5fc343fb12656189d3c89be5368de805">DebugUI</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a376cfda078d980113082a07bae2d3a7b">operator=</a> (const <a class="el" href="#a5fc343fb12656189d3c89be5368de805">DebugUI</a> &amp;)=delete</td></tr>
 <tr class="memitem:aefeeb39ca6982043ff9ab82fd8bccb06" id="r_aefeeb39ca6982043ff9ab82fd8bccb06"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aefeeb39ca6982043ff9ab82fd8bccb06">Init</a> (SDL_Window *window, SDL_Renderer *renderer)</td></tr>
 <tr class="memdesc:aefeeb39ca6982043ff9ab82fd8bccb06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the ImGui context and SDL3 + SDL_Renderer backends.  <br /></td></tr>
 <tr class="memitem:af486ad41f09ed45371e2b08033ca7d8a" id="r_af486ad41f09ed45371e2b08033ca7d8a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af486ad41f09ed45371e2b08033ca7d8a">Shutdown</a> ()</td></tr>
-<tr class="memdesc:af486ad41f09ed45371e2b08033ca7d8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tears ImGui down. @requires the renderer is alive; not inside a frame (I2). @ensures !Available() and <a class="el" href="#a00553d6abe1ad960d3146e4a0f5be561" title="Simulation controls.">State()</a>.visible == false; idempotent.  <br /></td></tr>
+<tr class="memdesc:af486ad41f09ed45371e2b08033ca7d8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tears ImGui down.  <br /></td></tr>
 <tr class="memitem:ab26e85a2f9d67ae49ecdb541ab2e7885" id="r_ab26e85a2f9d67ae49ecdb541ab2e7885"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885">Available</a> () const</td></tr>
 <tr class="memdesc:ab26e85a2f9d67ae49ecdb541ab2e7885"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is the overlay usable?  <br /></td></tr>
 <tr class="memitem:a00553d6abe1ad960d3146e4a0f5be561" id="r_a00553d6abe1ad960d3146e4a0f5be561"><td class="memItemLeft"><a class="el" href="structengine_1_1_debug_state.html">DebugState</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a00553d6abe1ad960d3146e4a0f5be561">State</a> ()</td></tr>
@@ -142,7 +142,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a085f57b784038d4c8e59ce2ada7e1b0c" id="r_a085f57b784038d4c8e59ce2ada7e1b0c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a085f57b784038d4c8e59ce2ada7e1b0c">RecordFrame</a> (double frameMs, int ticks)</td></tr>
 <tr class="memdesc:a085f57b784038d4c8e59ce2ada7e1b0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs one rendered frame for the stats panel.  <br /></td></tr>
 <tr class="memitem:af1e73547383796d6055c9dd349eb2148" id="r_af1e73547383796d6055c9dd349eb2148"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af1e73547383796d6055c9dd349eb2148">BeginFrame</a> ()</td></tr>
-<tr class="memdesc:af1e73547383796d6055c9dd349eb2148"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts an ImGui frame. @requires <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>; the previous frame was closed with EndFrame (I2). @ensures ImGui:: calls are valid until EndFrame.  <br /></td></tr>
+<tr class="memdesc:af1e73547383796d6055c9dd349eb2148"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts an ImGui frame.  <br /></td></tr>
 <tr class="memitem:a9a2b5904dad24d6b38098822638cd081" id="r_a9a2b5904dad24d6b38098822638cd081"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9a2b5904dad24d6b38098822638cd081">DrawPanels</a> (const <a class="el" href="classengine_1_1_asset_manager.html">AssetManager</a> &amp;assets)</td></tr>
 <tr class="memdesc:a9a2b5904dad24d6b38098822638cd081"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws the built-in "Engine" window (time controls, frame stats, asset counts).  <br /></td></tr>
 <tr class="memitem:afc02dd49581c81f7b9cfb0ff2634a14f" id="r_afc02dd49581c81f7b9cfb0ff2634a14f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afc02dd49581c81f7b9cfb0ff2634a14f">EndFrame</a> (SDL_Renderer *renderer)</td></tr>
@@ -200,7 +200,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Releases ImGui. @requires the renderer given to Init is still alive (I5). @ensures !Available(). </p>
+<p>Releases ImGui. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>the renderer given to Init is still alive (I5). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>!Available(). </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>n/a (object ceases to exist). </dd></dl>
 
 </div>
@@ -255,9 +257,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Is the overlay usable? </p>
-<dl class="section return"><dt>Returns</dt><dd>true iff ImGui is initialized. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true iff ImGui is initialized. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -277,7 +280,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Starts an ImGui frame. @requires <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>; the previous frame was closed with EndFrame (I2). @ensures ImGui:: calls are valid until EndFrame. </p>
+<p>Starts an ImGui frame. </p>
+<dl class="section pre"><dt>Precondition</dt><dd><a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>; the previous frame was closed with EndFrame (I2). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>ImGui:: calls are valid until EndFrame. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes the open-frame half of I2. </dd></dl>
 
 </div>
@@ -300,10 +305,12 @@ Public Member Functions</h2></td></tr>
 <p>Draws the built-in "Engine" window (time controls, frame stats, asset counts). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">assets</td><td>Asset cache whose counts are shown; not modified. @requires inside a frame (after BeginFrame); <span class="tt">assets</span> is live. @ensures widgets may modify <a class="el" href="#a00553d6abe1ad960d3146e4a0f5be561" title="Simulation controls.">State()</a>.paused, pendingSteps, and timeScale within their invariants. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">assets</td><td>Asset cache whose counts are shown; not modified. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>inside a frame (after BeginFrame); <span class="tt">assets</span> is live. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>widgets may modify <a class="el" href="#a00553d6abe1ad960d3146e4a0f5be561" title="Simulation controls.">State()</a>.paused, pendingSteps, and timeScale within their invariants. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I3. </dd></dl>
 
 </div>
@@ -326,10 +333,12 @@ Public Member Functions</h2></td></tr>
 <p>Renders and closes the frame. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">renderer</td><td>The renderer given to Init, currently drawing to the window. @requires a frame is open; no render target and no logical presentation active. @ensures ImGui's draw data is drawn over the current contents; no frame is open afterwards. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">renderer</td><td>The renderer given to Init, currently drawing to the window. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>a frame is open; no render target and no logical presentation active. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>ImGui's draw data is drawn over the current contents; no frame is open afterwards. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes the closed-frame half of I2. </dd></dl>
 
 </div>
@@ -361,7 +370,9 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if ready (then <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>); false leaves nothing initialized, and the pause/step/time-scale hotkeys still work. @requires not called inside a frame. @ensures writes no imgui.ini; idempotent once <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if ready (then <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>); false leaves nothing initialized, and the pause/step/time-scale hotkeys still work. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>not called inside a frame. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>writes no imgui.ini; idempotent once <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I1 and I3. </dd></dl>
 
 </div>
@@ -409,10 +420,12 @@ Public Member Functions</h2></td></tr>
 <p>Handles hotkeys and forwards the event to ImGui. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">e</td><td>Any SDL event. @requires none. @ensures F1 toggles visibility (only if <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>; key repeat ignored); F2 toggles pause and clears pending steps (repeat ignored); F3 while paused adds one step, capped at kMaxPendingSteps (repeat allowed). The event reaches ImGui only while visible. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">e</td><td>Any SDL event. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>F1 toggles visibility (only if <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>; key repeat ignored); F2 toggles pause and clears pending steps (repeat ignored); F3 while paused adds one step, capped at kMaxPendingSteps (repeat allowed). The event reaches ImGui only while visible. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I3. </dd></dl>
 
 </div>
@@ -440,10 +453,12 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">frameMs</td><td>Real, unscaled, unclamped wall time of the frame in milliseconds; &gt;= 0. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">ticks</td><td>Fixed ticks run this frame; &gt;= 0. @requires frameMs &gt;= 0; ticks &gt;= 0. @ensures the sample is appended (the oldest dropped when full); ticks is remembered as "last frame". </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ticks</td><td>Fixed ticks run this frame; &gt;= 0. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>frameMs &gt;= 0; ticks &gt;= 0. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>the sample is appended (the oldest dropped when full); ticks is remembered as "last frame". </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I4. </dd></dl>
 
 </div>
@@ -470,9 +485,10 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true only while the overlay is visible and ImGui wants the device: key-down and text events when it wants the keyboard; mouse motion, buttons, and wheel when it wants the mouse. Key-up and all other events return false so keys cannot stick. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true only while the overlay is visible and ImGui wants the device: key-down and text events when it wants the keyboard; mouse motion, buttons, and wheel when it wants the mouse. Key-up and all other events return false so keys cannot stick. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -492,7 +508,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Tears ImGui down. @requires the renderer is alive; not inside a frame (I2). @ensures !Available() and <a class="el" href="#a00553d6abe1ad960d3146e4a0f5be561" title="Simulation controls.">State()</a>.visible == false; idempotent. </p>
+<p>Tears ImGui down. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>the renderer is alive; not inside a frame (I2). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>!Available() and <a class="el" href="#a00553d6abe1ad960d3146e4a0f5be561" title="Simulation controls.">State()</a>.visible == false; idempotent. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I3. </dd></dl>
 
 </div>
@@ -521,9 +539,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Simulation controls. </p>
-<dl class="section return"><dt>Returns</dt><dd>reference valid for this object's lifetime. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>reference valid for this object's lifetime. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>callers must keep <a class="el" href="structengine_1_1_debug_state.html" title="Simulation controls shared between the debug UI and App&#39;s main loop.">DebugState</a>'s invariant. </dd></dl>
 
 </div>

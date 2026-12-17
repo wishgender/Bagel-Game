@@ -175,11 +175,14 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">renderer</td><td>Renderer the sprites' atlases were loaded with. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">camera</td><td>View top-left in level pixels (typically <a class="el" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks.">Camera::Interpolated</a>). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">viewW,viewH</td><td>View size in pixels; &gt;= 0. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">alpha</td><td>Fraction of a tick elapsed, in [0, 1]. @requires every <a class="el" href="structengine_1_1_sprite.html" title="Draws one atlas frame relative to the entity&#39;s anchor.">Sprite</a> satisfies its invariant; <span class="tt">reg</span> is not modified during the call. @ensures sprites with a null atlas, frame -1, an out-of-range frame, or visible == false are skipped, as are sprites wholly outside the view; the rest are drawn in order of (layer, interpolated anchor y, entity id) at their interpolated anchor + origin. No component is modified. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">alpha</td><td>Fraction of a tick elapsed, in [0, 1]. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section invariant"><dt>Invariant</dt><dd><span class="tt">reg</span> unchanged (const). @complexity O(n log n) in the number of visible sprites. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>every <a class="el" href="structengine_1_1_sprite.html" title="Draws one atlas frame relative to the entity&#39;s anchor.">Sprite</a> satisfies its invariant; <span class="tt">reg</span> is not modified during the call. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>sprites with a null atlas, frame -1, an out-of-range frame, or visible == false are skipped, as are sprites wholly outside the view; the rest are drawn in order of (layer, interpolated anchor y, entity id) at their interpolated anchor + origin. No component is modified. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><span class="tt">reg</span> unchanged (const). </dd></dl>
+<dl class="section user"><dt>Complexity: O(n log n) in the number of visible sprites.</dt><dd></dd></dl>
 
 </div>
 </div>

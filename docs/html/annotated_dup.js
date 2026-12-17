@@ -33,7 +33,8 @@ var annotated_dup =
       [ "SpriteRenderer", "classengine_1_1_sprite_renderer.html", "classengine_1_1_sprite_renderer" ],
       [ "Texture", "classengine_1_1_texture.html", "classengine_1_1_texture" ],
       [ "Tilemap", "classengine_1_1_tilemap.html", "classengine_1_1_tilemap" ],
-      [ "Transform", "structengine_1_1_transform.html", "structengine_1_1_transform" ]
+      [ "Transform", "structengine_1_1_transform.html", "structengine_1_1_transform" ],
+      [ "Transition", "structengine_1_1_transition.html", "structengine_1_1_transition" ]
     ] ],
     [ "TestGame", "class_test_game.html", "class_test_game" ]
 ];

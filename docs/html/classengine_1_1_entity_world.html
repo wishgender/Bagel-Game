@@ -143,7 +143,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:acd4bf373034868e57dc7761cbceea766" id="r_acd4bf373034868e57dc7761cbceea766"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#acd4bf373034868e57dc7761cbceea766">DespawnLevel</a> (const std::string &amp;levelId)</td></tr>
 <tr class="memdesc:acd4bf373034868e57dc7761cbceea766"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys every entity spawned from a level.  <br /></td></tr>
 <tr class="memitem:adc9d574d90814db71edbc96bec960b21" id="r_adc9d574d90814db71edbc96bec960b21"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adc9d574d90814db71edbc96bec960b21">Clear</a> ()</td></tr>
-<tr class="memdesc:adc9d574d90814db71edbc96bec960b21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys all entities. Spawners stay registered. @requires not called while iterating a view. @ensures the registry holds no entities; every entity handle and component pointer is invalid.  <br /></td></tr>
+<tr class="memdesc:adc9d574d90814db71edbc96bec960b21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys all entities. Spawners stay registered.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Owns the entity registry and the LDtk spawner table. </p>
@@ -170,7 +170,9 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the new entity, or entt::null to skip it. @requires (caller) <span class="tt">pos</span> is the pivot position plus the offset. @ensures (implementer) must not call Register, SpawnLevel, DespawnLevel, or Clear on the world. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the new entity, or entt::null to skip it. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>(caller) <span class="tt">pos</span> is the pivot position plus the offset. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>(implementer) must not call Register, SpawnLevel, DespawnLevel, or Clear on the world. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>none. </dd></dl>
 
 </div>
@@ -242,7 +244,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Destroys all entities. Spawners stay registered. @requires not called while iterating a view. @ensures the registry holds no entities; every entity handle and component pointer is invalid. </p>
+<p>Destroys all entities. Spawners stay registered. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>not called while iterating a view. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>the registry holds no entities; every entity handle and component pointer is invalid. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I3. </dd></dl>
 
 </div>
@@ -269,9 +273,10 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the new, valid entity with <a class="el" href="structengine_1_1_transform.html" title="Where an entity is, plus last tick&#39;s position for render interpolation. pos is the entity&#39;s ANCHOR in...">Transform</a>{pos, pos}. @requires pos finite with magnitude &lt; 4096. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the new, valid entity with <a class="el" href="structengine_1_1_transform.html" title="Where an entity is, plus last tick&#39;s position for render interpolation. pos is the entity&#39;s ANCHOR in...">Transform</a>{pos, pos}. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>pos finite with magnitude &lt; 4096. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
 
 </div>
@@ -298,8 +303,11 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>how many entities were destroyed. @requires not called from a spawner or while iterating a view over <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a>. @ensures entities without an <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a> are untouched. </dd></dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. @complexity O(entities with LdtkSource). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>how many entities were destroyed. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>not called from a spawner or while iterating a view over <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>entities without an <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a> are untouched. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
+<dl class="section user"><dt>Complexity: O(entities with LdtkSource).</dt><dd></dd></dl>
 
 </div>
 </div>
@@ -351,10 +359,12 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">typeId</td><td>LDtk entity identifier, case-sensitive. Non-empty. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">fn</td><td>Spawner; replaces any earlier one for that type. @requires typeId non-empty; fn callable. @ensures SpawnLevel uses fn for that type. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">fn</td><td>Spawner; replaces any earlier one for that type. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>typeId non-empty; fn callable. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>SpawnLevel uses fn for that type. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes I3. </dd></dl>
 
 </div>
@@ -383,9 +393,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Raw registry access for game-specific components and views. </p>
-<dl class="section return"><dt>Returns</dt><dd>reference valid for this world's lifetime. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>reference valid for this world's lifetime. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>callers keep I1 for entities they create. </dd></dl>
 
 </div>
@@ -414,9 +425,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Read-only registry access. </p>
-<dl class="section return"><dt>Returns</dt><dd>as <a class="el" href="#acad35dcfc5ab241aa7c801732efa7b12" title="Raw registry access for game-specific components and views.">Registry()</a>. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>as <a class="el" href="#acad35dcfc5ab241aa7c801732efa7b12" title="Raw registry access for game-specific components and views.">Registry()</a>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -448,8 +460,11 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the number of entities spawned. @requires level satisfies <a class="el" href="structengine_1_1_ldtk_level.html" title="One level of an LDtk world.">LdtkLevel</a>'s invariant; offset finite; spawners already registered. @ensures for each instance in file order whose type has a spawner, the spawner is called with (pivot + offset); every valid entity it returns gets an <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a>. Unregistered types are logged and skipped. </dd></dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. @complexity O(instances) plus the spawners' own cost. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the number of entities spawned. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>level satisfies <a class="el" href="structengine_1_1_ldtk_level.html" title="One level of an LDtk world.">LdtkLevel</a>'s invariant; offset finite; spawners already registered. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>for each instance in file order whose type has a spawner, the spawner is called with (pivot + offset); every valid entity it returns gets an <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a>. Unregistered types are logged and skipped. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
+<dl class="section user"><dt>Complexity: O(instances) plus the spawners' own cost.</dt><dd></dd></dl>
 
 </div>
 </div>

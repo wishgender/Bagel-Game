@@ -33,6 +33,7 @@ var namespaceengine =
     [ "Texture", "classengine_1_1_texture.html", "classengine_1_1_texture" ],
     [ "Tilemap", "classengine_1_1_tilemap.html", "classengine_1_1_tilemap" ],
     [ "Transform", "structengine_1_1_transform.html", "structengine_1_1_transform" ],
+    [ "Transition", "structengine_1_1_transition.html", "structengine_1_1_transition" ],
     [ "Action", "namespaceengine.html#a392720619febef8c7ed8124121cab076", [
       [ "Left", "namespaceengine.html#a392720619febef8c7ed8124121cab076a945d5e233cf7d6240f6b783b36a374ff", null ],
       [ "Right", "namespaceengine.html#a392720619febef8c7ed8124121cab076a92b09c7c48c520c3c55e497875da437c", null ],

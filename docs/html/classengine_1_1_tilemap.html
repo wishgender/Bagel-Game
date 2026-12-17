@@ -171,9 +171,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Column count. </p>
-<dl class="section return"><dt>Returns</dt><dd>&gt;= 0. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>&gt;= 0. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -212,11 +213,14 @@ Public Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">renderer</td><td>Live renderer. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">camera</td><td>View top-left in level pixels (typically <a class="el" href="classengine_1_1_camera.html#a8fcc87a91af1e0c863a5fc508da86434" title="Render-time camera top-left, blended between ticks.">Camera::Interpolated</a>). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">viewW,viewH</td><td>View size in pixels; &gt;= 0. @requires renderer is live; viewW, viewH &gt;= 0. @ensures draws only cells overlapping the view; leaves the blend mode as NONE (not restored to its previous value) and the draw color unspecified. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">viewW,viewH</td><td>View size in pixels; &gt;= 0. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>map unchanged (const). @complexity O(visible cells). </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>renderer is live; viewW, viewH &gt;= 0. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>draws only cells overlapping the view; leaves the blend mode as NONE (not restored to its previous value) and the draw color unspecified. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>map unchanged (const). </dd></dl>
+<dl class="section user"><dt>Complexity: O(visible cells).</dt><dd></dd></dl>
 
 </div>
 </div>
@@ -246,9 +250,10 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the stored tile if in range, otherwise the outside tile. Never fails. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the stored tile if in range, otherwise the outside tile. Never fails. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -277,9 +282,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Map height. </p>
-<dl class="section return"><dt>Returns</dt><dd>pixels; == <a class="el" href="#a572e3c0430d8967d042fa2d7657f3f39" title="Row count.">Rows()</a> * <a class="el" href="#a25f222708f1e857c80b20d1e311fbf74" title="Tile edge.">TileSize()</a>. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>pixels; == <a class="el" href="#a572e3c0430d8967d042fa2d7657f3f39" title="Row count.">Rows()</a> * <a class="el" href="#a25f222708f1e857c80b20d1e311fbf74" title="Tile edge.">TileSize()</a>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -312,11 +318,14 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">cols,rows</td><td>Grid size in tiles; &gt;= 0. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">tileSize</td><td><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> edge in pixels; &gt; 0. @requires cols &gt;= 0, rows &gt;= 0, tileSize &gt; 0. @ensures dimensions updated; every cell is Empty; the outside tile is unchanged. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tileSize</td><td><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> edge in pixels; &gt; 0. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I3. @complexity O(cols * rows). </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>cols &gt;= 0, rows &gt;= 0, tileSize &gt; 0. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>dimensions updated; every cell is Empty; the outside tile is unchanged. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I3. </dd></dl>
+<dl class="section user"><dt>Complexity: O(cols * rows).</dt><dd></dd></dl>
 
 </div>
 </div>
@@ -344,9 +353,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Row count. </p>
-<dl class="section return"><dt>Returns</dt><dd>&gt;= 0. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>&gt;= 0. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -379,10 +389,12 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">col,row</td><td>Cell coordinates; out-of-range writes are ignored. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>New tile value. @requires none. @ensures in range: the cell holds t; out of range: no effect. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>New tile value. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>in range: the cell holds t; out of range: no effect. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
 
 </div>
@@ -413,10 +425,12 @@ Public Member Functions</h2></td></tr>
 <p>Sets what lies beyond the edges. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> returned for every out-of-range read (Solid by default). @requires none. @ensures later out-of-range reads return t. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> returned for every out-of-range read (Solid by default). </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>later out-of-range reads return t. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I1-I3. </dd></dl>
 
 </div>
@@ -445,9 +459,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p><a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a> edge. </p>
-<dl class="section return"><dt>Returns</dt><dd>pixels, &gt; 0. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>pixels, &gt; 0. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -476,9 +491,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Map width. </p>
-<dl class="section return"><dt>Returns</dt><dd>pixels; == <a class="el" href="#aa063cda20bba0ed651c3db0745129987" title="Column count.">Cols()</a> * <a class="el" href="#a25f222708f1e857c80b20d1e311fbf74" title="Tile edge.">TileSize()</a>. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>pixels; == <a class="el" href="#aa063cda20bba0ed651c3db0745129987" title="Column count.">Cols()</a> * <a class="el" href="#a25f222708f1e857c80b20d1e311fbf74" title="Tile edge.">TileSize()</a>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>

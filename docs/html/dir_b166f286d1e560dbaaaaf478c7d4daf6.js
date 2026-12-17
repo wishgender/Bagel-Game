@@ -13,6 +13,7 @@ var dir_b166f286d1e560dbaaaaf478c7d4daf6 =
     [ "Input.hpp", "_input_8hpp.html", "_input_8hpp" ],
     [ "Ldtk.hpp", "_ldtk_8hpp.html", "_ldtk_8hpp" ],
     [ "LevelRenderer.hpp", "_level_renderer_8hpp.html", "_level_renderer_8hpp" ],
+    [ "Scene.hpp", "_scene_8hpp.html", "_scene_8hpp" ],
     [ "SpriteAttach.hpp", "_sprite_attach_8hpp.html", "_sprite_attach_8hpp" ],
     [ "Systems.hpp", "_systems_8hpp.html", "_systems_8hpp" ],
     [ "Texture.hpp", "_texture_8hpp.html", "_texture_8hpp" ],

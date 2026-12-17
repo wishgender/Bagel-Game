@@ -155,10 +155,12 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the first level with that id, or nullptr. Valid until the next Load or destruction. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). @complexity O(levels). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the first level with that id, or nullptr. Valid until the next Load or destruction. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
+<dl class="section user"><dt>Complexity: O(levels).</dt><dd></dd></dl>
 
 </div>
 </div>
@@ -186,9 +188,10 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>All loaded levels. </p>
-<dl class="section return"><dt>Returns</dt><dd>reference valid until the next Load or destruction; empty if nothing loaded. @requires none. @ensures see </dd>
-<dd>
-. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>reference valid until the next Load or destruction; empty if nothing loaded. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>none. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserved (const). </dd></dl>
 
 </div>
@@ -220,8 +223,11 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if at least one level with a usable collision layer loaded. On false the world is empty and the cause is logged. @requires ldtkPath names a readable LDtk project; no pointers into the old levels are in use. @ensures on true, <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels.">Levels()</a> holds exactly the loaded levels in file order (others are skipped with a log) and each level's tileLayers lists its visible, tileset-backed layers with at least one tile, bottom-most first. On false, <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels.">Levels()</a> is empty. Never throws. </dd></dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I2. @complexity O(total tiles + entities). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if at least one level with a usable collision layer loaded. On false the world is empty and the cause is logged. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>ldtkPath names a readable LDtk project; no pointers into the old levels are in use. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>on true, <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels.">Levels()</a> holds exactly the loaded levels in file order (others are skipped with a log) and each level's tileLayers lists its visible, tileset-backed layers with at least one tile, bottom-most first. On false, <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels.">Levels()</a> is empty. Never throws. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>establishes I1-I2. </dd></dl>
+<dl class="section user"><dt>Complexity: O(total tiles + entities).</dt><dd></dd></dl>
 
 </div>
 </div>

@@ -35,5 +35,6 @@ var hierarchy =
     [ "engine::AssetManager::Stats", "structengine_1_1_asset_manager_1_1_stats.html", null ],
     [ "engine::Texture", "classengine_1_1_texture.html", null ],
     [ "engine::Tilemap", "classengine_1_1_tilemap.html", null ],
-    [ "engine::Transform", "structengine_1_1_transform.html", null ]
+    [ "engine::Transform", "structengine_1_1_transform.html", null ],
+    [ "engine::Transition", "structengine_1_1_transition.html", null ]
 ];

@@ -26,11 +26,11 @@ The following are what I want to implement before working on player movement and
   * ~~A transform with previous and current position (for interpolation)~~
   * ~~sprite plus animator~~
   * ~~collider~~
-* Debug tooling - Dear ImGui overlay
-  * collision box visualization
-  * frame-time display
-  * pause/frame-step
-    * frame step will be very helpful for tuning jumps
+* ~~Debug tooling - Dear ImGui overlay~~
+  * ~~collision box visualization~~
+  * ~~frame-time display~~
+  * ~~pause/frame-step~~
+    * ~~frame step will be very helpful for tuning jumps~~
 * Scene/state stack
   * Title
   * gameplay

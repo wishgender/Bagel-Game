@@ -64,7 +64,7 @@ public:
             reg.emplace<Collider>(e, Collider{{0.0f, 0.0f, 16.0f, 16.0f}});
             reg.emplace<Player>(e);
 
-            AttachSprite(reg, e, assets.GetAtlas("player-small/small-bagel.json"),
+            AttachSprite(reg, e, assets.GetAtlas("player-small/bagel.json"),
                         {.anchor = SpriteAnchor::TopLeft, .animation = "idle", .layer = 10});
             return e;
         });
