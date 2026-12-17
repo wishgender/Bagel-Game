@@ -47,7 +47,7 @@ public:
      * @brief Raw registry access for game-specific components and views. 
      * @return reference valid for this world's lifetime.
      * @requires none. 
-     * @ensures see @return. 
+     * @ensures see return. 
      * @invariant callers keep I1 for entities they create. 
      */
     entt::registry& Registry() { return m_registry; }
@@ -55,7 +55,7 @@ public:
      * @brief Read-only registry access. 
      * @return as Registry(). 
      * @requires none. 
-     * @ensures see @return. 
+     * @ensures see return. 
      * @invariant preserved (const). 
      */
     const entt::registry& Registry() const { return m_registry; }
@@ -65,7 +65,7 @@ public:
      * @param[in] pos Anchor position in level pixels; finite, magnitude < 4096.
      * @return the new, valid entity with Transform{pos, pos}.
      * @requires pos finite with magnitude < 4096.
-     * @ensures  see @return.
+     * @ensures  see return.
      * @invariant preserves I1-I3.
      */
     entt::entity Create(SDL_FPoint pos);

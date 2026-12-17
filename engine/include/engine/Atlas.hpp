@@ -63,7 +63,7 @@ struct Slice {
      * @return the key with the greatest key.frame <= frame, or nullptr if there is none. The pointer stays
      *         valid until this Slice is modified or destroyed.
      * @requires keys are sorted ascending by frame.
-     * @ensures  see @return.
+     * @ensures  see return.
      * @invariant preserved (const).
      * @complexity O(keys.size()).
      */
@@ -132,7 +132,7 @@ public:
      */
     void Reset();
 
-    /** @brief Number of frames. @return frame count; 0 iff the atlas is empty. @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief Number of frames. @return frame count; 0 iff the atlas is empty. @requires none. @ensures see return. @invariant preserved (const). */
     int FrameCount() const { return static_cast<int>(m_frames.size()); }
 
     /**
@@ -140,7 +140,7 @@ public:
      * @param[in] frame Frame index; must satisfy 0 <= frame < FrameCount().
      * @return the frame's source size in pixels (width, height).
      * @requires 0 <= frame < FrameCount().
-     * @ensures  see @return.
+     * @ensures  see return.
      * @invariant preserved (const).
      */
     SDL_FPoint FrameSize(int frame) const { return m_frames[frame].sourceSize; }

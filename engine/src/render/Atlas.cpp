@@ -23,7 +23,7 @@ namespace engine
          * @return the rect; all zeros if `o` is not an object; missing keys read as 0.
          * @throws nlohmann::json::type_error if a present key is not a number (caught by Atlas::Load).
          * @requires none.
-         * @ensures  see @return.
+         * @ensures  see return.
          * @invariant pure.
          */
         SDL_FRect ReadRect(const json& o) {

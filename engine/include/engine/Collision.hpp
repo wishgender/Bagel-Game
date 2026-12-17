@@ -18,7 +18,7 @@ struct MoveResult {
     /// the obstacle (zero displacement), so "hitDown every tick" means "standing on something".
     bool hitLeft = false, hitRight = false, hitUp = false, hitDown = false;
 
-    /** @brief Any side hit? @return true <=> any flag is set. @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief Any side hit? @return true <=> any flag is set. @requires none. @ensures see return. @invariant preserved (const). */
     bool Any() const { return hitLeft || hitRight || hitDown || hitUp; }
 };
 
@@ -53,7 +53,7 @@ MoveResult MoveAndCollide(const Tilemap& map, SDL_FRect& box, SDL_FPoint delta, 
  * @return true iff some Solid tile (counting the outside tile beyond the map edges) overlaps the box by
  *         more than ~1e-3 px on both axes. OneWay tiles are ignored.
  * @requires box.w > 0, box.h > 0.
- * @ensures  see @return.
+ * @ensures  see return.
  * @invariant stateless; map unchanged.
  * @complexity O(tiles under the box).
  */
@@ -65,7 +65,7 @@ bool OverlapsSolid(const Tilemap& map, const SDL_FRect& box);
  * @param[in] box AABB in level pixels; not modified.
  * @return true iff moving the box down by 0.1 px would be blocked by a Solid or OneWay tile.
  * @requires box.w > 0, box.h > 0.
- * @ensures  see @return.
+ * @ensures  see return.
  * @invariant stateless; map unchanged.
  * @note     Never considers drop-through; use MoveAndCollide's flag for that.
  */
@@ -78,7 +78,7 @@ bool IsOnFloor(const Tilemap& map, const SDL_FRect& box);
  * @param[in] dir -1 for the left side, +1 for the right.
  * @return true iff moving 0.1 px that way would be blocked by a Solid tile.
  * @requires box.w > 0, box.h > 0; dir is -1 or +1.
- * @ensures  see @return.
+ * @ensures  see return.
  * @invariant stateless; map unchanged.
  */
 bool IsTouchingWall(const Tilemap& map, const SDL_FRect& box, int dir);

@@ -570,8 +570,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true iff moving the box down by 0.1 px would be blocked by a Solid or OneWay tile. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>box.w &gt; 0, box.h &gt; 0. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see return. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>stateless; map unchanged. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Never considers drop-through; use MoveAndCollide's flag for that. </dd></dl>
 
@@ -612,8 +611,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true iff moving 0.1 px that way would be blocked by a Solid tile. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>box.w &gt; 0, box.h &gt; 0; dir is -1 or +1. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see return. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>stateless; map unchanged. </dd></dl>
 
 </div>
@@ -748,8 +746,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true iff some Solid tile (counting the outside tile beyond the map edges) overlaps the box by more than ~1e-3 px on both axes. OneWay tiles are ignored. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>box.w &gt; 0, box.h &gt; 0. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see return. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>stateless; map unchanged. </dd></dl>
 <dl class="section user"><dt>Complexity: O(tiles under the box).</dt><dd></dd></dl>
 
@@ -972,8 +969,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>{t.pos + c.local offset, c.local size}, in level pixels. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>t and c satisfy their invariants. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>see </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>see return. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>pure. </dd></dl>
 
 </div>

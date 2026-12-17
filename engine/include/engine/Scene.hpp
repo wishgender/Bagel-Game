@@ -31,7 +31,7 @@ struct Transition {
      * @brief No fade: the change happens at the end of the current tick.
      * @return a transition with both halves 0.
      * @requires none.
-     * @ensures see @return.
+     * @ensures see return.
      * @invariant pure.
      */
     static Transition None() { return {}; }
@@ -41,7 +41,7 @@ struct Transition {
      * @param[in] seconds Length of **EACH** half (out, then in); >= 0. Default 0.25s.
      * @return {seconds, seconds}. 
      * @requires seconds >= 0 and finite.
-     * @ensures. see @return. The full effect lasts 2 * seconds.
+     * @ensures. see return. The full effect lasts 2 * seconds.
      * @invariant pure.
      */
     static Transition Fade(float seconds = 0.25f) { return {seconds, seconds}; }

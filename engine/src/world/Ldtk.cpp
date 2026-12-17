@@ -41,7 +41,7 @@ bool ReadJson(const std::filesystem::path& path, json& out) {
  * @return the pair, or fallback.
  * @throws nlohmann::json::type_error if the first two elements are not numbers (caught by Load).
  * @requires none.
- * @ensures  see @return.
+ * @ensures  see return.
  * @invariant pure.
  */
 SDL_FPoint ReadPair(const json& obj, const char* key, SDL_FPoint fallback = {}) {
@@ -66,7 +66,7 @@ using TilesetDefs = std::unordered_map<int, TilesetDef>; //= keyed by tileset ui
  *         omitted); paths are lexically normalized with forward slashes. Empty if defs are missing.
  * @throws nlohmann::json::exception on schema violations (caught by LdtkWorld::Load).
  * @requires `project` is an LDtk project document.
- * @ensures  see @return.
+ * @ensures  see return.
  * @invariant pure.
  */
 TilesetDefs ReadTilesetDefs(const json& project, const std::filesystem::path& baseDir) {

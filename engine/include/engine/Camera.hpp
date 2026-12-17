@@ -94,10 +94,10 @@ public:
                 m_prev.y + (m_pos.y - m_prev.y) * a};
     }
 
-    /** @brief View width. @return the width in pixels; > 0 and constant. @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief View width. @return the width in pixels; > 0 and constant. @requires none. @ensures see return. @invariant preserved (const). */
     float ViewW() const { return m_viewW; }
     
-    /** @brief View height. @return the height in pixels; > 0 and constant. @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief View height. @return the height in pixels; > 0 and constant. @requires none. @ensures see return. @invariant preserved (const). */
     float ViewH() const { return m_viewH; }
 
 private:

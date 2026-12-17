@@ -35,7 +35,7 @@ const nlohmann::json* Field(const LdtkEntity& ent, const char* name) {
  * @param[out] out Receives the anchor on success; untouched on failure.
  * @return true if `name` was recognized.
  * @requires none.
- * @ensures see @return.
+ * @ensures see return.
  * @invariant pure.
  */
 bool ParseAnchor(const std::string& name, SpriteAnchor& out) {

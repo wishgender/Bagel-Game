@@ -34,7 +34,7 @@ struct Transform {
      * @param[in] alpha Fraction of a tick elapsed, in [0, 1].
      * @return prev + (pos - prev) * alpha, in level pixels.
      * @requires 0 <= alpha <= 1.
-     * @ensures  see @return.
+     * @ensures  see return.
      * @invariant preserved (const).
      */
     SDL_FPoint Interpolated(float alpha) const {
@@ -114,7 +114,7 @@ struct Dead {};
  * @param[in] c Entity collider.
  * @return {t.pos + c.local offset, c.local size}, in level pixels.
  * @requires t and c satisfy their invariants.
- * @ensures  see @return.
+ * @ensures  see return.
  * @invariant pure.
  */
 inline SDL_FRect WorldBox(const Transform& t, const Collider& c) {

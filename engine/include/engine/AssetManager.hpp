@@ -152,7 +152,7 @@ public:
      * @brief Cache sizes, for debug overlays. 
      * @return counts of cached textures, atlases, and worlds.
      * @requires none. 
-     * @ensures see @return. 
+     * @ensures see return. 
      * @invariant preserved (const). 
      */
     Stats GetStats() const;

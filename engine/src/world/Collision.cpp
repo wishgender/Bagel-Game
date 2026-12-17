@@ -20,7 +20,7 @@ constexpr float kProbe = 0.1f;  //= distance used by the Is* probes
  * @param[in] ts Tile size in pixels; > 0.
  * @return the largest integer <= v / ts.
  * @requires ts > 0; v finite; |v / ts| < INT_MAX.
- * @ensures  see @return.
+ * @ensures  see return.
  * @invariant pure.
  */
 int FloorDiv(float v, float ts) { return static_cast<int>(std::floor(v / ts)); }
@@ -31,7 +31,7 @@ int FloorDiv(float v, float ts) { return static_cast<int>(std::floor(v / ts)); }
  * @param[in] ts Tile size; > 0.
  * @return the smallest integer >= v / ts. 
  * @requires ts > 0; v finite; |v / ts| < INT_MAX. 
- * @ensures see @return. 
+ * @ensures see return. 
  * @invariant pure. 
  */
 int CeilDiv(float v, float ts)  { return static_cast<int>(std::ceil(v / ts)); }

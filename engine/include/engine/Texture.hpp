@@ -92,13 +92,13 @@ public:
      */
     SDL_Texture* Get() const { return m_tex; }
     
-    /** @brief Pixel width. @return > 0 <=> Valid(), else 0. @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief Pixel width. @return > 0 <=> Valid(), else 0. @requires none. @ensures see return. @invariant preserved (const). */
     int Width() const { return m_w; }
 
-    /** @brief Pixel height. @return > 0 <=> Valid(), else 0. @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief Pixel height. @return > 0 <=> Valid(), else 0. @requires none. @ensures see return. @invariant preserved (const). */
     int Height() const { return m_h; }
 
-    /** @brief Holds a texture? @return true <=> a texture is owned. @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief Holds a texture? @return true <=> a texture is owned. @requires none. @ensures see return. @invariant preserved (const). */
     bool Valid() const { return m_tex != nullptr; }
 
     private:

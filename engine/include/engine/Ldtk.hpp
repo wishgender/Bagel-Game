@@ -37,7 +37,7 @@ struct LdtkEntity {
      * @brief Top-left bounds in level pixels.
      * @return {pos - pivot * size, size}.
      * @requires none.
-     * @ensures  see @return.
+     * @ensures  see return.
      * @invariant preserved (const).
      */
     SDL_FRect Bounds() const {
@@ -147,7 +147,7 @@ public:
      * @param[in] id Level identifier (case-sensitive).
      * @return the first level with that id, or nullptr. Valid until the next Load or destruction.
      * @requires none.
-     * @ensures  see @return.
+     * @ensures  see return.
      * @invariant preserved (const).
      * @complexity O(levels).
      */
@@ -157,7 +157,7 @@ public:
      * @brief All loaded levels.
      * @return reference valid until the next Load or destruction; empty if nothing loaded.
      * @requires none.
-     * @ensures see @return.
+     * @ensures see return.
      * @invariant preserved (const). 
      */
     const std::vector<LdtkLevel>& Levels() const { return m_levels; }

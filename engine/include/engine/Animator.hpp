@@ -79,7 +79,7 @@ class Animator {
      * @return true iff an animation is selected, is non-looping, and its full duration has elapsed; always
      *         false for looping animations or when nothing is playing.
      * @requires I2.
-     * @ensures  see @return.
+     * @ensures  see return.
      * @invariant preserved (const).
      */
     bool Finished() const {

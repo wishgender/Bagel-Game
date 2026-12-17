@@ -85,7 +85,7 @@ public:
      * @brief Is the overlay usable? 
      * @return true iff ImGui is initialized. 
      * @requires none. 
-     * @ensures see @return. 
+     * @ensures see return. 
      * @invariant preserved (const). 
      */
     bool Available() const { return m_available; }
@@ -94,7 +94,7 @@ public:
      * @brief Simulation controls. 
      * @return reference valid for this object's lifetime. 
      * @requires none.
-     * @ensures see @return. 
+     * @ensures see return. 
      * @invariant callers must keep DebugState's invariant. 
      */
     DebugState& State() { return m_state; }
@@ -117,7 +117,7 @@ public:
      *         it wants the keyboard; mouse motion, buttons, and wheel when it wants the mouse. Key-up and all
      *         other events return false so keys cannot stick.
      * @requires none.
-     * @ensures  see @return.
+     * @ensures  see return.
      * @invariant preserved (const).
      */
     bool ShouldBlock(const SDL_Event& e) const;

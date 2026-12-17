@@ -114,7 +114,7 @@ public:
      * @param[in] a Action to query; must not be Action::Count.
      * @return true if held, or if a press was latched this tick (so sub-tick taps still read as down).
      * @requires a != Action::Count.
-     * @ensures  see @return.
+     * @ensures  see return.
      * @invariant preserved (const).
      */
     bool Down(Action a) const { return m_down[Idx(a)]; }

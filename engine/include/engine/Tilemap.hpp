@@ -41,7 +41,7 @@ public:
      * @param[in] col,row Cell coordinates; any value is accepted.
      * @return the stored tile if in range, otherwise the outside tile. Never fails.
      * @requires none.
-     * @ensures  see @return.
+     * @ensures  see return.
      * @invariant preserved (const).
      */
     Tile Get(int col, int row) const;
@@ -65,15 +65,15 @@ public:
      */
     void SetOutside(Tile t) { m_outside = t; }
 
-    /** @brief Column count. @return >= 0. @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief Column count. @return >= 0. @requires none. @ensures see return. @invariant preserved (const). */
     int   Cols()     const { return m_cols; }
-    /** @brief Row count. @return >= 0. @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief Row count. @return >= 0. @requires none. @ensures see return. @invariant preserved (const). */
     int   Rows()     const { return m_rows; }
-    /** @brief Tile edge. @return pixels, > 0. @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief Tile edge. @return pixels, > 0. @requires none. @ensures see return. @invariant preserved (const). */
     int   TileSize() const { return m_tileSize; }
-    /** @brief Map width. @return pixels; == Cols() * TileSize(). @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief Map width. @return pixels; == Cols() * TileSize(). @requires none. @ensures see return. @invariant preserved (const). */
     float WidthPx()  const { return static_cast<float>(m_cols * m_tileSize); }
-    /** @brief Map height. @return pixels; == Rows() * TileSize(). @requires none. @ensures see @return. @invariant preserved (const). */
+    /** @brief Map height. @return pixels; == Rows() * TileSize(). @requires none. @ensures see return. @invariant preserved (const). */
     float HeightPx() const { return static_cast<float>(m_rows * m_tileSize); }
 
     /**
