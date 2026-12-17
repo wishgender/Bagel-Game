@@ -61,10 +61,10 @@ public:
         m_entities.Register("PlayerStart", [&assets](EntityWorld& w, const LdtkEntity&, SDL_FPoint pos) {
             const entt::entity e = w.Create(pos);
             auto& reg = w.Registry();
-            reg.emplace<Collider>(e, Collider{{0.0f, 0.0f, 64.0f, 64.0f}});
+            reg.emplace<Collider>(e, Collider{{0.0f, 0.0f, 16.0f, 16.0f}});
             reg.emplace<Player>(e);
 
-            AttachSprite(reg, e, assets.GetAtlas("player/bagel.json"),
+            AttachSprite(reg, e, assets.GetAtlas("player-small/small-bagel.json"),
                         {.anchor = SpriteAnchor::TopLeft, .animation = "idle", .layer = 10});
             return e;
         });
