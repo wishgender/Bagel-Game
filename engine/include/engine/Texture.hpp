@@ -13,11 +13,12 @@ namespace engine {
 /**
  * @brief Move-only RAII owner of one SDL_Texture.
  *
- * @invariant (I1) Valid() <=> the texture handle is non-null.
- *            (I2) Valid() implies Width() > 0 and Height() > 0; otherwise both are 0.
- *            (I3) This object is the sole owner of the handle.
- *            (I4) The creating SDL_Renderer outlives every Valid() Texture; Reset() or the
- *                 destructor must run before that renderer is destroyed.
+ * @invariant 
+ * - **(I1)** Valid() <=> the texture handle is non-null.
+ * - **(I2)** Valid() implies Width() > 0 and Height() > 0; otherwise both are 0.
+ * - **(I3)** This object is the sole owner of the handle.
+ * - **(I4)** The creating SDL_Renderer outlives every Valid() Texture; Reset() or the
+ *      destructor must run before that renderer is destroyed.
  */
 class Texture {
 public:
@@ -26,7 +27,7 @@ public:
 
     /**
      * @brief Releases the texture. 
-     * @requires if Valid(), the creating renderer is still alive (I4). 
+     * @requires if Valid(), the creating renderer is still alive **(I4)**. 
      * @ensures texture destroyed. 
      * @invariant n/a (object ceases to exist). 
      */

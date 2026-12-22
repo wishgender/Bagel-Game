@@ -3,7 +3,7 @@ var searchData=
   ['camera_0',['Camera',['../classengine_1_1_camera.html',1,'engine::Camera'],['../classengine_1_1_camera.html#a321f7fcb3c2b8bff2a8c0fd66d0f2d51',1,'engine::Camera::Camera()']]],
   ['camera_2ehpp_1',['Camera.hpp',['../_camera_8hpp.html',1,'']]],
   ['center_2',['Center',['../namespaceengine.html#af81c0ac0197ba451579e43e81f1bb90fa4f1f6016fc9f3f2353c0cc7c67b292bd',1,'engine']]],
-  ['clear_3',['Clear',['../classengine_1_1_asset_manager.html#a403d2c974ebc33ac85149f33495f8b2b',1,'engine::AssetManager::Clear()'],['../classengine_1_1_entity_world.html#adc9d574d90814db71edbc96bec960b21',1,'engine::EntityWorld::Clear()']]],
+  ['clear_3',['Clear',['../classengine_1_1_asset_manager.html#a403d2c974ebc33ac85149f33495f8b2b',1,'engine::AssetManager::Clear()'],['../classengine_1_1_entity_world.html#adc9d574d90814db71edbc96bec960b21',1,'engine::EntityWorld::Clear()'],['../classengine_1_1_scene_stack.html#a312969d78f8fd67d33863a8598d01252',1,'engine::SceneStack::Clear()']]],
   ['clearbindings_4',['ClearBindings',['../classengine_1_1_input.html#a7336f7fa4bbcd2dc93443827294f77b9',1,'engine::Input']]],
   ['collider_5',['Collider',['../structengine_1_1_collider.html',1,'engine']]],
   ['collision_6',['collision',['../structengine_1_1_ldtk_level.html#a32c21b827cf4c1bb810e0ba3398f7674',1,'engine::LdtkLevel']]],

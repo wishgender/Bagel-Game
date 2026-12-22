@@ -30,16 +30,17 @@ constexpr int kActionCount = static_cast<int>(Action::Count);
  *
  * Per frame: OnEvent for each event; around each fixed update: BeginTick, game queries, EndTick.
  *
- * @invariant (I1) Queries return the snapshot from the most recent BeginTick (all false/0
- *                 before the first), regardless of events received since.
- *            (I2) Pressed(a) implies Down(a); Released(a) implies !Down(a); never both.
- *            (I3) 0 <= Value(a) <= 1; -1 <= Axis(n, p) <= 1.
- *            (I4) Down(a) holds if Value(a) >= 0.5 OR a press was latched since the previous tick,
- *                 so a tap shorter than one tick still reads Down and Pressed for exactly one tick
- *                 (Value may stay 0 for such a tap).
- *            (I5) Every scancode stored in a binding is in (0, SDL_SCANCODE_COUNT).
- *            (I6) The held gamepad is null or open; at most one is held.
- *            Main thread only.
+ * @invariant 
+ * - **(I1)** Queries return the snapshot from the most recent BeginTick (all false/0
+ *      before the first), regardless of events received since.
+ * - **(I2)** Pressed(a) implies Down(a); Released(a) implies !Down(a); never both.
+ * - **(I3)** 0 <= Value(a) <= 1; -1 <= Axis(n, p) <= 1.
+ * - **(I4)** Down(a) holds if Value(a) >= 0.5 OR a press was latched since the previous tick,
+ *      so a tap shorter than one tick still reads Down and Pressed for exactly one tick
+ *      (Value may stay 0 for such a tap).
+ * - **(I5)** Every scancode stored in a binding is in (0, SDL_SCANCODE_COUNT).
+ * - **(I6)** The held gamepad is null or open; at most one is held.
+ * Main thread only.
  */
 class Input {
 public:

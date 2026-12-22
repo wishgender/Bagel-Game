@@ -136,7 +136,11 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Where an entity is, plus last tick's position for render interpolation. <span class="tt"><a class="el" href="#aa19757cd89932d96a99414ffaba0c75e" title="Anchor (feet) in level pixels. Finite, magnitude &lt; 4096.">pos</a></span> is the entity's ANCHOR in level-local pixels: bottom-center ("feet"). Colliders and sprites are placed relative to it. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) pos and prev are finite with magnitude &lt; 4096 px. Above that, float spacing approaches the collision tolerance (1e-3 px); keep entities in level-local coordinates and re-base on room transitions rather than using world coordinates. (I2) prev is the value pos had at the start of the current tick (SnapshotTransforms), or equals pos for a fresh or teleported entity. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><ul>
+<li><b>(I1)</b> pos and prev are finite with magnitude &lt; 4096 px. Above that, float spacing approaches the collision tolerance (1e-3 px); keep entities in level-local coordinates and re-base on room transitions rather than using world coordinates.</li>
+<li><b>(I2)</b> prev is the value pos had at the start of the current tick (SnapshotTransforms), or equals pos for a fresh or teleported entity. </li>
+</ul>
+</dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a776a18ef38c3670ae1dae84fa06a237a" name="a776a18ef38c3670ae1dae84fa06a237a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a776a18ef38c3670ae1dae84fa06a237a">&#9670;&#160;</a></span>Interpolated()</h2>

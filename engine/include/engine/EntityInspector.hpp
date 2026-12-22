@@ -14,9 +14,10 @@ namespace engine {
 /**
  * @brief ImGui panel that lists an EntityWorld's entities and edits the selected one.
  * 
- * @invariant (I1) The selection is entt::null or a handle that may have gone stale; Draw re-validates
- *                 it on every call and never dereferences a stale handle.
- *            (I2) Draws only inside an open ImGui frame (from Game::OnDebugUI).
+ * @invariant 
+ * - **(I1)** The selection is entt::null or a handle that may have gone stale; Draw re-validates
+ *      it on every call and never dereferences a stale handle.
+ * - **(I2)** Draws only inside an open ImGui frame (from Game::OnDebugUI).
  */
 class EntityInspector {
 public:

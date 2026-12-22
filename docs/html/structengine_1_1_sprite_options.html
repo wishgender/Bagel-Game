@@ -137,7 +137,12 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Options for AttachSprite. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) staticFrame is meaningful only when no animation ends up playing. (I2) An empty <span class="tt"><a class="el" href="#af2fbf5f0d2b29c9a625d1742e5f01ff4" title="Aseprite tag to start playing (case-sensitive). Empty = none.">animation</a></span> means "no animation": the sprite shows <span class="tt"><a class="el" href="#afb8832cd8844c068715974532be0f51f" title="Frame shown when no animation plays; 0 &lt;= staticFrame &lt; atlas-&gt;FrameCount().">staticFrame</a></span>. (I3) <span class="tt"><a class="el" href="#aab3773a895b0747e1875cb0705f4010a" title="Draw layer; higher draws on top (see Sprite::layer).">layer</a></span> follows <a class="el" href="structengine_1_1_sprite.html" title="Draws one atlas frame relative to the entity&#39;s anchor.">Sprite</a>'s ordering rule: higher draws on top. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><ul>
+<li><b>(I1)</b> staticFrame is meaningful only when no animation ends up playing.</li>
+<li><b>(I2)</b> An empty <span class="tt"><a class="el" href="#af2fbf5f0d2b29c9a625d1742e5f01ff4" title="Aseprite tag to start playing (case-sensitive). Empty = none.">animation</a></span> means "no animation": the sprite shows <span class="tt"><a class="el" href="#afb8832cd8844c068715974532be0f51f" title="Frame shown when no animation plays; 0 &lt;= staticFrame &lt; atlas-&gt;FrameCount().">staticFrame</a></span>.</li>
+<li><b>(I3)</b> <span class="tt"><a class="el" href="#aab3773a895b0747e1875cb0705f4010a" title="Draw layer; higher draws on top (see Sprite::layer).">layer</a></span> follows <a class="el" href="structengine_1_1_sprite.html" title="Draws one atlas frame relative to the entity&#39;s anchor.">Sprite</a>'s ordering rule: higher draws on top. </li>
+</ul>
+</dd></dl>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a658d45b9d36464c3fb4aa0fb26fe2f7b" name="a658d45b9d36464c3fb4aa0fb26fe2f7b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a658d45b9d36464c3fb4aa0fb26fe2f7b">&#9670;&#160;</a></span>anchor</h2>

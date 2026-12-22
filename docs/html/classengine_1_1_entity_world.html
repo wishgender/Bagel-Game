@@ -147,7 +147,13 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Owns the entity registry and the LDtk spawner table. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) Every entity created through Create or SpawnLevel has a <a class="el" href="structengine_1_1_transform.html" title="Where an entity is, plus last tick&#39;s position for render interpolation. pos is the entity&#39;s ANCHOR in...">Transform</a> whose prev equals pos at creation. Entities a caller adds through <a class="el" href="#acad35dcfc5ab241aa7c801732efa7b12" title="Raw registry access for game-specific components and views.">Registry()</a> directly have no such guarantee, and every system tolerates entities missing a component. (I2) Only SpawnLevel adds <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a>, and it does so for every entity a spawner returns. (I3) At most one spawner per type id. (I4) Not copyable. Main thread only. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><ul>
+<li><b>(I1)</b> Every entity created through Create or SpawnLevel has a <a class="el" href="structengine_1_1_transform.html" title="Where an entity is, plus last tick&#39;s position for render interpolation. pos is the entity&#39;s ANCHOR in...">Transform</a> whose prev equals pos at creation. Entities a caller adds through <a class="el" href="#acad35dcfc5ab241aa7c801732efa7b12" title="Raw registry access for game-specific components and views.">Registry()</a> directly have no such guarantee, and every system tolerates entities missing a component.</li>
+<li><b>(I2)</b> Only SpawnLevel adds <a class="el" href="structengine_1_1_ldtk_source.html" title="Links an entity back to the LDtk instance it was spawned from.">LdtkSource</a>, and it does so for every entity a spawner returns.</li>
+<li><b>(I3)</b> At most one spawner per type id.</li>
+<li><b>(I4)</b> Not copyable. Main thread only. </li>
+</ul>
+</dd></dl>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="ae92d67bc1e38deaa7c5d4ea2f95f91ed" name="ae92d67bc1e38deaa7c5d4ea2f95f91ed"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae92d67bc1e38deaa7c5d4ea2f95f91ed">&#9670;&#160;</a></span>SpawnFn</h2>

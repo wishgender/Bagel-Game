@@ -14,10 +14,11 @@ namespace engine {
 /**
  * @brief 2D camera with smoothed follow, room bounds, and tick interpolation.
  *
- * @invariant (I1) viewW > 0 and viewH > 0 (fixed at construction).
- *            (I2) If bounds are set, both the current and previous positions lie inside them
- *                 (axes where the room is smaller than the view are centered on the room).
- *            (I3) Positions are the camera's top-left in world pixels.
+ * @invariant 
+ * - **(I1)** viewW > 0 and viewH > 0 (fixed at construction).
+ * - **(I2)** If bounds are set, both the current and previous positions lie inside them
+ *      (axes where the room is smaller than the view are centered on the room).
+ * - **(I3)** Positions are the camera's top-left in world pixels.
  */
 class Camera {
 public:

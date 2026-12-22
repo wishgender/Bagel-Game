@@ -40,7 +40,7 @@ var NAVTREE =
       [ "Class Index", "classes.html", null ],
       [ "Class Hierarchy", "hierarchy.html", "hierarchy" ],
       [ "Class Members", "functions.html", [
-        [ "All", "functions.html", null ],
+        [ "All", "functions.html", "functions_dup" ],
         [ "Functions", "functions_func.html", null ],
         [ "Variables", "functions_vars.html", null ],
         [ "Typedefs", "functions_type.html", null ]
@@ -61,7 +61,7 @@ var NAVTREEINDEX =
 [
 "_animator_8hpp.html",
 "classengine_1_1_ldtk_world.html#a610d4a6eb2b1b68445e43b0916b63661",
-"structengine_1_1_ldtk_tile_layer.html#a9cedb106fc43d64270ff58436706efdc"
+"structengine_1_1_animation.html#a38bad6c7fd4d2f3667beeaf9f6cc1a41"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

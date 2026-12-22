@@ -19,14 +19,15 @@ namespace engine {
 /**
  * @brief Loads each asset once, caches it by resolved path, and owns it until unloaded.
  * 
- * @invariant (I1) Every cached object is fully loaded (Texture Valid(), Atlas non-empty, LdtkWorld
- *                 non-empty); failed loads are never cached.
- *            (I2) Each key is a Resolve() result and maps to exactly one object. Object are
- *                 heap-allocated, so a returned pointer stays valid until that entry is unloaded,
- *                 Clear() runs, or the manager is destroyed. Pointers derived from an object
- *                 (Animation*, Slice*, LdtkLevel*) share its lifetime.
- *            (I3) The renderer is non-null and outlives the manager.
- *            (I4) Not copyable or movable (pointers into it are handed out).
+ * @invariant
+ * - **(I1)** Every cached object is fully loaded (Texture Valid(), Atlas non-empty, LdtkWorld
+ *        non-empty); failed loads are never cached.
+ * - **(I2)** Each key is a Resolve() result and maps to exactly one object. Object are
+ *      heap-allocated, so a returned pointer stays valid until that entry is unloaded,
+ *      Clear() runs, or the manager is destroyed. Pointers derived from an object
+ *      (Animation*, Slice*, LdtkLevel*) share its lifetime.
+ * - **(I3)** The renderer is non-null and outlives the manager.
+ * - **(I4)** Not copyable or movable (pointers into it are handed out).
  *            Main thread only.
  */
 class AssetManager {
@@ -44,7 +45,7 @@ public:
 
     /** 
      * @brief Destroys all assets. 
-     * @requires the renderer is alive (I3). 
+     * @requires the renderer is alive **(I3)**. 
      * @ensures every cached object destroyed. 
      * @invariant n/a (object ceases to exist).
     */

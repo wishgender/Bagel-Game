@@ -125,7 +125,7 @@ Inheritance diagram for engine::Game:</div>
  <div class="center">
   <img src="classengine_1_1_game.png" usemap="#engine_3A_3AGame_map" alt=""/>
   <map id="engine_3A_3AGame_map" name="engine_3A_3AGame_map">
-<area href="class_test_game.html" title="Manual test harness: a free-moving player entity in an LDtk level." alt="TestGame" shape="rect" coords="0,56,88,80"/>
+<area href="classengine_1_1_scene_game.html" title="Adapter that lets App drive a SceneStack: a Game whose behavior is &quot;whatever scenes are on the stack&quot;..." alt="engine::SceneGame" shape="rect" coords="0,56,124,80"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -210,7 +210,7 @@ Public Member Functions</h2></td></tr>
 <dl class="section post"><dt>Postcondition</dt><dd>(implementer) issues only ImGui calls and edits debug-only state; changes simulation state only through deliberate debug edits. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>none. </dd></dl>
 
-<p>Reimplemented in <a class="el" href="class_test_game.html#a1031e9ed4998efa1bc57ed17ca72d7c5">TestGame</a>.</p>
+<p>Reimplemented in <a class="el" href="classengine_1_1_scene_game.html#a71a9044b59f5ccc7a28db61f76bb45bd">engine::SceneGame</a>.</p>
 
 </div>
 </div>
@@ -248,6 +248,8 @@ Public Member Functions</h2></td></tr>
 <dl class="section post"><dt>Postcondition</dt><dd>(implementer) retains no pointer into <span class="tt">e</span>. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>none. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Key-down and mouse events are withheld while the debug overlay wants them (see <a class="el" href="classengine_1_1_debug_u_i.html#a3c276096b91b401dadff3ad8a71d17df" title="Should the game and Input NOT see this event?">DebugUI::ShouldBlock</a>). Key-up and all other events always arrive. </dd></dl>
+
+<p>Reimplemented in <a class="el" href="classengine_1_1_scene_game.html#a06767fcf4f8ce2e4bd367e0dc546b94a">engine::SceneGame</a>.</p>
 
 </div>
 </div>
@@ -292,7 +294,7 @@ Public Member Functions</h2></td></tr>
 <dl class="section invariant"><dt>Invariant</dt><dd>none. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Blocking disk I/O is fine here (this is the loading phase). </dd></dl>
 
-<p>Reimplemented in <a class="el" href="class_test_game.html#a9f35b66422e481a84a1abfdbaafd89f1">TestGame</a>.</p>
+<p>Reimplemented in <a class="el" href="classengine_1_1_scene_game.html#ad2ca9c9be1307f42bae843eabc9fc188">engine::SceneGame</a>.</p>
 
 </div>
 </div>
@@ -323,6 +325,8 @@ Public Member Functions</h2></td></tr>
 <dl class="section pre"><dt>Precondition</dt><dd>called exactly once, iff OnInit returned true, before the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> and renderer die. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>(implementer) every raw renderer-bound resource the game created itself is released. Assets from the <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> need no cleanup; <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> frees them afterwards. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>none. </dd></dl>
+
+<p>Reimplemented in <a class="el" href="classengine_1_1_scene_game.html#a9ece932f4de5ddc54c0846cc4e7a8eeb">engine::SceneGame</a>.</p>
 
 </div>
 </div>
@@ -365,7 +369,7 @@ Public Member Functions</h2></td></tr>
 <dl class="section post"><dt>Postcondition</dt><dd>(implementer) draws the whole logical frame, clearing it first. Does NOT call SDL_RenderPresent and does not change the render target, viewport, clip rect, or render scale; <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a> presents. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>must not mutate state that Update owns (interpolate, don't simulate). </dd></dl>
 
-<p>Implemented in <a class="el" href="class_test_game.html#a0802fff37228169f385b7d8ffd26af9d">TestGame</a>.</p>
+<p>Implemented in <a class="el" href="classengine_1_1_scene_game.html#a168c2f292af5bff93c94463ca2968391">engine::SceneGame</a>.</p>
 
 </div>
 </div>
@@ -409,7 +413,7 @@ Public Member Functions</h2></td></tr>
 <dl class="section invariant"><dt>Invariant</dt><dd><span class="tt">input</span> is inside a BeginTick/EndTick pair for the whole call. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>While the debug overlay is paused this runs only for stepped ticks. </dd></dl>
 
-<p>Implemented in <a class="el" href="class_test_game.html#a6373c0515fb67fd34ce454d5feeb7d02">TestGame</a>.</p>
+<p>Implemented in <a class="el" href="classengine_1_1_scene_game.html#a7e4528ac7569d1b2a24e14a4eeb17b7e">engine::SceneGame</a>.</p>
 
 </div>
 </div>

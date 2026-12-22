@@ -13,10 +13,11 @@ namespace engine {
 /**
  * @brief Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.
  *
- * @invariant (I1) time >= 0.
- *            (I2) The Animation pointer is null or points into an Atlas that is neither reloaded,
- *                 reset, nor destroyed while this Animator uses it.
- *            (I3) Frame() == -1 <=> nothing is playing; otherwise it is a valid frame of that Atlas.
+ * @invariant 
+ * - **(I1)** time >= 0.
+ * - **(I2)** The Animation pointer is null or points into an Atlas that is neither reloaded, reset,
+ *        nor destroyed while this Animator uses it.
+ * - **(I3)** Frame() == -1 <=> nothing is playing; otherwise it is a valid frame of that Atlas.
  */
 class Animator {
     public:

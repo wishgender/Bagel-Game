@@ -137,7 +137,13 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Draws one atlas frame relative to the entity's anchor. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) atlas is null or points into an <a class="el" href="classengine_1_1_atlas.html" title="A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid)...">Atlas</a> that is still loaded (an <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> entry not yet unloaded). (I2) frame is -1 or in [0, atlas-&gt;FrameCount()). A sprite with a null atlas or frame -1 draws nothing. (I3) origin is the offset from the anchor to the frame's UNTRIMMED top-left, e.g. {-16, -32} for a 32x32 frame whose feet sit at bottom-center. (I4) layer orders drawing: higher layers draw on top; ties break by anchor y (lower on screen draws on top), then entity id. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><ul>
+<li><b>(I1)</b> atlas is null or points into an <a class="el" href="classengine_1_1_atlas.html" title="A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid)...">Atlas</a> that is still loaded (an <a class="el" href="classengine_1_1_asset_manager.html" title="Loads each asset once, caches it by resolved path, and owns it until unloaded.">AssetManager</a> entry not yet unloaded).</li>
+<li><b>(I2)</b> frame is -1 or in [0, atlas-&gt;FrameCount()). A sprite with a null atlas or frame -1 draws nothing.</li>
+<li><b>(I3)</b> origin is the offset from the anchor to the frame's UNTRIMMED top-left, e.g. {-16, -32} for a 32x32 frame whose feet sit at bottom-center.</li>
+<li><b>(I4)</b> layer orders drawing: higher layers draw on top; ties break by anchor y (lower on screen draws on top), then entity id. </li>
+</ul>
+</dd></dl>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="ae15cb5d2b479e05a28263118c1a33890" name="ae15cb5d2b479e05a28263118c1a33890"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae15cb5d2b479e05a28263118c1a33890">&#9670;&#160;</a></span>atlas</h2>

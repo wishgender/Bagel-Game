@@ -120,9 +120,10 @@ struct LdtkOptions {
 /**
  * @brief The levels of a loaded LDtk project.
  *
- * @invariant (I1) Levels() holds only fully parsed levels (see LdtkLevel's invariant).
- *            (I2) Empty after construction and after any failed Load.
- *            (I3) Pointers from Find()/Levels() are invalidated by Load and destruction.
+ * @invariant 
+ * - **(I1)** Levels() holds only fully parsed levels (see LdtkLevel's invariant).
+ * - **(I2)** Empty after construction and after any failed Load.
+ * - **(I3)** Pointers from Find()/Levels() are invalidated by Load and destruction.
  */
 class LdtkWorld {
 public:

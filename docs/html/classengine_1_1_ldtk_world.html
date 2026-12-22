@@ -131,7 +131,12 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The levels of a loaded LDtk project. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels.">Levels()</a> holds only fully parsed levels (see <a class="el" href="structengine_1_1_ldtk_level.html" title="One level of an LDtk world.">LdtkLevel</a>'s invariant). (I2) Empty after construction and after any failed Load. (I3) Pointers from <a class="el" href="#a610d4a6eb2b1b68445e43b0916b63661" title="Finds a level by identifier.">Find()</a>/Levels() are invalidated by Load and destruction. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><ul>
+<li><b>(I1)</b> <a class="el" href="#ab622d305178a30e069d338d0dd3419fa" title="All loaded levels.">Levels()</a> holds only fully parsed levels (see <a class="el" href="structengine_1_1_ldtk_level.html" title="One level of an LDtk world.">LdtkLevel</a>'s invariant).</li>
+<li><b>(I2)</b> Empty after construction and after any failed Load.</li>
+<li><b>(I3)</b> Pointers from <a class="el" href="#a610d4a6eb2b1b68445e43b0916b63661" title="Finds a level by identifier.">Find()</a>/Levels() are invalidated by Load and destruction. </li>
+</ul>
+</dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a610d4a6eb2b1b68445e43b0916b63661" name="a610d4a6eb2b1b68445e43b0916b63661"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a610d4a6eb2b1b68445e43b0916b63661">&#9670;&#160;</a></span>Find()</h2>

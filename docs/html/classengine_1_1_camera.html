@@ -139,7 +139,12 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>2D camera with smoothed follow, room bounds, and tick interpolation. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) viewW &gt; 0 and viewH &gt; 0 (fixed at construction). (I2) If bounds are set, both the current and previous positions lie inside them (axes where the room is smaller than the view are centered on the room). (I3) Positions are the camera's top-left in world pixels. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><ul>
+<li><b>(I1)</b> viewW &gt; 0 and viewH &gt; 0 (fixed at construction).</li>
+<li><b>(I2)</b> If bounds are set, both the current and previous positions lie inside them (axes where the room is smaller than the view are centered on the room).</li>
+<li><b>(I3)</b> Positions are the camera's top-left in world pixels. </li>
+</ul>
+</dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a321f7fcb3c2b8bff2a8c0fd66d0f2d51" name="a321f7fcb3c2b8bff2a8c0fd66d0f2d51"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a321f7fcb3c2b8bff2a8c0fd66d0f2d51">&#9670;&#160;</a></span>Camera()</h2>

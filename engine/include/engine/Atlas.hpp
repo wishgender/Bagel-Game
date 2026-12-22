@@ -81,14 +81,15 @@ struct Slice {
  * @brief A sprite sheet: one texture, its frames, tag animations, and slices (Aseprite JSON or a uniform grid).
  *        Move-only (owns a Texture).
  *
- * @invariant (I1) Empty (no texture, frames, animations, or slices) or fully loaded; a failed
- *                 Load/LoadGrid leaves it empty.
- *            (I2) FrameCount() equals the number of frames; frame ids are 0..FrameCount()-1.
- *            (I3) Every Animation has >= 1 frame, valid indices, and totalDuration > 0.
- *            (I4) Slice keys are sorted by frame.
- *            (I5) The creating renderer outlives the atlas's texture; call Reset() first.
- *            (I6) Pointers from FindAnimation/FindSlice are invalidated by Load, LoadGrid,
- *                 Reset, and destruction.
+ * @invariant
+ *  - **(I1)** Empty (no texture, frames, animations, or slices) or fully loaded; a failed
+ *       Load()/LoadGrid() leaves it empty.
+ *  - **(I2)** FrameCount() equals the number of frames; frame ids are 0..FrameCount()-1.
+ *  - **(I3)** Every Animation has >= 1 frame, valid indices, and totalDuration > 0.
+ *  - **(I4)** Slice keys are sorted by frame.
+ *  - **(I5)** The creating renderer outlives the atlas's texture; call Reset() first.
+ *  - **(I6)** Pointers from FindAnimation()/FindSlice() are invalidated by Load(), LoadGrid(),
+ *       Reset(), and destruction.
  */
 class Atlas {
 public:

@@ -127,7 +127,11 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>ImGui panel that lists an <a class="el" href="classengine_1_1_entity_world.html" title="Owns the entity registry and the LDtk spawner table.">EntityWorld</a>'s entities and edits the selected one. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) The selection is entt::null or a handle that may have gone stale; Draw re-validates it on every call and never dereferences a stale handle. (I2) Draws only inside an open ImGui frame (from <a class="el" href="classengine_1_1_game.html#a6a8c09d3788e4de7f187e7c403db0d8b" title="Adds game-specific debug panels.">Game::OnDebugUI</a>). </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><ul>
+<li><b>(I1)</b> The selection is entt::null or a handle that may have gone stale; Draw re-validates it on every call and never dereferences a stale handle.</li>
+<li><b>(I2)</b> Draws only inside an open ImGui frame (from <a class="el" href="classengine_1_1_game.html#a6a8c09d3788e4de7f187e7c403db0d8b" title="Adds game-specific debug panels.">Game::OnDebugUI</a>). </li>
+</ul>
+</dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a033e7dc16b139aaec9384c7b7e18c1fa" name="a033e7dc16b139aaec9384c7b7e18c1fa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a033e7dc16b139aaec9384c7b7e18c1fa">&#9670;&#160;</a></span>Draw()</h2>

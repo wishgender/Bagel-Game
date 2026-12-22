@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['empty_0',['Empty',['../namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62ace2c8aed9c2fa0cfbed56cbda4d8bf07',1,'engine']]],
+  ['empty_0',['Empty',['../classengine_1_1_scene_stack.html#a90c684b166ba88e3a0127f79199d64a9',1,'engine::SceneStack::Empty()'],['../namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62ace2c8aed9c2fa0cfbed56cbda4d8bf07',1,'engine::Empty']]],
   ['endframe_1',['EndFrame',['../classengine_1_1_debug_u_i.html#afc02dd49581c81f7b9cfb0ff2634a14f',1,'engine::DebugUI']]],
   ['endtick_2',['EndTick',['../classengine_1_1_input.html#acecec1a7a7ef335390d303b1b75044b6',1,'engine::Input']]],
   ['engine_3',['engine',['../namespaceengine.html',1,'']]],

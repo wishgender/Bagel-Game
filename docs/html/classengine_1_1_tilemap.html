@@ -145,7 +145,13 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A dense grid of collision tiles in world space (cell (c, r) covers pixels [c*ts, (c+1)*ts) x [r*ts, (r+1)*ts)). </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) tileSize &gt; 0. (I2) cols &gt;= 0, rows &gt;= 0, and the tile storage holds exactly cols * rows cells. (I3) Every cell holds a valid <a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a>. (I4) Reads outside the grid return the "outside" tile (default Solid); a default-constructed map has zero cells, so every query returns the outside tile. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><ul>
+<li><b>(I1)</b> tileSize &gt; 0.</li>
+<li><b>(I2)</b> cols &gt;= 0, rows &gt;= 0, and the tile storage holds exactly cols * rows cells.</li>
+<li><b>(I3)</b> Every cell holds a valid <a class="el" href="namespaceengine.html#ad239acff9de3eab0e993d7b56f474d62">Tile</a>.</li>
+<li><b>(I4)</b> Reads outside the grid return the "outside" tile (default Solid); a default-constructed map has zero cells, so every query returns the outside tile. </li>
+</ul>
+</dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aa063cda20bba0ed651c3db0745129987" name="aa063cda20bba0ed651c3db0745129987"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa063cda20bba0ed651c3db0745129987">&#9670;&#160;</a></span>Cols()</h2>

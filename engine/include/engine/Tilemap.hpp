@@ -17,11 +17,12 @@ enum class Tile : std::uint8_t { Empty = 0, Solid = 1, OneWay = 2 };
  * @brief A dense grid of collision tiles in world space (cell (c, r) covers pixels
  *        [c*ts, (c+1)*ts) x [r*ts, (r+1)*ts)).
  *
- * @invariant (I1) tileSize > 0.
- *            (I2) cols >= 0, rows >= 0, and the tile storage holds exactly cols * rows cells.
- *            (I3) Every cell holds a valid Tile.
- *            (I4) Reads outside the grid return the "outside" tile (default Solid); a default-constructed
- *                 map has zero cells, so every query returns the outside tile.
+ * @invariant 
+ * - **(I1)** tileSize > 0.
+ * - **(I2)** cols >= 0, rows >= 0, and the tile storage holds exactly cols * rows cells.
+ * - **(I3)** Every cell holds a valid Tile.
+ * - **(I4)** Reads outside the grid return the "outside" tile (default Solid); a default-constructed
+ *      map has zero cells, so every query returns the outside tile.
  */
 class Tilemap {
 public:

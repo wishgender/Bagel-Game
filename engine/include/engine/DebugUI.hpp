@@ -40,12 +40,13 @@ struct DebugState {
  * @brief Dear ImGui overlay: engine panels, simulation hotkeys, and a frame for game panels.
  *        Owned by App; destroyed before the renderer.
  * 
- * @invariant (I1) An ImGui context and both backends exist <=> Available
- *            (I2) BeginFrame and EndFrame strictly alternate, and only while Available().
- *            (I3) State() satisfies DebugState's invariant.
- *            (I4) The frame-time history holds the last min(kHistory, recorded) samples in a ring.
- *            (I5) Shutdown (or destruction) happens before the renderer and window are destroyed.
- *            Main thread only.
+ * @invariant 
+ * - **(I1)** An ImGui context and both backends exist <=> Available
+ * - **(I2)** BeginFrame and EndFrame strictly alternate, and only while Available().
+ * - **(I3)** State() satisfies DebugState's invariant.
+ * - **(I4)** The frame-time history holds the last min(kHistory, recorded) samples in a ring.
+ * - **(I5)** Shutdown (or destruction) happens before the renderer and window are destroyed.
+ * Main thread only.
  */
 class DebugUI {
 public:
@@ -53,7 +54,7 @@ public:
 
     /**
      * @brief Releases ImGui.
-     * @requires the renderer given to Init is still alive (I5).
+     * @requires the renderer given to Init is still alive **(I5)**.
      * @ensures !Available().
      * @invariant n/a (object ceases to exist).
      */
@@ -75,7 +76,7 @@ public:
 
     /**
      * @brief Tears ImGui down.
-     * @requires the renderer is alive; not inside a frame (I2).
+     * @requires the renderer is alive; not inside a frame **(I2)**.
      * @ensures  !Available() and State().visible == false; idempotent.
      * @invariant preserves I3.
      */
@@ -134,7 +135,7 @@ public:
 
     /**
      * @brief Starts an ImGui frame.
-     * @requires Available(); the previous frame was closed with EndFrame (I2).
+     * @requires Available(); the previous frame was closed with EndFrame **(I2)**.
      * @ensures  ImGui:: calls are valid until EndFrame.
      * @invariant establishes the open-frame half of I2.
      */

@@ -18,12 +18,13 @@ namespace engine {
 /**
  * @brief Owns the entity registry and the LDtk spawner table.
  * 
- * @invariant (I1) Every entity created through Create or SpawnLevel has a Transform whose prev
- *                 equals pos at creation. Entities a caller adds through Registry() directly have no
- *                 such guarantee, and every system tolerates entities missing a component.
- *            (I2) Only SpawnLevel adds LdtkSource, and it does so for every entity a spawner returns.
- *            (I3) At most one spawner per type id.
- *            (I4) Not copyable. Main thread only.
+ * @invariant 
+ * - **(I1)** Every entity created through Create or SpawnLevel has a Transform whose prev
+ *      equals pos at creation. Entities a caller adds through Registry() directly have no
+ *      such guarantee, and every system tolerates entities missing a component.
+ * - **(I2)** Only SpawnLevel adds LdtkSource, and it does so for every entity a spawner returns.
+ * - **(I3)** At most one spawner per type id.
+ * - **(I4)** Not copyable. Main thread only.
  */
 class EntityWorld {
 public:

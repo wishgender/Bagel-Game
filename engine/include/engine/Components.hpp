@@ -17,11 +17,12 @@ namespace engine {
  *        `pos` is the entity's ANCHOR in level-local pixels: bottom-center ("feet").
  *        Colliders and sprites are placed relative to it.
  * 
- * @invariant (I1) pos and prev are finite with magnitude < 4096 px. Above that, float spacing
- *                 approaches the collision tolerance (1e-3 px); keep entities in level-local
- *                 coordinates and re-base on room transitions rather than using world coordinates.
- *            (I2) prev is the value pos had at the start of the current tick (SnapshotTransforms),
- *                 or equals pos for a fresh or teleported entity.
+ * @invariant 
+ * - **(I1)** pos and prev are finite with magnitude < 4096 px. Above that, float spacing
+ *      approaches the collision tolerance (1e-3 px); keep entities in level-local
+ *      coordinates and re-base on room transitions rather than using world coordinates.
+ * - **(I2)** prev is the value pos had at the start of the current tick (SnapshotTransforms),
+ *      or equals pos for a fresh or teleported entity.
  */
 struct Transform {
     /// Anchor (feet) in level pixels. Finite, magnitude < 4096.
@@ -63,14 +64,15 @@ struct Collider {
 
 /**
  * @brief Draws one atlas frame relative to the entity's anchor.
- * @invariant (I1) atlas is null or points into an Atlas that is still loaded (an AssetManager entry
- *                 not yet unloaded).
- *            (I2) frame is -1 or in [0, atlas->FrameCount()). A sprite with a null atlas or frame -1
- *                 draws nothing.
- *            (I3) origin is the offset from the anchor to the frame's UNTRIMMED top-left, e.g.
- *                 {-16, -32} for a 32x32 frame whose feet sit at bottom-center.
- *            (I4) layer orders drawing: higher layers draw on top; ties break by anchor y (lower on
- *                 screen draws on top), then entity id.
+ * @invariant
+ * - **(I1)** atlas is null or points into an Atlas that is still loaded (an AssetManager entry
+ *      not yet unloaded).
+ * - **(I2)** frame is -1 or in [0, atlas->FrameCount()). A sprite with a null atlas or frame -1
+ *      draws nothing.
+ * - **(I3)** origin is the offset from the anchor to the frame's UNTRIMMED top-left, e.g.
+ *      {-16, -32} for a 32x32 frame whose feet sit at bottom-center.
+ * - **(I4)** layer orders drawing: higher layers draw on top; ties break by anchor y (lower on
+ *      screen draws on top), then entity id.
  */
 struct Sprite {
     /// Borrowed atlas, or nullptr (draws nothing). Must stay loaded while referenced.

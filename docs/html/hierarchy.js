@@ -15,7 +15,7 @@ var hierarchy =
     [ "engine::EntityInspector", "classengine_1_1_entity_inspector.html", null ],
     [ "engine::EntityWorld", "classengine_1_1_entity_world.html", null ],
     [ "engine::Game", "classengine_1_1_game.html", [
-      [ "TestGame", "class_test_game.html", null ]
+      [ "engine::SceneGame", "classengine_1_1_scene_game.html", null ]
     ] ],
     [ "engine::Input", "classengine_1_1_input.html", null ],
     [ "engine::LdtkEntity", "structengine_1_1_ldtk_entity.html", null ],
@@ -27,6 +27,9 @@ var hierarchy =
     [ "engine::LdtkWorld", "classengine_1_1_ldtk_world.html", null ],
     [ "engine::LevelRenderer", "classengine_1_1_level_renderer.html", null ],
     [ "engine::MoveResult", "structengine_1_1_move_result.html", null ],
+    [ "engine::Scene", "classengine_1_1_scene.html", null ],
+    [ "engine::SceneContext", "structengine_1_1_scene_context.html", null ],
+    [ "engine::SceneStack", "classengine_1_1_scene_stack.html", null ],
     [ "engine::Slice", "structengine_1_1_slice.html", null ],
     [ "engine::SliceKey", "structengine_1_1_slice_key.html", null ],
     [ "engine::Sprite", "structengine_1_1_sprite.html", null ],

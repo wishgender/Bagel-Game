@@ -32,9 +32,10 @@ enum class SpriteAnchor {
 /**
  * @brief Options for AttachSprite
  * 
- * @invariant (I1) staticFrame is meaningful only when no animation ends up playing.
- *            (I2) An empty `animation` means "no animation": the sprite shows `staticFrame`.
- *            (I3) `layer` follows Sprite's ordering rule: higher draws on top.
+ * @invariant 
+ * - **(I1)** staticFrame is meaningful only when no animation ends up playing.
+ * - **(I2)** An empty `animation` means "no animation": the sprite shows `staticFrame`.
+ * - **(I3)** `layer` follows Sprite's ordering rule: higher draws on top.
  */
 struct SpriteOptions {
     ///Where the entity's anchor sits in the frame. Default: feet (bottom-center).

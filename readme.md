@@ -31,11 +31,11 @@ The following are what I want to implement before working on player movement and
   * ~~frame-time display~~
   * ~~pause/frame-step~~
     * ~~frame step will be very helpful for tuning jumps~~
-* Scene/state stack
-  * Title
-  * gameplay
-  * pause
-  * fades between them
+* ~~Scene/state stack~~
+  * ~~Title~~
+  * ~~gameplay~~
+  * ~~pause~~
+  * ~~fades between them~~
 * Audio - miniaudio wrapper
   * pooled SFX
   * looping music with crossfade

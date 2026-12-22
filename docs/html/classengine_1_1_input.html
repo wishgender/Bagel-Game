@@ -158,7 +158,15 @@ Public Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Maps keyboard and one gamepad onto Actions, with per-tick edge detection and press buffering. </p>
 <p>Per frame: OnEvent for each event; around each fixed update: BeginTick, game queries, EndTick.</p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) Queries return the snapshot from the most recent BeginTick (all false/0 before the first), regardless of events received since. (I2) Pressed(a) implies Down(a); Released(a) implies !Down(a); never both. (I3) 0 &lt;= Value(a) &lt;= 1; -1 &lt;= Axis(n, p) &lt;= 1. (I4) Down(a) holds if Value(a) &gt;= 0.5 OR a press was latched since the previous tick, so a tap shorter than one tick still reads Down and Pressed for exactly one tick (Value may stay 0 for such a tap). (I5) Every scancode stored in a binding is in (0, SDL_SCANCODE_COUNT). (I6) The held gamepad is null or open; at most one is held. Main thread only. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><ul>
+<li><b>(I1)</b> Queries return the snapshot from the most recent BeginTick (all false/0 before the first), regardless of events received since.</li>
+<li><b>(I2)</b> Pressed(a) implies Down(a); Released(a) implies !Down(a); never both.</li>
+<li><b>(I3)</b> 0 &lt;= Value(a) &lt;= 1; -1 &lt;= Axis(n, p) &lt;= 1.</li>
+<li><b>(I4)</b> Down(a) holds if Value(a) &gt;= 0.5 OR a press was latched since the previous tick, so a tap shorter than one tick still reads Down and Pressed for exactly one tick (Value may stay 0 for such a tap).</li>
+<li><b>(I5)</b> Every scancode stored in a binding is in (0, SDL_SCANCODE_COUNT).</li>
+<li><b>(I6)</b> The held gamepad is null or open; at most one is held. Main thread only. </li>
+</ul>
+</dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="adf89d03c4b274e1792794b40812c5426" name="adf89d03c4b274e1792794b40812c5426"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adf89d03c4b274e1792794b40812c5426">&#9670;&#160;</a></span>Input() <span class="overload">[1/2]</span></h2>

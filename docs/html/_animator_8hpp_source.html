@@ -127,59 +127,59 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_animator_8hpp
 <div class="foldopen" id="foldopen00011" data-start="{" data-end="}">
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="namespaceengine.html">   11</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceengine.html">engine</a> {</div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
-<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classengine_1_1_animator.html">   21</a></span><span class="keyword">class </span><a class="code hl_class" href="classengine_1_1_animator.html">Animator</a> {</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen00036" data-start="{" data-end="}">
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classengine_1_1_animator.html#a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a">   36</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_animator.html#a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a">Play</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structengine_1_1_animation.html">Animation</a>* anim, <span class="keywordtype">bool</span> loop = <span class="keyword">true</span>, <span class="keywordtype">bool</span> restart = <span class="keyword">false</span>) {</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">if</span> (anim == m_anim &amp;&amp; !restart) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        m_anim = anim;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        m_loop = loop;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        m_time = 0.0f;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    }</div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classengine_1_1_animator.html">   22</a></span><span class="keyword">class </span><a class="code hl_class" href="classengine_1_1_animator.html">Animator</a> {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="}">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classengine_1_1_animator.html#a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a">   37</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_animator.html#a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a">Play</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structengine_1_1_animation.html">Animation</a>* anim, <span class="keywordtype">bool</span> loop = <span class="keyword">true</span>, <span class="keywordtype">bool</span> restart = <span class="keyword">false</span>) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordflow">if</span> (anim == m_anim &amp;&amp; !restart) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        m_anim = anim;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        m_loop = loop;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        m_time = 0.0f;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    }</div>
 </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classengine_1_1_animator.html#a89b5f4fff4366574dd58c594f3b69f87">   50</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_animator.html#a89b5f4fff4366574dd58c594f3b69f87">Update</a>(<span class="keywordtype">double</span> dt) { m_time += <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(dt); }</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
-<div class="foldopen" id="foldopen00061" data-start="{" data-end="}">
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classengine_1_1_animator.html#aa1a1a5fd13e722d98adf90d3c40d9f00">   61</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classengine_1_1_animator.html#aa1a1a5fd13e722d98adf90d3c40d9f00">Frame</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">if</span> (!m_anim || m_anim-&gt;frames.empty()) <span class="keywordflow">return</span> -1;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keywordtype">float</span> t = m_time;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">if</span> (m_loop) {</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            <span class="keywordflow">if</span> (m_anim-&gt;totalDuration &gt; 0.0f) t = std::fmod(t, m_anim-&gt;totalDuration);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (t &gt;= m_anim-&gt;totalDuration) {</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            <span class="keywordflow">return</span> m_anim-&gt;frames.back().frame;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        }</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code hl_struct" href="structengine_1_1_anim_frame.html">AnimFrame</a>&amp; f : m_anim-&gt;frames) {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <span class="keywordflow">if</span> (t &lt; f.<a class="code hl_variable" href="structengine_1_1_anim_frame.html#ab6e61df6fe4df4b602d849273099e10d">duration</a>) <span class="keywordflow">return</span> f.<a class="code hl_variable" href="structengine_1_1_anim_frame.html#a3012de84dd12c21f87e5ea9926750e1c">frame</a>;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            t -= f.<a class="code hl_variable" href="structengine_1_1_anim_frame.html#ab6e61df6fe4df4b602d849273099e10d">duration</a>;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        }</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">return</span> m_anim-&gt;frames.back().frame;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classengine_1_1_animator.html#a89b5f4fff4366574dd58c594f3b69f87">   51</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classengine_1_1_animator.html#a89b5f4fff4366574dd58c594f3b69f87">Update</a>(<span class="keywordtype">double</span> dt) { m_time += <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(dt); }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="foldopen" id="foldopen00062" data-start="{" data-end="}">
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classengine_1_1_animator.html#aa1a1a5fd13e722d98adf90d3c40d9f00">   62</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classengine_1_1_animator.html#aa1a1a5fd13e722d98adf90d3c40d9f00">Frame</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">if</span> (!m_anim || m_anim-&gt;frames.empty()) <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordtype">float</span> t = m_time;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">if</span> (m_loop) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            <span class="keywordflow">if</span> (m_anim-&gt;totalDuration &gt; 0.0f) t = std::fmod(t, m_anim-&gt;totalDuration);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (t &gt;= m_anim-&gt;totalDuration) {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            <span class="keywordflow">return</span> m_anim-&gt;frames.back().frame;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code hl_struct" href="structengine_1_1_anim_frame.html">AnimFrame</a>&amp; f : m_anim-&gt;frames) {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            <span class="keywordflow">if</span> (t &lt; f.<a class="code hl_variable" href="structengine_1_1_anim_frame.html#ab6e61df6fe4df4b602d849273099e10d">duration</a>) <span class="keywordflow">return</span> f.<a class="code hl_variable" href="structengine_1_1_anim_frame.html#a3012de84dd12c21f87e5ea9926750e1c">frame</a>;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            t -= f.<a class="code hl_variable" href="structengine_1_1_anim_frame.html#ab6e61df6fe4df4b602d849273099e10d">duration</a>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        }</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordflow">return</span> m_anim-&gt;frames.back().frame;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
 </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
-<div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classengine_1_1_animator.html#afe6d955b3d2810d893839f0ff47d519c">   85</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classengine_1_1_animator.html#afe6d955b3d2810d893839f0ff47d519c">Finished</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">return</span> m_anim &amp;&amp; !m_loop &amp;&amp; m_time &gt;= m_anim-&gt;totalDuration;</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="foldopen" id="foldopen00086" data-start="{" data-end="}">
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="classengine_1_1_animator.html#afe6d955b3d2810d893839f0ff47d519c">   86</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classengine_1_1_animator.html#afe6d955b3d2810d893839f0ff47d519c">Finished</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">return</span> m_anim &amp;&amp; !m_loop &amp;&amp; m_time &gt;= m_anim-&gt;totalDuration;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    }</div>
 </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structengine_1_1_animation.html">Animation</a>* m_anim = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordtype">bool</span>  m_loop = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordtype">float</span> m_time = 0.0f;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>};</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structengine_1_1_animation.html">Animation</a>* m_anim = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordtype">bool</span>  m_loop = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordtype">float</span> m_time = 0.0f;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>};</div>
 </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>} <span class="comment">//= namespace engine</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>} <span class="comment">//= namespace engine</span></div>
 </div>
 <div class="ttc" id="a_atlas_8hpp_html"><div class="ttname"><a href="_atlas_8hpp.html">Atlas.hpp</a></div></div>
-<div class="ttc" id="aclassengine_1_1_animator_html"><div class="ttname"><a href="classengine_1_1_animator.html">engine::Animator</a></div><div class="ttdoc">Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.</div><div class="ttdef"><b>Definition</b> Animator.hpp:21</div></div>
-<div class="ttc" id="aclassengine_1_1_animator_html_a89b5f4fff4366574dd58c594f3b69f87"><div class="ttname"><a href="classengine_1_1_animator.html#a89b5f4fff4366574dd58c594f3b69f87">engine::Animator::Update</a></div><div class="ttdeci">void Update(double dt)</div><div class="ttdoc">Advances time.</div><div class="ttdef"><b>Definition</b> Animator.hpp:50</div></div>
-<div class="ttc" id="aclassengine_1_1_animator_html_a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a"><div class="ttname"><a href="classengine_1_1_animator.html#a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a">engine::Animator::Play</a></div><div class="ttdeci">void Play(const Animation *anim, bool loop=true, bool restart=false)</div><div class="ttdoc">Selects what to play.</div><div class="ttdef"><b>Definition</b> Animator.hpp:36</div></div>
-<div class="ttc" id="aclassengine_1_1_animator_html_aa1a1a5fd13e722d98adf90d3c40d9f00"><div class="ttname"><a href="classengine_1_1_animator.html#aa1a1a5fd13e722d98adf90d3c40d9f00">engine::Animator::Frame</a></div><div class="ttdeci">int Frame() const</div><div class="ttdoc">Current atlas frame index.</div><div class="ttdef"><b>Definition</b> Animator.hpp:61</div></div>
-<div class="ttc" id="aclassengine_1_1_animator_html_afe6d955b3d2810d893839f0ff47d519c"><div class="ttname"><a href="classengine_1_1_animator.html#afe6d955b3d2810d893839f0ff47d519c">engine::Animator::Finished</a></div><div class="ttdeci">bool Finished() const</div><div class="ttdoc">Has a one-shot finished?</div><div class="ttdef"><b>Definition</b> Animator.hpp:85</div></div>
+<div class="ttc" id="aclassengine_1_1_animator_html"><div class="ttname"><a href="classengine_1_1_animator.html">engine::Animator</a></div><div class="ttdoc">Plays one Animation by elapsed time. Advanced from the fixed Update so timing is deterministic.</div><div class="ttdef"><b>Definition</b> Animator.hpp:22</div></div>
+<div class="ttc" id="aclassengine_1_1_animator_html_a89b5f4fff4366574dd58c594f3b69f87"><div class="ttname"><a href="classengine_1_1_animator.html#a89b5f4fff4366574dd58c594f3b69f87">engine::Animator::Update</a></div><div class="ttdeci">void Update(double dt)</div><div class="ttdoc">Advances time.</div><div class="ttdef"><b>Definition</b> Animator.hpp:51</div></div>
+<div class="ttc" id="aclassengine_1_1_animator_html_a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a"><div class="ttname"><a href="classengine_1_1_animator.html#a8ccf5d4a1e5cb2a79ec8a4d6dd85b03a">engine::Animator::Play</a></div><div class="ttdeci">void Play(const Animation *anim, bool loop=true, bool restart=false)</div><div class="ttdoc">Selects what to play.</div><div class="ttdef"><b>Definition</b> Animator.hpp:37</div></div>
+<div class="ttc" id="aclassengine_1_1_animator_html_aa1a1a5fd13e722d98adf90d3c40d9f00"><div class="ttname"><a href="classengine_1_1_animator.html#aa1a1a5fd13e722d98adf90d3c40d9f00">engine::Animator::Frame</a></div><div class="ttdeci">int Frame() const</div><div class="ttdoc">Current atlas frame index.</div><div class="ttdef"><b>Definition</b> Animator.hpp:62</div></div>
+<div class="ttc" id="aclassengine_1_1_animator_html_afe6d955b3d2810d893839f0ff47d519c"><div class="ttname"><a href="classengine_1_1_animator.html#afe6d955b3d2810d893839f0ff47d519c">engine::Animator::Finished</a></div><div class="ttdeci">bool Finished() const</div><div class="ttdoc">Has a one-shot finished?</div><div class="ttdef"><b>Definition</b> Animator.hpp:86</div></div>
 <div class="ttc" id="anamespaceengine_html"><div class="ttname"><a href="namespaceengine.html">engine</a></div><div class="ttdef"><b>Definition</b> Animator.hpp:11</div></div>
 <div class="ttc" id="astructengine_1_1_anim_frame_html"><div class="ttname"><a href="structengine_1_1_anim_frame.html">engine::AnimFrame</a></div><div class="ttdoc">One entry of an animation timeline.</div><div class="ttdef"><b>Definition</b> Atlas.hpp:19</div></div>
 <div class="ttc" id="astructengine_1_1_anim_frame_html_a3012de84dd12c21f87e5ea9926750e1c"><div class="ttname"><a href="structengine_1_1_anim_frame.html#a3012de84dd12c21f87e5ea9926750e1c">engine::AnimFrame::frame</a></div><div class="ttdeci">int frame</div><div class="ttdoc">Index into the owning Atlas, 0 &lt;= frame &lt; FrameCount().</div><div class="ttdef"><b>Definition</b> Atlas.hpp:21</div></div>

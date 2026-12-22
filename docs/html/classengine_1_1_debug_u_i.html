@@ -150,7 +150,14 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Dear ImGui overlay: engine panels, simulation hotkeys, and a frame for game panels. Owned by <a class="el" href="classengine_1_1_app.html" title="Owns the SDL window/renderer and runs the fixed-timestep main loop.">App</a>; destroyed before the renderer. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>(I1) An ImGui context and both backends exist &lt;=&gt; Available (I2) BeginFrame and EndFrame strictly alternate, and only while <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>. (I3) <a class="el" href="#a00553d6abe1ad960d3146e4a0f5be561" title="Simulation controls.">State()</a> satisfies <a class="el" href="structengine_1_1_debug_state.html" title="Simulation controls shared between the debug UI and App&#39;s main loop.">DebugState</a>'s invariant. (I4) The frame-time history holds the last min(kHistory, recorded) samples in a ring. (I5) Shutdown (or destruction) happens before the renderer and window are destroyed. Main thread only. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><ul>
+<li><b>(I1)</b> An ImGui context and both backends exist &lt;=&gt; Available</li>
+<li><b>(I2)</b> BeginFrame and EndFrame strictly alternate, and only while <a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>.</li>
+<li><b>(I3)</b> <a class="el" href="#a00553d6abe1ad960d3146e4a0f5be561" title="Simulation controls.">State()</a> satisfies <a class="el" href="structengine_1_1_debug_state.html" title="Simulation controls shared between the debug UI and App&#39;s main loop.">DebugState</a>'s invariant.</li>
+<li><b>(I4)</b> The frame-time history holds the last min(kHistory, recorded) samples in a ring.</li>
+<li><b>(I5)</b> Shutdown (or destruction) happens before the renderer and window are destroyed. Main thread only. </li>
+</ul>
+</dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5fc343fb12656189d3c89be5368de805" name="a5fc343fb12656189d3c89be5368de805"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5fc343fb12656189d3c89be5368de805">&#9670;&#160;</a></span>DebugUI() <span class="overload">[1/2]</span></h2>
@@ -201,7 +208,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Releases ImGui. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>the renderer given to Init is still alive (I5). </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>the renderer given to Init is still alive <b>(I5)</b>. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>!Available(). </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>n/a (object ceases to exist). </dd></dl>
 
@@ -280,7 +287,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Starts an ImGui frame. </p>
-<dl class="section pre"><dt>Precondition</dt><dd><a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>; the previous frame was closed with EndFrame (I2). </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd><a class="el" href="#ab26e85a2f9d67ae49ecdb541ab2e7885" title="Is the overlay usable?">Available()</a>; the previous frame was closed with EndFrame <b>(I2)</b>. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>ImGui:: calls are valid until EndFrame. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>establishes the open-frame half of I2. </dd></dl>
 
@@ -507,7 +514,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Tears ImGui down. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>the renderer is alive; not inside a frame (I2). </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>the renderer is alive; not inside a frame <b>(I2)</b>. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>!Available() and <a class="el" href="#a00553d6abe1ad960d3146e4a0f5be561" title="Simulation controls.">State()</a>.visible == false; idempotent. </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>preserves I3. </dd></dl>
 

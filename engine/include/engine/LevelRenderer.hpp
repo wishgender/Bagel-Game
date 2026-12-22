@@ -24,12 +24,13 @@ enum class LayerPass {
 /**
  * @brief Draws the tile layers of LdtkLevels using tileset textures borrowed from an AssetManager
  * 
- * @invariant (I1) Every stored Texture pointer is non-null, was obtained from an AssetManager via
- *                 Prepare, and is keyed by the tileset path of the layer that needs it.
- *            (I2) The pointers stay valid only while the AssetManager keeps those textures: call
- *                 Reset() before UnloadTexture/Clear touches them.
- *            (I3) Draw never loads and never fails: layers whose tileset was not prepared are skipped.
- *            Main thread only.
+ * @invariant 
+ * - **(I1)** Every stored Texture pointer is non-null, was obtained from an AssetManager via
+ *      Prepare, and is keyed by the tileset path of the layer that needs it.
+ * - **(I2)** The pointers stay valid only while the AssetManager keeps those textures: call
+ *      Reset() before UnloadTexture/Clear touches them.
+ * - **(I3)** Draw never loads and never fails: layers whose tileset was not prepared are skipped.
+ * Main thread only.
  */
 class LevelRenderer {
 public:
