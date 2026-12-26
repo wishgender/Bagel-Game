@@ -3,7 +3,6 @@
  * @date Tue, Dec 22, 2026
  *       12:50:58 UTC-05:00
  * @file SceneStack.cpp
- * @include "engine/SceneStack.hpp"
  */
 
 //= Dependencies =//

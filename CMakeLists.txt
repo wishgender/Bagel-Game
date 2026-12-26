@@ -46,6 +46,9 @@ FetchContent_Declare(imgui
   GIT_TAG        v1.91.8) # any recent stable tag that ships the SDL3 + SDL_Renderer3 backends
 FetchContent_MakeAvailable(imgui) # ImGui has no CMakeLists, so this only downloads it
 
+add_library(miniaudio STATIC external/miniaudio.cpp)
+target_include_directories(miniaudio PUBLIC external/miniaudio.h)
+
 add_library(imgui STATIC
   ${imgui_SOURCE_DIR}/imgui.cpp
   ${imgui_SOURCE_DIR}/imgui_draw.cpp
