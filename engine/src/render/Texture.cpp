@@ -6,6 +6,8 @@
 //= Dependencies =//
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
+
+#include <SDL3_image/SDL_image.h>
 #include "engine/Texture.hpp"
 
 namespace engine {

@@ -305,7 +305,7 @@ std::unique_ptr<engine::Scene> MakePause()    { return std::make_unique<PauseSce
  * @ensures  the window and SDL are fully shut down before returning.
  * @invariant none.
  */
-int main(int, char**) {
+int main(int argc, char** argv) {
     engine::App app({.title = "bagel game"});
     engine::SceneGame game(std::make_unique<TitleScene>());
     return app.Run(game);

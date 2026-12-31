@@ -56,6 +56,7 @@ SDL_FRect ComputePresentRect(int outW, int outH, int logicalW, int logicalH) {
 int App::Run(Game& game) {
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error: SDL init failed", SDL_GetError(), nullptr);
         return 1;
     }
 
@@ -65,6 +66,7 @@ int App::Run(Game& game) {
     SDL_Renderer* renderer = window ? SDL_CreateRenderer(window, nullptr) : nullptr;
     if (!window || !renderer) {
         SDL_Log("Window/renderer creation failed: %s", SDL_GetError());
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error: Window/renderer creation failed", SDL_GetError(), nullptr);
         if (window) SDL_DestroyWindow(window); //= renderer is null on this path
         SDL_Quit();
         return 1;
@@ -78,6 +80,7 @@ int App::Run(Game& game) {
                                                 m_cfg.logicalWidth, m_cfg.logicalHeight);
     if (!gameTarget) {
         SDL_Log("Render target creation failed: %s", SDL_GetError());
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error: Render target creation failed", SDL_GetError(), nullptr);
         SDL_DestroyRenderer(renderer);
         SDL_DestroyWindow(window);
         SDL_Quit();
@@ -85,6 +88,9 @@ int App::Run(Game& game) {
     }
     SDL_SetTextureScaleMode(gameTarget, SDL_SCALEMODE_NEAREST); //= crisp pixel art
     SDL_SetTextureBlendMode(gameTarget, SDL_BLENDMODE_NONE);
+
+    //= initialize audio manager
+
     
     int exitCode = 0;
     {
